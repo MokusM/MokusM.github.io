@@ -332,7 +332,11 @@ function render(rawP) {
   if (finalEl.value) {
     const f = seg(p, T.final)
     finalEl.value.style.opacity = f
-    finalEl.value.style.pointerEvents = f > 0.99 ? 'auto' : 'none'
+    const pe = f > 0.99 ? 'auto' : 'none'
+    if (finalEl.value.style.pointerEvents !== pe) {
+      finalEl.value.style.pointerEvents = pe
+      ui.toneTick++
+    }
   }
 }
 
@@ -448,14 +452,18 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <!-- scrims and film grain fade out together during the zoom (1 − zoomT): the page on
+         the screen brings its own grain -->
     <div ref="scrims" class="scene__scrims" aria-hidden="true">
       <div class="scrim scrim--top" />
       <div class="scrim scrim--bottom" />
+      <i v-if="!reduced" class="scene__grain" />
     </div>
 
+    <!-- the prologue's titles, set like the film's: amber credits, a thin italic line -->
     <div class="scene__captions">
       <div class="cap cap--intro" :style="{ opacity: caps.intro }">
-        <p class="cap__n">MOISEIEV</p>
+        <p class="cap__n">MOISEIEV · Пролог</p>
         <p class="cap__title">Фронтенд-розробник</p>
         <p class="cap__text">Промо-сторінки з анімаціями. У верстці з 2016 року.</p>
         <p class="cap__hint">Гортайте — покажу, як ескіз стає сторінкою</p>
@@ -467,12 +475,15 @@ onBeforeUnmount(() => {
         :style="{ opacity: caps.chapters[i] }"
         :aria-hidden="caps.chapters[i] < 0.5"
       >
-        <p class="cap__n">{{ c.n }} — {{ c.title }}</p>
-        <p class="cap__text">{{ c.text }}</p>
+        <p class="cap__n">Сцена {{ c.n }} — {{ c.title }}</p>
+        <p class="cap__line">{{ c.text }}</p>
       </div>
     </div>
 
-    <div v-if="!reduced" ref="finalEl" class="scene__final">
+    <!-- data-tone: once the page is in place (pointer-events on), the header reads it as a
+         page section and gets its solid bar, so the title does not run under the nav when
+         the scene scrolls away; the bar is the page colour, the same as the letterbox -->
+    <div v-if="!reduced" ref="finalEl" class="scene__final" data-tone="dark">
       <SiteHero :with-nav="false" live />
     </div>
   </section>
@@ -625,30 +636,61 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 
+/* the scene number, as on the title card: tracked credits in the lamp's amber */
 .cap__n {
-  font: 500 12px / 1 var(--mono);
-  letter-spacing: 0.14em;
+  color: var(--accent);
+  font: 400 12px / 1.3 var(--credits);
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  opacity: 0.8;
 }
 
 .cap__title {
-  margin-top: 0.3em !important;
-  font: 500 clamp(36px, 4.4vw, 68px) / 1 var(--serif-display);
+  margin-top: 0.35em !important;
+  font: italic 200 clamp(40px, 4.6vw, 72px) / 1.02 var(--serif-display);
+  letter-spacing: -0.02em;
 }
 
 .cap__text {
-  margin-top: 0.7em !important;
-  font: 400 clamp(15px, 1.25vw, 19px) / 1.5 var(--serif-text);
+  margin-top: 0.8em !important;
+  font: 300 clamp(15px, 1.2vw, 18px) / 1.55 var(--serif-text);
   opacity: 0.88;
 }
 
+/* a chapter's line: what happens in this scene, like a narrator's line */
+.cap__line {
+  margin-top: 0.5em !important;
+  font: italic 200 clamp(22px, 2.1vw, 34px) / 1.2 var(--serif-display);
+  letter-spacing: -0.01em;
+}
+
 .cap__hint {
-  margin-top: 1.6em !important;
-  font: 500 11px / 1.4 var(--mono);
-  letter-spacing: 0.14em;
+  margin-top: 1.8em !important;
+  font: 400 11px / 1.4 var(--credits);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   opacity: 0.6;
+}
+
+/* film grain over the photo: fine noise, flickering */
+.scene__grain {
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  animation: scene-grain 0.5s steps(4) infinite;
+}
+
+@keyframes scene-grain {
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -1%);
+  }
 }
 
 .scene__final {
