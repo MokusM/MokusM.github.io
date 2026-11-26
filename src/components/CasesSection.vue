@@ -133,9 +133,12 @@ onBeforeUnmount(() => io?.disconnect())
   line-height: 1;
 }
 
+/* Upright Light, like the case names below. The italic is the narrator's voice (the
+   prologue, the scene lines, the cutaways, the title of the film); set on everything, it
+   stopped being an accent, and a list in cursive Cyrillic is slow to scan. */
 .cases__title {
   margin: 0.3em 0 0;
-  font: italic 200 clamp(44px, 6vw, 96px) / 1 var(--serif-display);
+  font: 300 clamp(44px, 6vw, 96px) / 1 var(--serif-display);
   letter-spacing: -0.02em;
 }
 
@@ -203,7 +206,7 @@ onBeforeUnmount(() => io?.disconnect())
 }
 
 .row__title {
-  font: italic 200 clamp(34px, 3.6vw, 60px) / 1 var(--serif-display);
+  font: 300 clamp(34px, 3.6vw, 60px) / 1 var(--serif-display);
   letter-spacing: -0.02em;
   /* the display serif has old-style figures: "M3" read as "Mз" */
   font-variant-numeric: lining-nums;
