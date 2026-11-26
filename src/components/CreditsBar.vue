@@ -18,7 +18,9 @@ defineProps({
     <span class="credits__tc">{{ tc }}</span>
     <span class="credits__mid">
       <span class="credits__name" :class="{ 'is-off': cue }">Портфоліо · 2026</span>
-      <span class="credits__cue" :class="{ 'is-off': !cue }">Гортайте<i /></span>
+      <span class="credits__cue" :class="{ 'is-off': !cue }">
+        <span>Гортайте<span class="credits__cue-more"> — покажу, як ескіз стає сторінкою</span></span><i />
+      </span>
     </span>
     <span class="credits__scene">
       <span class="credits__ticks">
@@ -67,11 +69,23 @@ defineProps({
   opacity: 0;
 }
 
+/* the cue sits on the photo, over lit wood: full-strength light type, only its line amber */
 .credits__cue {
   display: flex;
   align-items: center;
   gap: 1.2em;
-  color: var(--accent);
+  color: var(--on-photo);
+}
+
+/* what the scroll will show: said only where the bar is wide enough for it */
+.credits__cue-more {
+  display: none;
+}
+
+@container (min-width: 1100px) {
+  .credits__cue-more {
+    display: inline;
+  }
 }
 
 /* a short line the light runs along, left to right, like a projector leader */
@@ -80,6 +94,7 @@ defineProps({
   width: 3.6em;
   height: 1px;
   overflow: hidden;
+  color: var(--accent);
   background: color-mix(in srgb, currentColor 30%, transparent);
 }
 

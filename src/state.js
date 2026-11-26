@@ -16,7 +16,9 @@ export const ui = reactive({
   // its middle asks to scroll, and, like the header, its opacity and whether it has the
   // page colour or stays clear over the photo
   scene: 0,
-  sceneCue: false,
+  // on from the start: the page usually opens at the top, in the prologue, and the cue
+  // should not fade in over the film's name there
+  sceneCue: true,
   barOpacity: 1,
   barSolid: false,
 })

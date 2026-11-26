@@ -65,7 +65,8 @@ defineProps({
 .cut__line {
   max-width: 17em;
   margin-top: 0.5em !important;
-  font: italic 200 clamp(24px, 2.7vw, 44px) / 1.18 var(--serif-display);
+  /* Light, not ExtraLight: over a photo the hairlines of the thinner cut break up */
+  font: italic 300 clamp(24px, 2.7vw, 44px) / 1.18 var(--serif-display);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
