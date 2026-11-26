@@ -165,7 +165,7 @@ onBeforeUnmount(() => io?.disconnect())
 }
 
 .row__link:focus-visible {
-  outline: 1px solid #0d99ff;
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
 
