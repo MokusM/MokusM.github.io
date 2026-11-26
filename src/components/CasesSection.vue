@@ -19,6 +19,10 @@ function hover(i) {
   active.value = i
 }
 
+// The line over the preview, like a slate: what the row beside it does not say — client,
+// year, role. The name is already in the row and on the cover itself.
+const slate = (c, i) => [c.client, c.year, c.role].filter(Boolean).join(' · ') || `Кейс ${caseNumber(i)}`
+
 function open(e, slug) {
   // new tab / window: let the browser follow the link, the case opens there
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
@@ -68,15 +72,15 @@ onBeforeUnmount(() => io?.disconnect())
             @click="open($event, c.slug)"
           >
             <CaseMedia class="row__media" :media="c.cover" />
-            <span class="row__n">Кейс {{ caseNumber(i) }}</span>
+            <span class="row__label">
+              <span class="row__n">Кейс {{ caseNumber(i) }}</span>
+              <span class="row__type">{{ c.type }}</span>
+            </span>
             <span class="row__main">
               <span class="row__title">{{ c.title }}</span>
               <span class="row__summary">{{ c.summary }}</span>
             </span>
-            <span class="row__meta">
-              <span class="row__type">{{ c.type }}</span>
-              <span class="row__stack">{{ c.stack.join(' / ') }}</span>
-            </span>
+            <span class="row__stack">{{ c.stack.join(' / ') }}</span>
             <span class="row__go" aria-hidden="true">→</span>
           </a>
         </li>
@@ -92,12 +96,9 @@ onBeforeUnmount(() => io?.disconnect())
               :class="{ 'is-on': i === active }"
               :media="c.cover"
               frame
-              :label="`Кейс ${caseNumber(i)} — ${c.title}`"
+              :label="slate(c, i)"
             />
           </div>
-          <p class="preview__meta">
-            {{ [CASES[active].client, CASES[active].year, CASES[active].role].filter(Boolean).join(' · ') }}
-          </p>
         </div>
       </div>
     </div>
@@ -115,13 +116,11 @@ onBeforeUnmount(() => io?.disconnect())
     var(--paper);
 }
 
-/* tracked credits: the scene number, the row labels, the line under the preview */
+/* tracked credits: the scene number and the row labels */
 .cases__eyebrow,
-.row__n,
-.row__type,
-.row__stack,
-.preview__meta {
-  font: 400 11px / 1.4 var(--credits);
+.row__label,
+.row__stack {
+  font: 400 11px / 1.5 var(--credits);
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
@@ -175,7 +174,7 @@ onBeforeUnmount(() => io?.disconnect())
   opacity: 0.4;
 }
 
-/* number | name, line, kind and stack | arrow */
+/* number and kind of page | name, line, stack | arrow */
 .row__link {
   display: grid;
   grid-template-columns: 7.5em 1fr 1.4em;
@@ -192,6 +191,13 @@ onBeforeUnmount(() => io?.disconnect())
 
 .row__media {
   display: none;
+}
+
+/* the left column, as in film credits: the number, and under it the kind of page */
+.row__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
 }
 
 .row__n {
@@ -220,20 +226,13 @@ onBeforeUnmount(() => io?.disconnect())
   opacity: 0.74;
 }
 
-/* the kind of page, then the stack: one run of text under the description, so a long
-   stack wraps like a sentence, not as a block of its own */
-.row__meta {
-  grid-column: 2;
-  margin-top: 1.3em;
-  line-height: 1.7;
-}
-
-.row__type {
-  margin-right: 1.6em;
-}
-
+/* the stack: a line of its own under the description; a long one breaks evenly, not
+   leaving its last word alone */
 .row__stack {
+  grid-column: 2;
+  margin-top: 20px;
   opacity: 0.6;
+  text-wrap: balance;
 }
 
 .row__go {
@@ -266,9 +265,10 @@ onBeforeUnmount(() => io?.disconnect())
   padding-left: 2.5vw;
 }
 
+/* the cover is about 43.6vw wide and 16 : 10, so half of the block is 13.6vw + 16px */
 .preview {
   position: sticky;
-  top: calc(50vh - 15vw);
+  top: calc(50vh - 13.6vw - 16px);
   padding-top: 31px; /* room for the frame label */
 }
 
@@ -290,13 +290,8 @@ onBeforeUnmount(() => io?.disconnect())
   transform: none;
 }
 
-.preview__meta {
-  margin: 24px 0 0;
-  opacity: 0.6;
-}
-
-/* narrow screens: no preview, each row carries its cover; under it the number, the
-   name, the line and the kind of page with the stack, all from the left edge */
+/* narrow screens: no preview, each row carries its cover; under it the number with the
+   kind of page, the name, the line and the stack, all from the left edge */
 @media (max-width: 959px) {
   .cases__body {
     display: block;
@@ -323,17 +318,14 @@ onBeforeUnmount(() => io?.disconnect())
     margin-bottom: 6px;
   }
 
-  .row__meta {
-    margin-top: 4px;
+  .row__label {
+    flex-direction: row;
+    gap: 1.4em;
   }
 
-  .row__type,
   .row__stack {
+    margin-top: 4px;
     letter-spacing: 0.2em;
-  }
-
-  .row__type {
-    margin-right: 1.2em;
   }
 
   .row__go {
