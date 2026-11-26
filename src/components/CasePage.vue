@@ -414,4 +414,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   color: var(--accent);
   font-style: normal;
 }
+
+/* the film's grain, as on the page behind */
+.case-page {
+  background: var(--grain), var(--paper);
+}
+
+/* a hairline around every picture: the cases' own pages are dark too, and without an
+   edge a screenshot melts into the page */
+.case :deep(.media) {
+  outline: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  outline-offset: -1px;
+}
 </style>

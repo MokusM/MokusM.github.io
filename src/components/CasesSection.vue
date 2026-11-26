@@ -1,10 +1,10 @@
 <script setup>
-// The case index: one row per case, quick to scan — number, name, kind of page,
-// stack. On wide screens a sticky preview on the right shows the case under the
-// pointer, or, without a pointer (touch, keyboard, plain scrolling), the row in the
-// middle of the screen; it is drawn as a selected frame in Figma, like the rest of
-// the site. On narrow screens each row carries its own cover. A row opens the case
-// page (CasePage, #/cases/<slug>).
+// The case index, scene 05 of the film: one row per case, quick to scan — number, name,
+// a line about it, then the kind of page and the stack. On wide screens half of the
+// section is a sticky preview, a camera viewfinder showing the case under the pointer,
+// or, without a pointer (touch, keyboard, plain scrolling), the row in the middle of the
+// screen. On narrow screens each row carries its own cover. A row opens the case page
+// (CasePage, #/cases/<slug>).
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import CaseMedia from './CaseMedia.vue'
 import { CASES, caseNumber } from '../content/cases.js'
@@ -42,9 +42,9 @@ onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
-  <section id="cases" class="cases" data-tone="dark">
+  <section id="cases" class="cases" data-tone="dark" data-scene="5">
     <header class="cases__head">
-      <p class="cases__eyebrow">Кейси · {{ caseNumber(CASES.length - 1) }}</p>
+      <p class="cases__eyebrow">Сцена 05 — Кейси</p>
       <h2 class="cases__title">Що я вже зробив</h2>
       <p class="cases__intro">
         Понад 60 готових проєктів з&nbsp;2016 року. Тут — ті, якими пишаюся найбільше.
@@ -68,12 +68,12 @@ onBeforeUnmount(() => io?.disconnect())
             @click="open($event, c.slug)"
           >
             <CaseMedia class="row__media" :media="c.cover" />
-            <span class="row__n">{{ caseNumber(i) }}</span>
+            <span class="row__n">Кейс {{ caseNumber(i) }}</span>
             <span class="row__main">
               <span class="row__title">{{ c.title }}</span>
               <span class="row__summary">{{ c.summary }}</span>
             </span>
-            <span class="row__aside">
+            <span class="row__meta">
               <span class="row__type">{{ c.type }}</span>
               <span class="row__stack">{{ c.stack.join(' / ') }}</span>
             </span>
@@ -105,31 +105,48 @@ onBeforeUnmount(() => io?.disconnect())
 </template>
 
 <style scoped>
+/* the film's air on a plain section: grain and a faint pool of lamp light from the upper
+   right, where the projector beam of the title card comes from */
 .cases {
-  padding: clamp(80px, 12vw, 180px) max(16px, 4vw);
-  background: var(--paper);
+  padding: clamp(80px, 12vw, 180px) max(16px, 4vw) clamp(72px, 9vw, 140px);
+  background:
+    var(--grain),
+    radial-gradient(ellipse 60% 44% at 82% 8%, rgba(217, 164, 94, 0.075), rgba(217, 164, 94, 0) 70%),
+    var(--paper);
+}
+
+/* tracked credits: the scene number, the row labels, the line under the preview */
+.cases__eyebrow,
+.row__n,
+.row__type,
+.row__stack,
+.preview__meta {
+  font: 400 11px / 1.4 var(--credits);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 
 .cases__eyebrow {
   margin: 0;
-  font: 500 12px / 1 var(--mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.6;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1;
 }
 
 .cases__title {
   margin: 0.3em 0 0;
-  font: 500 clamp(44px, 6vw, 96px) / 1 var(--serif-display);
+  font: italic 200 clamp(44px, 6vw, 96px) / 1 var(--serif-display);
+  letter-spacing: -0.02em;
 }
 
 .cases__intro {
   max-width: 34em;
   margin: 1.2em 0 0;
-  font: 400 18px / 1.55 var(--serif-text);
-  opacity: 0.75;
+  font: 300 18px / 1.55 var(--serif-text);
+  opacity: 0.78;
 }
 
+/* the list and the preview share the width half and half */
 .cases__body {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -138,7 +155,7 @@ onBeforeUnmount(() => io?.disconnect())
 }
 
 .cases__list {
-  grid-column: 1 / 8;
+  grid-column: 1 / 7;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -155,12 +172,13 @@ onBeforeUnmount(() => io?.disconnect())
   opacity: 0.4;
 }
 
+/* number | name, line, kind and stack | arrow */
 .row__link {
   display: grid;
-  grid-template-columns: 3.2em 1fr auto 1.4em;
+  grid-template-columns: 7.5em 1fr 1.4em;
   align-items: baseline;
   column-gap: 1.2vw;
-  padding: clamp(22px, 2.2vw, 34px) 0;
+  padding: clamp(24px, 2.4vw, 38px) 0;
   text-decoration: none;
 }
 
@@ -173,16 +191,8 @@ onBeforeUnmount(() => io?.disconnect())
   display: none;
 }
 
-.row__n,
-.row__type,
-.row__stack {
-  font: 500 11px / 1.4 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .row__n {
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 .row__main {
@@ -193,40 +203,52 @@ onBeforeUnmount(() => io?.disconnect())
 }
 
 .row__title {
-  font: 500 clamp(34px, 3.6vw, 60px) / 1 var(--serif-display);
+  font: italic 200 clamp(34px, 3.6vw, 60px) / 1 var(--serif-display);
+  letter-spacing: -0.02em;
   /* the display serif has old-style figures: "M3" read as "Mз" */
   font-variant-numeric: lining-nums;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* small text on black: a regular weight, the light one is too thin at this size */
 .row__summary {
   max-width: 30em;
   font: 400 15px / 1.5 var(--serif-text);
-  opacity: 0.7;
+  opacity: 0.74;
 }
 
-.row__aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5em;
-  max-width: 15em; /* a long stack wraps instead of squeezing the name */
-  text-align: right;
+/* the kind of page, then the stack: one run of text under the description, so a long
+   stack wraps like a sentence, not as a block of its own */
+.row__meta {
+  grid-column: 2;
+  margin-top: 1.3em;
+  line-height: 1.7;
+}
+
+.row__type {
+  margin-right: 1.6em;
 }
 
 .row__stack {
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 .row__go {
+  grid-column: 3;
+  grid-row: 1;
   justify-self: end;
+  color: var(--accent);
   font: 400 22px / 1 var(--serif-text);
   opacity: 0;
   transform: translateX(-8px);
   transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.row.is-active .row__title {
+/* The name steps aside only under the pointer or the keyboard focus. The row that is
+   active just because it is in the middle of the screen keeps its left edge, in line
+   with the description under it. */
+.is-hovering .row.is-active .row__title,
+.row__link:focus-visible .row__title {
   transform: translateX(0.35em);
 }
 
@@ -237,13 +259,14 @@ onBeforeUnmount(() => io?.disconnect())
 
 /* sticky preview, vertically centred on the screen */
 .cases__preview {
-  grid-column: 9 / 13;
+  grid-column: 7 / 13;
+  padding-left: 2.5vw;
 }
 
 .preview {
   position: sticky;
-  top: calc(50vh - 14vw);
-  padding-top: 22px; /* room for the frame label */
+  top: calc(50vh - 15vw);
+  padding-top: 31px; /* room for the frame label */
 }
 
 .preview__stage {
@@ -265,14 +288,12 @@ onBeforeUnmount(() => io?.disconnect())
 }
 
 .preview__meta {
-  margin: 16px 0 0;
-  font: 500 11px / 1.4 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.55;
+  margin: 24px 0 0;
+  opacity: 0.6;
 }
 
-/* narrow screens: no preview, each row carries its cover */
+/* narrow screens: no preview, each row carries its cover; under it the number, the
+   name, the line and the kind of page with the stack, all from the left edge */
 @media (max-width: 959px) {
   .cases__body {
     display: block;
@@ -287,85 +308,38 @@ onBeforeUnmount(() => io?.disconnect())
   }
 
   .row__link {
-    grid-template-columns: auto 1fr;
-    row-gap: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
     padding: 28px 0 32px;
   }
 
   .row__media {
     display: block;
-    grid-column: 1 / -1;
     margin-bottom: 6px;
   }
 
-  .row__main {
-    grid-column: 1 / -1;
-    grid-row: 3;
+  .row__meta {
+    margin-top: 4px;
   }
 
-  .row__aside {
-    grid-column: 2;
-    grid-row: 2;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.4em 1em;
+  .row__type,
+  .row__stack {
+    letter-spacing: 0.2em;
+  }
+
+  .row__type {
+    margin-right: 1.2em;
   }
 
   .row__go {
     display: none;
   }
 
-  .row.is-active .row__title {
+  .is-hovering .row.is-active .row__title,
+  .row__link:focus-visible .row__title {
     transform: none;
-  }
-}
-
-/* ───────── «Кіно»: the cases are the next scenes ───────── */
-
-.cases__eyebrow,
-.row__n,
-.row__type,
-.row__stack,
-.preview__meta {
-  font-family: var(--credits);
-  font-weight: 400;
-  letter-spacing: 0.28em;
-}
-
-.cases__eyebrow {
-  color: var(--accent);
-  opacity: 1;
-}
-
-.cases__title,
-.row__title {
-  font-style: italic;
-  font-weight: 200;
-  letter-spacing: -0.02em;
-}
-
-.cases__intro,
-.row__summary {
-  font-weight: 300;
-}
-
-/* "Кейс 01" reads as a scene number */
-.row__n::before {
-  content: 'Кейс ';
-}
-
-.row__link {
-  grid-template-columns: 7.5em 1fr auto 1.4em;
-}
-
-.row__go {
-  color: var(--accent);
-}
-
-@media (max-width: 959px) {
-  .row__link {
-    grid-template-columns: auto 1fr;
   }
 }
 </style>
