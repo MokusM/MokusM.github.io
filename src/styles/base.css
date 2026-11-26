@@ -121,7 +121,10 @@ img {
 }
 
 /* Things that come in as the page scrolls (lib/reveal.js marks the element data-rv,
-   then data-rv-in). `--i` delays a part, so the parts of one block come one after another. */
+   then data-rv-in). `--i` delays a part, so the parts of one block come one after another.
+   The marked element itself must never be hidden with clip-path: the browser measures
+   how much of it is in view after its own clip, so it would never count as seen and
+   would stay hidden for good. Clip a child instead (rv-rise and rv-wipe are for parts). */
 
 /* a line rising from under its own edge; the window is a little larger than the line,
    so descenders and the slant of an italic are not cut once it is in place */
@@ -150,8 +153,7 @@ img {
   clip-path: inset(-0.3em -0.3em -0.3em 0);
 }
 
-[data-rv]:not([data-rv-in]) .rv-wipe,
-[data-rv].rv-wipe:not([data-rv-in]) {
+[data-rv]:not([data-rv-in]) .rv-wipe {
   clip-path: inset(-0.3em 100% -0.3em 0);
 }
 
@@ -169,8 +171,7 @@ img {
     transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
 }
 
-[data-rv-in] .rv-wipe,
-[data-rv-in].rv-wipe {
+[data-rv-in] .rv-wipe {
   transition: clip-path 1s var(--ease-film) calc(var(--i, 0) * 90ms);
 }
 
