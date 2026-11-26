@@ -12,6 +12,13 @@ export const ui = reactive({
   // bumped by the scene when its finished page appears or goes, so the header re-reads
   // the section under it (App.vue): the scrubbed scene settles after the last scroll event
   toneTick: 0,
+  // the bottom bar (SceneBar): which scene the counter shows (0 — the prologue), whether
+  // its middle asks to scroll, and, like the header, its opacity and whether it has the
+  // page colour or stays clear over the photo
+  scene: 0,
+  sceneCue: false,
+  barOpacity: 1,
+  barSolid: false,
 })
 
 // Calm version: the OS setting, or ?calm in the address bar to preview it.

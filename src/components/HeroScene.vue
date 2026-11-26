@@ -11,6 +11,7 @@ import PhoneScreen from './screens/PhoneScreen.vue'
 import SketchCanvas from './SketchCanvas.vue'
 import VideoScrub from './VideoScrub.vue'
 import { FRAME, EXTEND, LAPTOP, PHONE, SHEET, GLOW, DESIGN } from '../scene/geometry.js'
+import { POSTER } from '../scene/poster.js'
 import { quadToQuad, rectToQuad, toCss, growQuad } from '../lib/homography.js'
 import { ui } from '../state.js'
 
@@ -25,6 +26,7 @@ const props = defineProps({
 const T = {
   sketch: [0.08, 0.3], // K1 -> K2: the sketch appears on the sheet
   push: [0.36, 0.45], // the camera moves in on the laptop for Figma and code…
+  lean: [0.555, 0.62], // …leans in closer as the editor opens, so the code can be read…
   pull: [0.72, 0.79], // …and back out for the hand with the phone
   wake: [0.4, 0.46], // laptop screen wakes up with Figma
   figma: [0.46, 0.56], // layers get selected one by one
@@ -41,7 +43,7 @@ const STATIC_P = 0.84 // the calm version shows this moment without scrolling
 const CHAPTERS = [
   { at: [0.08, 0.4], n: '01', title: 'Ескіз', text: 'Спершу олівець і чистий аркуш.' },
   { at: [0.4, 0.58], n: '02', title: 'Макет', text: 'Той самий екран у Figma, до пікселя.' },
-  { at: [0.58, 0.74], n: '03', title: 'Код', text: 'Макет стає Vue-компонентом.' },
+  { at: [0.58, 0.74], n: '03', title: 'Код', text: 'Макет стає Vue-\u2060компонентом.' }, // U+2060: no line break after the hyphen
   { at: [0.74, 0.88], n: '04', title: 'Живе', text: 'Сторінка, яку ви зараз гортаєте.' },
 ]
 
@@ -54,6 +56,8 @@ const laptopEl = ref(null)
 const phoneEl = ref(null)
 const scrims = ref(null)
 const finalEl = ref(null)
+// K1 fades in over the blurred poster once it has loaded
+const k1In = ref(false)
 
 const vp = reactive({ w: window.innerWidth, h: window.innerHeight })
 const portrait = computed(() => vp.w < vp.h)
@@ -82,11 +86,18 @@ const phoneSize = computed(() => (portrait.value ? { w: vp.w, h: zoomH.value } :
 
 // Smallest set that stays sharp at the closest camera position.
 const frameSet = computed(() => {
-  const closest = portrait.value ? Math.min(SHOTS.laptop().w, SHOTS.phone().w) : SHOTS.close().w
+  const closest = portrait.value ? Math.min(SHOTS.laptop().w, SHOTS.phone().w) : SHOTS.code().w
   const need = FRAME.w * (vp.w / closest) * (window.devicePixelRatio || 1)
   return need <= 960 ? 960 : need <= 1920 ? 1920 : 2736
 })
 const frameSrc = (name) => `${import.meta.env.BASE_URL}frames/${frameSet.value}/${name}.webp`
+
+// the stage is the photo's size; until K1 has loaded it shows the blurred poster
+const stageStyle = {
+  width: `${FRAME.w}px`,
+  height: `${FRAME.h}px`,
+  backgroundImage: `url(${POSTER})`,
+}
 
 const stripStyle = {
   top: { top: `${-EXTEND.top}px`, height: `${EXTEND.top + EXTEND.overlap}px` },
@@ -183,6 +194,9 @@ function wideShot() {
 }
 const SHOTS = {
   close: () => shot(LAPTOP_CENTRE, [0.58, 0.5], LAPTOP_TOP / 0.46),
+  // chapter 03 leans in: the screen is 58% of the viewport wide, the typed code readable;
+  // it still clears the caption on the left (.cap is 24vw wide)
+  code: () => shot(LAPTOP_CENTRE, [0.63, 0.5], LAPTOP_TOP / 0.58),
   // Portrait: the camera frames one thing at a time, in the upper part of the
   // screen, with the captions below it over the desk front and the floor.
   intro: () => shot([1420, 780], [0.5, 0.42], 1700), // the whole desk, as wide as fits
@@ -200,7 +214,11 @@ function mix(a, b, t) {
 const pushAt = (p) => inOut(seg(p, T.push)) * (1 - inOut(seg(p, T.pull)))
 
 function cameraRect(p) {
-  if (!portrait.value) return mix(wideShot(), SHOTS.close(), props.reduced ? 0 : pushAt(p))
+  if (!portrait.value) {
+    if (props.reduced) return wideShot()
+    const near = mix(SHOTS.close(), SHOTS.code(), inOut(seg(p, T.lean)))
+    return mix(wideShot(), near, pushAt(p))
+  }
   let r = mix(SHOTS.intro(), SHOTS.sheet(), inOut(seg(p, [0.02, 0.1])))
   r = mix(r, SHOTS.laptop(), inOut(seg(p, T.push)))
   return mix(r, SHOTS.phone(), inOut(seg(p, [0.72, 0.8])))
@@ -211,6 +229,15 @@ function cameraMap(p) {
   const r = cameraRect(p)
   const s = vp.w / r.w
   return ([x, y]) => [(x - r.x) * s, (y - r.y) * s]
+}
+
+// the scene the bottom bar counts: 0 in the prologue, then the chapter that has begun
+function sceneAt(p) {
+  let n = 0
+  CHAPTERS.forEach((c, i) => {
+    if (p >= c.at[0]) n = i + 1
+  })
+  return n
 }
 
 const state = { p: 0 }
@@ -315,18 +342,41 @@ function render(rawP) {
   if (props.reduced) {
     caps.intro = 1
     caps.chapters.fill(0)
+    // the calm version has no scene to count: the bar keeps the page colour, and the
+    // section in the middle of the screen names the scene (App.vue)
+    ui.barOpacity = 1
+    ui.barSolid = true
+    ui.sceneCue = false
   } else {
     caps.intro = 1 - seg(p, [0.03, 0.075])
     CHAPTERS.forEach((c, i) => {
       caps.chapters[i] = fade(p, c.at) * (1 - zoomT)
     })
-    // The fixed header steps aside during the zoom; the page on the screen
-    // carries its own nav, which lands exactly where the header reappears.
-    // It also steps aside in the laptop close-up, where it would sit on the screen.
-    ui.headerTone = zoomT > 0.5 ? 'dark' : 'light'
-    const away = Math.max(pushAt(p), seg(p, [T.zoom[0], T.zoom[0] + 0.025]))
-    ui.headerOpacity = clamp01(1 - away + seg(p, T.final))
-    if (debug.screen) ui.headerOpacity = 0
+    // Past the end of the pin the page sections own the header and the bottom bar
+    // (App.vue). After a jump or a reload in the middle of the page the scrubbed scene is
+    // still catching up there, and must not set them for a moment it is not showing.
+    const end = tween?.scrollTrigger?.end
+    if (debug.p == null && end != null && window.scrollY > end + 1) {
+      ui.headerOpacity = 1
+      ui.barOpacity = 1
+      ui.barSolid = true
+      ui.sceneCue = false
+    } else {
+      // The fixed header steps aside during the zoom; the page on the screen
+      // carries its own nav, which lands exactly where the header reappears.
+      // It also steps aside in the laptop close-up, where it would sit on the screen.
+      const zoomOut = seg(p, [T.zoom[0], T.zoom[0] + 0.025])
+      ui.headerTone = zoomT > 0.5 ? 'dark' : 'light'
+      ui.headerOpacity = debug.screen ? 0 : clamp01(1 - Math.max(pushAt(p), zoomOut) + seg(p, T.final))
+
+      // The bottom bar counts the scenes and, in the prologue, asks to scroll. It stays
+      // through the close-up, steps aside for the zoom like the header, and comes back
+      // as the bar of the finished page, in the page colour.
+      ui.scene = sceneAt(p)
+      ui.sceneCue = p < 0.04
+      ui.barSolid = seg(p, T.final) > 0
+      ui.barOpacity = debug.screen ? 0 : clamp01(1 - zoomOut + seg(p, T.final))
+    }
   }
 
   if (finalEl.value) {
@@ -412,10 +462,17 @@ onBeforeUnmount(() => {
     <div
       ref="stage"
       class="stage"
-      :style="{ width: FRAME.w + 'px', height: FRAME.h + 'px' }"
+      :style="stageStyle"
       aria-hidden="true"
     >
-      <img class="frame" :src="frameSrc('k1')" alt="" decoding="async" />
+      <img
+        class="frame frame--k1"
+        :class="{ 'is-in': k1In }"
+        :src="frameSrc('k1')"
+        alt=""
+        decoding="async"
+        @load="k1In = true"
+      />
       <img ref="k2" class="frame" :src="frameSrc('k2')" alt="" decoding="async" />
       <SketchCanvas
         v-if="!reduced && !sketch.failed"
@@ -465,8 +522,11 @@ onBeforeUnmount(() => {
       <div class="cap cap--intro" :style="{ opacity: caps.intro }">
         <p class="cap__n">MOISEIEV · Пролог</p>
         <p class="cap__title">Фронтенд-розробник</p>
-        <p class="cap__text">Промо-сторінки з анімаціями. У верстці з 2016 року.</p>
-        <p class="cap__hint">Гортайте — покажу, як ескіз стає сторінкою</p>
+        <p class="cap__text">Промо-сторінки з&nbsp;анімаціями. У&nbsp;верстці з&nbsp;2016&nbsp;року.</p>
+        <!-- on wide screens the bottom bar asks to scroll (CreditsBar), so the line drops it -->
+        <p class="cap__hint">
+          <span class="cap__hint-go" :class="{ 'is-kept': reduced }">Гортайте — </span>покажу, як ескіз стає сторінкою
+        </p>
       </div>
       <div
         v-for="(c, i) in CHAPTERS"
@@ -483,7 +543,7 @@ onBeforeUnmount(() => {
     <!-- data-tone: once the page is in place (pointer-events on), the header reads it as a
          page section and gets its solid bar, so the title does not run under the nav when
          the scene scrolls away; the bar is the page colour, the same as the letterbox -->
-    <div v-if="!reduced" ref="finalEl" class="scene__final" data-tone="dark">
+    <div v-if="!reduced" ref="finalEl" class="scene__final" data-tone="dark" data-scene="4">
       <SiteHero :with-nav="false" live />
     </div>
   </section>
@@ -505,6 +565,8 @@ onBeforeUnmount(() => {
   top: 0;
   transform-origin: 0 0;
   will-change: transform;
+  /* the poster (scene/poster.js) fills the photo's box */
+  background-size: 100% 100%;
 }
 
 .frame {
@@ -514,6 +576,15 @@ onBeforeUnmount(() => {
   height: 100%;
   user-select: none;
   pointer-events: none;
+}
+
+.frame--k1 {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.frame--k1.is-in {
+  opacity: 1;
 }
 
 .frame--k5 {
@@ -578,15 +649,15 @@ onBeforeUnmount(() => {
   top: 0;
   height: 70vh;
   background:
-    radial-gradient(90% 100% at 0% 0%, rgba(8, 7, 6, 0.6), rgba(8, 7, 6, 0) 62%),
+    radial-gradient(90% 100% at 0% 0%, rgba(8, 7, 6, 0.72), rgba(8, 7, 6, 0) 62%),
     linear-gradient(rgba(8, 7, 6, 0.45), rgba(8, 7, 6, 0) 32%);
 }
 
+/* under the bottom bar (SceneBar), whose credits sit on the photo */
 .scrim--bottom {
-  display: none;
   bottom: 0;
-  height: 46vh;
-  background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.66));
+  height: 24vh;
+  background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.55));
 }
 
 .scene__captions {
@@ -603,11 +674,29 @@ onBeforeUnmount(() => {
   left: 0;
   top: 0;
   max-width: min(34rem, 24vw);
+  text-shadow: 0 0 24px rgba(8, 7, 6, 0.5);
 }
 
-/* the intro is on the wide shot, nothing to keep clear of */
+/* the intro is on the wide shot: only its small lines keep inside the dark glass of the
+   window, short of the white frame, where they could not be read */
 .cap--intro {
   max-width: 48rem;
+}
+
+@media (orientation: landscape) {
+  .cap--intro .cap__text {
+    max-width: 17em;
+  }
+
+  .cap--intro .cap__hint {
+    max-width: min(30em, 26vw);
+    text-wrap: balance;
+  }
+
+  /* the bar asks to scroll there; the calm version has no such cue and keeps the word */
+  .cap__hint-go:not(.is-kept) {
+    display: none;
+  }
 }
 
 @media (orientation: portrait) {
@@ -616,13 +705,16 @@ onBeforeUnmount(() => {
     background: linear-gradient(rgba(8, 7, 6, 0.55), rgba(8, 7, 6, 0));
   }
 
+  /* denser: the amber scene number lands on lit wood, the pencil, the eraser */
   .scrim--bottom {
-    display: block;
+    height: 56vh;
+    background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.58) 48%, rgba(8, 7, 6, 0.88));
   }
 
+  /* above the bottom bar (--bar in base.css; no container here, so vw stands in for cqi) */
   .scene__captions {
     top: auto;
-    bottom: max(28px, 7vh);
+    bottom: calc(max(52px, 4.6vw) + max(16px, 2.5vh));
   }
 
   .cap {
@@ -634,6 +726,11 @@ onBeforeUnmount(() => {
 
 .cap p {
   margin: 0;
+}
+
+.cap__title,
+.cap__line {
+  text-wrap: balance;
 }
 
 /* the scene number, as on the title card: tracked credits in the lamp's amber */
@@ -652,8 +749,8 @@ onBeforeUnmount(() => {
 
 .cap__text {
   margin-top: 0.8em !important;
-  font: 300 clamp(15px, 1.2vw, 18px) / 1.55 var(--serif-text);
-  opacity: 0.88;
+  font: 400 clamp(15px, 1.2vw, 18px) / 1.55 var(--serif-text);
+  opacity: 0.9;
 }
 
 /* a chapter's line: what happens in this scene, like a narrator's line */
@@ -668,7 +765,7 @@ onBeforeUnmount(() => {
   font: 400 11px / 1.4 var(--credits);
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  opacity: 0.6;
+  opacity: 0.72;
 }
 
 /* film grain over the photo: fine noise, flickering */
