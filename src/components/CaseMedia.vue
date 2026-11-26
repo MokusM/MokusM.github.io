@@ -1,14 +1,11 @@
 <script setup>
 // One picture or video of a case (src/content/cases.js). Without `src` it is a
-// placeholder frame with a hint of what goes there. `frame` draws a Figma-style
-// selection around it (the list preview), `label` is the frame's name above it.
-// Videos play muted in a loop only while on screen.
+// placeholder frame with a hint of what goes there. Videos play muted in a loop only
+// while on screen.
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
   media: { type: Object, default: () => ({}) },
-  frame: { type: Boolean, default: false },
-  label: { type: String, default: '' },
   eager: { type: Boolean, default: false },
 })
 
@@ -32,11 +29,7 @@ onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
-  <figure
-    class="media"
-    :class="{ 'media--frame': frame, 'media--empty': !src }"
-    :style="{ aspectRatio: media.ratio || '16 / 10' }"
-  >
+  <figure class="media" :class="{ 'media--empty': !src }" :style="{ aspectRatio: media.ratio || '16 / 10' }">
     <video
       v-if="src && isVideo"
       ref="video"
@@ -58,13 +51,6 @@ onBeforeUnmount(() => io?.disconnect())
       decoding="async"
     />
     <span v-else class="media__hint">{{ media.hint }}</span>
-    <template v-if="frame">
-      <figcaption v-if="label" class="media__label">{{ label }}</figcaption>
-      <i class="media__handle media__handle--tl" />
-      <i class="media__handle media__handle--tr" />
-      <i class="media__handle media__handle--br" />
-      <i class="media__handle media__handle--bl" />
-    </template>
   </figure>
 </template>
 
@@ -97,101 +83,9 @@ onBeforeUnmount(() => io?.disconnect())
   left: 14px;
   right: 14px;
   bottom: 12px;
-  font: 500 11px / 1.45 var(--mono);
-  letter-spacing: 0.06em;
+  font: 400 11px / 1.45 var(--credits);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.55;
-}
-
-/* Figma selection: blue outline, square handles, frame name above */
-.media--frame {
-  outline: 1px solid #0d99ff;
-  outline-offset: 0;
-}
-
-.media__label {
-  position: absolute;
-  left: -1px;
-  bottom: calc(100% + 8px);
-  font: 500 11px / 1 var(--mono);
-  letter-spacing: 0.04em;
-  color: #0d99ff;
-  white-space: nowrap;
-}
-
-.media__handle {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 1px solid #0d99ff;
-  background: #fff;
-}
-
-.media__handle--tl {
-  left: -4px;
-  top: -4px;
-}
-.media__handle--tr {
-  right: -4px;
-  top: -4px;
-}
-.media__handle--br {
-  right: -4px;
-  bottom: -4px;
-}
-.media__handle--bl {
-  left: -4px;
-  bottom: -4px;
-}
-
-/* «Кіно»: the Figma selection becomes a camera viewfinder —
-   corner brackets instead of handles, the frame name in credits type */
-.media--frame {
-  outline: 0;
-}
-
-.media__label {
-  bottom: calc(100% + 20px);
-  color: var(--ink);
-  font: 400 11px / 1 var(--credits);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
-.media__handle {
-  width: 18px;
-  height: 18px;
-  border: 0 solid var(--ink);
-  background: none;
-}
-
-.media__handle--tl {
-  left: -10px;
-  top: -10px;
-  border-width: 1.5px 0 0 1.5px;
-}
-
-.media__handle--tr {
-  right: -10px;
-  top: -10px;
-  border-width: 1.5px 1.5px 0 0;
-}
-
-.media__handle--br {
-  right: -10px;
-  bottom: -10px;
-  border-width: 0 1.5px 1.5px 0;
-}
-
-.media__handle--bl {
-  left: -10px;
-  bottom: -10px;
-  border-width: 0 0 1.5px 1.5px;
-}
-
-.media__hint {
-  font-family: var(--credits);
-  letter-spacing: 0.2em;
 }
 </style>

@@ -10,7 +10,7 @@ import { ui } from '../state.js'
     :data-header-tone="ui.headerTone"
     :style="{ opacity: ui.headerOpacity, visibility: ui.headerOpacity > 0 ? 'visible' : 'hidden' }"
   >
-    <SiteNav />
+    <SiteNav interactive />
   </header>
 </template>
 

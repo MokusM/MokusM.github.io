@@ -83,6 +83,86 @@ img {
   color: #e6a27a;
 }
 
+/* ── motion shared by the sections ── */
+
+:root {
+  /* a quick start and a long, soft landing: titles coming up, a frame settling */
+  --ease-film: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* An underlined link: the line is drawn as a background, so under the pointer it can run
+   out to the right and be drawn again from the left. */
+.line-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+}
+
+.line-link:hover,
+.line-link:focus-visible {
+  animation: line-redraw 0.8s var(--ease-film);
+}
+
+@keyframes line-redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  40% {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
+  41% {
+    background-position: 0 100%;
+    background-size: 0% 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Things that come in as the page scrolls (lib/reveal.js marks the element data-rv,
+   then data-rv-in). `--i` delays a part, so the parts of one block come one after another. */
+
+/* a line rising from under its own edge; the window is a little larger than the line,
+   so descenders and the slant of an italic are not cut once it is in place */
+.rv-rise {
+  display: block;
+  clip-path: inset(-0.14em -0.12em -0.26em);
+}
+
+.rv-rise > * {
+  display: block;
+  transition: transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
+}
+
+[data-rv]:not([data-rv-in]) .rv-rise > * {
+  transform: translateY(135%);
+}
+
+/* fading up */
+.rv-up {
+  transition:
+    opacity 0.9s ease calc(var(--i, 0) * 90ms),
+    transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
+}
+
+[data-rv]:not([data-rv-in]) .rv-up,
+[data-rv].rv-up:not([data-rv-in]) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+/* drawn from the left, like a label being typed */
+.rv-wipe {
+  clip-path: inset(-0.3em -0.3em -0.3em 0);
+  transition: clip-path 1s var(--ease-film) calc(var(--i, 0) * 90ms);
+}
+
+[data-rv]:not([data-rv-in]) .rv-wipe,
+[data-rv].rv-wipe:not([data-rv-in]) {
+  clip-path: inset(-0.3em 100% -0.3em 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

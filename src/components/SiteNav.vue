@@ -2,6 +2,13 @@
 // One nav for the fixed header and for every copy of the page on the screens,
 // so at the end of the zoom they land on exactly the same pixels.
 import LogoMark from './LogoMark.vue'
+import RollText from './RollText.vue'
+
+defineProps({
+  // the fixed header, the one that can be pointed at: its labels roll under the pointer.
+  // The copies on the screens are plain text of the same width.
+  interactive: { type: Boolean, default: false },
+})
 </script>
 
 <template>
@@ -11,10 +18,18 @@ import LogoMark from './LogoMark.vue'
       <span class="site-nav__word">MOISEIEV</span>
     </a>
     <ul class="site-nav__links">
-      <li><a href="#cases">Кейси</a></li>
-      <li><a href="#skills">Навички</a></li>
-      <li><a href="#contact">Контакти</a></li>
-      <li><a class="site-nav__cta" href="#contact">Написати</a></li>
+      <li>
+        <a href="#cases"><RollText text="Кейси" :split="interactive" /></a>
+      </li>
+      <li>
+        <a href="#skills"><RollText text="Навички" :split="interactive" /></a>
+      </li>
+      <li>
+        <a href="#contact"><RollText text="Контакти" :split="interactive" /></a>
+      </li>
+      <li>
+        <a class="site-nav__cta line-link" href="#contact"><RollText text="Написати" :split="interactive" /></a>
+      </li>
     </ul>
   </nav>
 </template>
@@ -63,9 +78,10 @@ a {
   list-style: none;
 }
 
+/* the underline is a background line (.line-link, base.css), redrawn under the pointer;
+   the extra pixel keeps the box as tall as it was with a border */
 .site-nav__cta {
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid currentColor;
+  padding-bottom: calc(0.35em + 1px);
 }
 
 @container (max-width: 720px) {

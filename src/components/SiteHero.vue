@@ -5,6 +5,8 @@
 // is the title, the cases are the next scenes, the contacts the closing credits.
 import SiteNav from './SiteNav.vue'
 import CreditsBar from './CreditsBar.vue'
+import RollText from './RollText.vue'
+import { vMagnetic } from '../lib/magnetic.js'
 import { CASES, caseNumber } from '../content/cases.js'
 import { caseHref, openCase } from '../lib/case-route.js'
 import { STILL_TIMECODE } from '../lib/timecode.js'
@@ -57,8 +59,14 @@ function open(e, slug) {
           верстаю промо-сторінки з&nbsp;анімаціями на&nbsp;Vue&nbsp;3 і&nbsp;Nuxt, понад 60&nbsp;проєктів.
         </p>
         <div class="hero__actions">
-          <a class="hero__btn hero__btn--solid" href="#cases">Дивитися кейси</a>
-          <a class="hero__btn" href="#contact">Обговорити проєкт</a>
+          <!-- the title says how a button moves matters, so on the real page these two do:
+               they lean towards the pointer, their letters roll, the line is redrawn -->
+          <a v-magnetic="live" class="hero__btn hero__btn--solid line-link" href="#cases">
+            <RollText text="Дивитися кейси" :split="live" />
+          </a>
+          <a v-magnetic="live" class="hero__btn line-link" href="#contact">
+            <RollText text="Обговорити проєкт" :split="live" />
+          </a>
         </div>
       </div>
     </div>
@@ -288,22 +296,41 @@ function open(e, slug) {
   margin-top: calc(2.2 * var(--u));
 }
 
-/* the buttons are underlined credits, the first one with a play mark */
+/* The buttons are underlined credits, the first one with a play mark. The underline is
+   a background line (.line-link, base.css); the extra pixel of padding keeps the box as
+   tall as it was with a border. Positioned only for the hit area below: the things
+   Figma measures (.hero__actions and up) stay unpositioned. */
 .hero__btn {
-  padding: 0 0 calc(0.7 * var(--u));
-  border-bottom: 1px solid currentColor;
+  position: relative;
+  padding: 0 0 calc(0.7 * var(--u) + 1px);
   color: var(--ink);
   font: 400 max(11px, calc(0.84 * var(--u))) / 1 var(--credits);
   letter-spacing: 0.28em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+/* a wider field around the button: it starts leaning before the pointer is on the text */
+.hero__btn::after {
+  content: '';
+  position: absolute;
+  inset: -18px -22px;
 }
 
 .hero__btn--solid::before {
   content: '▶';
+  display: inline-block;
   margin-right: calc(1 * var(--u));
   color: var(--accent);
   font-size: 0.75em;
+  transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* the play mark jumps forward, with a little overshoot */
+.hero__btn--solid:hover::before,
+.hero__btn--solid:focus-visible::before {
+  transform: translateX(0.45em) scale(1.25);
 }
 
 /* ── the cases: stills of the next scenes ── */
