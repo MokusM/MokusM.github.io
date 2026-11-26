@@ -523,10 +523,9 @@ onBeforeUnmount(() => {
         <p class="cap__n">MOISEIEV · Пролог</p>
         <p class="cap__title">Фронтенд-розробник</p>
         <p class="cap__text">Промо-сторінки з&nbsp;анімаціями. У&nbsp;верстці з&nbsp;2016&nbsp;року.</p>
-        <!-- on wide screens the bottom bar asks to scroll (CreditsBar), so the line drops it -->
-        <p class="cap__hint">
-          <span class="cap__hint-go" :class="{ 'is-kept': reduced }">Гортайте — </span>покажу, як ескіз стає сторінкою
-        </p>
+        <!-- on wide screens the bottom bar says this line (CreditsBar); here it would fall
+             on the white window sill. The calm version has no such cue and keeps it. -->
+        <p class="cap__hint" :class="{ 'is-kept': reduced }">Гортайте — покажу, як ескіз стає сторінкою</p>
       </div>
       <div
         v-for="(c, i) in CHAPTERS"
@@ -657,7 +656,7 @@ onBeforeUnmount(() => {
 .scrim--bottom {
   bottom: 0;
   height: 24vh;
-  background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.55));
+  background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.64));
 }
 
 .scene__captions {
@@ -677,24 +676,45 @@ onBeforeUnmount(() => {
   text-shadow: 0 0 24px rgba(8, 7, 6, 0.5);
 }
 
-/* the intro is on the wide shot: only its small lines keep inside the dark glass of the
-   window, short of the white frame, where they could not be read */
 .cap--intro {
   max-width: 48rem;
 }
 
+/* The opening titles sit on the window. Its glass is dark, but only down to a third of
+   the photo's height and 37% of its width; past that come the white frame and the sill,
+   the brightest part of the picture, where light type cannot be read. So the block
+   starts high and is kept short (the line about scrolling goes to the bottom bar), and
+   it brings its own pool of shade, which dims the frame behind the end of the title and
+   fades with the titles as the first scroll takes them away. */
 @media (orientation: landscape) {
+  .scene__captions {
+    top: clamp(72px, 11vh, 130px);
+  }
+
+  .cap--intro {
+    /* keeps the pool behind the type, not behind the photo */
+    isolation: isolate;
+  }
+
+  .cap--intro::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -6vw -9vw -7vw -7vw;
+    background: radial-gradient(
+      closest-side,
+      rgba(8, 7, 6, 0.74),
+      rgba(8, 7, 6, 0.66) 50%,
+      rgba(8, 7, 6, 0.42) 78%,
+      rgba(8, 7, 6, 0)
+    );
+  }
+
   .cap--intro .cap__text {
     max-width: 17em;
   }
 
-  .cap--intro .cap__hint {
-    max-width: min(30em, 26vw);
-    text-wrap: balance;
-  }
-
-  /* the bar asks to scroll there; the calm version has no such cue and keeps the word */
-  .cap__hint-go:not(.is-kept) {
+  .cap__hint:not(.is-kept) {
     display: none;
   }
 }
@@ -722,6 +742,12 @@ onBeforeUnmount(() => {
     bottom: 0;
     max-width: 34rem;
   }
+
+  /* one line on a phone: in two the block grows up onto the white sheet
+     (two classes: the `font` shorthand of .cap__title comes later in this file) */
+  .cap .cap__title {
+    font-size: min(9.6vw, 56px);
+  }
 }
 
 .cap p {
@@ -741,22 +767,23 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
+/* Over the photo the italic is Light (300), one step up from the ExtraLight of the title
+   card: on a plain dark card the hairlines hold, over a picture they break up. */
 .cap__title {
   margin-top: 0.35em !important;
-  font: italic 200 clamp(40px, 4.6vw, 72px) / 1.02 var(--serif-display);
+  font: italic 300 clamp(40px, 4.6vw, 72px) / 1.02 var(--serif-display);
   letter-spacing: -0.02em;
 }
 
 .cap__text {
   margin-top: 0.8em !important;
   font: 400 clamp(15px, 1.2vw, 18px) / 1.55 var(--serif-text);
-  opacity: 0.9;
 }
 
 /* a chapter's line: what happens in this scene, like a narrator's line */
 .cap__line {
   margin-top: 0.5em !important;
-  font: italic 200 clamp(22px, 2.1vw, 34px) / 1.2 var(--serif-display);
+  font: italic 300 clamp(22px, 2.1vw, 34px) / 1.2 var(--serif-display);
   letter-spacing: -0.01em;
 }
 
