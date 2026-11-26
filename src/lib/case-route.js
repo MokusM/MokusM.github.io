@@ -26,13 +26,26 @@ if (typeof window !== 'undefined') {
 
 export const caseHref = (slug) => PREFIX + slug
 
-export function openCase(slug) {
+// Where on the screen the case was opened from: the rectangle of the cover the visitor
+// clicked ({ left, top, width, height }), so the case page can grow out of it. Set by
+// openCase, read once by the page as it comes in (CasePage).
+let origin = null
+
+export function openCase(slug, from = null) {
   if (route.slug) {
+    origin = null
     window.location.replace(PREFIX + slug)
   } else {
+    origin = from
     pushed = true
     window.location.hash = PREFIX + slug
   }
+}
+
+export function takeOrigin() {
+  const from = origin
+  origin = null
+  return from
 }
 
 export function closeCase() {

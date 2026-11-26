@@ -19,13 +19,16 @@ defineProps({
 </script>
 
 <template>
-  <div class="cut" :class="`cut--${side}`">
+  <!-- Once a good third of the frame is in view it opens from a slit to the full scope
+       frame, and then the caption comes up like a subtitle (the delays below). The
+       mode is on data-side, not a class: v-reveal marks this element, and a bound
+       class would be one more reason for Vue to rewrite its attributes. -->
+  <div v-reveal="0.35" class="cut" :data-side="side">
     <FilmStill :frame="frame" :focus="focus" :zoom="zoom" :zoom-tall="zoomTall" />
-    <!-- the caption comes up like a subtitle once the still is on screen -->
-    <div v-reveal class="cut__cap">
-      <p v-if="label" class="cut__label rv-wipe">{{ label }}</p>
+    <div class="cut__cap">
+      <p v-if="label" class="cut__label rv-wipe" style="--i: 7">{{ label }}</p>
       <p class="cut__line">
-        <span class="rv-rise" style="--i: 2"><span>{{ line }}</span></span>
+        <span class="rv-rise" style="--i: 9"><span>{{ line }}</span></span>
       </p>
     </div>
   </div>
@@ -39,6 +42,17 @@ defineProps({
   min-height: 300px;
   overflow: hidden;
   color: var(--on-photo);
+  clip-path: inset(0);
+}
+
+/* before it has come in: a slit across the middle, like a shutter about to open; the
+   move is on the way in only, so the slit itself is set at once */
+.cut[data-rv]:not([data-rv-in]) {
+  clip-path: inset(49.6% 0);
+}
+
+.cut[data-rv-in] {
+  transition: clip-path 1.6s var(--ease-film);
 }
 
 /* the caption sits in a lower corner, over a scrim of its own */
@@ -51,7 +65,7 @@ defineProps({
   background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.74) 78%);
 }
 
-.cut--right .cut__cap {
+.cut[data-side='right'] .cut__cap {
   text-align: right;
 }
 
@@ -76,8 +90,8 @@ defineProps({
   text-wrap: balance;
 }
 
-.cut--right .cut__line,
-.cut--right .cut__label {
+.cut[data-side='right'] .cut__line,
+.cut[data-side='right'] .cut__label {
   margin-left: auto !important;
 }
 

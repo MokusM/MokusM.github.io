@@ -19,8 +19,11 @@ const props = defineProps({
 const base = import.meta.env.BASE_URL
 const src = (set) => `${base}frames/${set}/${props.frame}.webp`
 
+const PUSH = 0.08 // how much closer the camera gets while the still crosses the screen
+
 const root = ref(null)
 const shift = ref(0)
+const grow = ref(1)
 let io = null
 let frame = 0
 let seen = false
@@ -30,8 +33,13 @@ function update() {
   if (!root.value) return
   const r = root.value.getBoundingClientRect()
   // −1 when the still enters from below, +1 when it leaves at the top
-  const t = (window.innerHeight / 2 - (r.top + r.height / 2)) / (window.innerHeight / 2 + r.height / 2)
-  shift.value = Math.max(-1, Math.min(1, t)) * props.drift
+  const t = Math.max(
+    -1,
+    Math.min(1, (window.innerHeight / 2 - (r.top + r.height / 2)) / (window.innerHeight / 2 + r.height / 2)),
+  )
+  shift.value = t * props.drift
+  // a slow push-in on the detail, scrubbed by the scroll like the rest of the film
+  grow.value = 1 + (PUSH * (t + 1)) / 2
 }
 
 function onScroll() {
@@ -71,6 +79,7 @@ onBeforeUnmount(() => {
         '--zoom': zoom,
         '--zoom-tall': zoomTall,
         '--shift': shift + '%',
+        '--grow': grow,
       }"
     />
     <i class="still__shade" />
@@ -93,7 +102,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 112%;
   object-fit: cover;
-  transform: translate3d(0, var(--shift, 0%), 0) scale(var(--zoom));
+  transform: translate3d(0, var(--shift, 0%), 0) scale(calc(var(--zoom) * var(--grow, 1)));
   will-change: transform;
 }
 
@@ -108,7 +117,7 @@ onBeforeUnmount(() => {
 
 @media (orientation: portrait) {
   .still__img {
-    transform: translate3d(0, var(--shift, 0%), 0) scale(var(--zoom-tall));
+    transform: translate3d(0, var(--shift, 0%), 0) scale(calc(var(--zoom-tall) * var(--grow, 1)));
   }
 }
 </style>

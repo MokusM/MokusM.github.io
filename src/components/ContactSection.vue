@@ -2,18 +2,51 @@
 // About, skills and contacts: scene 06, the closing credits. Facts and contacts come
 // from the old site (mokusm.github.io); the skills are the current stack from the brief.
 // Before the contact card the desk comes back once more: K1, the clean sheet.
-// Each block comes in as it scrolls into view (lib/reveal.js), line after line, the way
-// closing credits come up.
+// The lines of "about" and "skills" roll through the frame as the page scrolls, like the
+// credits at the end of a film (lib/credits.js), and the figures count up as they arrive;
+// the contact card and the signature come in once, when they scroll into view
+// (lib/reveal.js).
+import { reactive } from 'vue'
+import gsap from 'gsap'
 import LogoMark from './LogoMark.vue'
 import SceneCut from './SceneCut.vue'
 import RollText from './RollText.vue'
 import { vReveal } from '../lib/reveal.js'
+import { vCredit } from '../lib/credits.js'
+import { reducedMotion } from '../state.js'
 
+// `count`: a figure that counts up to its value when the facts come into view
 const FACTS = [
-  { value: '2016', label: 'у верстці' },
-  { value: '60+', label: 'готових проєктів' },
+  { value: '2016', label: 'у верстці', count: { from: 2000, to: 2016 } },
+  { value: '60+', label: 'готових проєктів', count: { from: 0, to: 60, suffix: '+' } },
   { value: '2 місце', label: 'DevChallenge 11, Front-end, Pro' },
 ]
+
+// What each fact shows right now. A figure that will count up waits at its start, so it
+// does not jump back to it in view when the count begins; the calm version, which never
+// counts, shows the value itself.
+const shown = reactive(
+  FACTS.map((f) => (f.count && !reducedMotion ? f.count.from + (f.count.suffix ?? '') : f.value)),
+)
+
+// fired once by v-reveal on the list of facts; the calm version never fires it
+function countUp() {
+  FACTS.forEach((f, i) => {
+    if (!f.count) return
+    const { from, to, suffix = '' } = f.count
+    const n = { v: from }
+    shown[i] = from + suffix
+    gsap.to(n, {
+      v: to,
+      duration: 1.8,
+      delay: 0.2 + i * 0.15,
+      ease: 'power2.out',
+      onUpdate: () => {
+        shown[i] = Math.round(n.v) + suffix
+      },
+    })
+  })
+}
 
 const SKILLS = ['Vue 3 · Nuxt', 'GSAP · ScrollTrigger', 'Pixi.js', 'SCSS · анімації CSS і SVG', 'Figma → код']
 
@@ -31,26 +64,25 @@ const EMAIL = 'moceevmukola@gmail.com'
   <section class="contact" data-tone="dark" data-scene="6">
     <p v-reveal class="contact__scene rv-up">Сцена 06 — Титри</p>
 
-    <div id="about" v-reveal class="contact__block contact__about">
-      <p class="contact__eyebrow rv-up">Про мене</p>
-      <p class="contact__lead rv-up" style="--i: 1">
+    <!-- the credits proper: every line rolls through the frame on its own (v-credit) -->
+    <div id="about" class="contact__block contact__about">
+      <p v-credit class="contact__eyebrow">Про мене</p>
+      <p v-credit class="contact__lead">
         Верстаю з&nbsp;2016 року. Люблю складні макети й&nbsp;анімації, а&nbsp;в&nbsp;команді ще
         й&nbsp;навчав верстальників і&nbsp;допомагав з&nbsp;технічними питаннями.
       </p>
-      <ul class="contact__facts">
-        <li v-for="(f, i) in FACTS" :key="f.value" class="rv-up" :style="{ '--i': 2 + i }">
-          <b>{{ f.value }}</b>
+      <ul v-reveal="0.6" class="contact__facts" @reveal="countUp">
+        <li v-for="(f, i) in FACTS" :key="f.label" v-credit>
+          <b>{{ shown[i] }}</b>
           <span>{{ f.label }}</span>
         </li>
       </ul>
     </div>
 
-    <div id="skills" v-reveal class="contact__block">
-      <p class="contact__eyebrow rv-up">Навички</p>
+    <div id="skills" class="contact__block">
+      <p v-credit class="contact__eyebrow">Навички</p>
       <ul class="contact__skills">
-        <li v-for="(s, i) in SKILLS" :key="s">
-          <span class="rv-rise" :style="{ '--i': i }"><span>{{ s }}</span></span>
-        </li>
+        <li v-for="s in SKILLS" :key="s" v-credit>{{ s }}</li>
       </ul>
     </div>
 
@@ -285,6 +317,22 @@ const EMAIL = 'moceevmukola@gmail.com'
 .contact__lead {
   margin-top: 0 !important;
   font-weight: 300;
+  /* its own opacity, for the rolling line below */
+  --o: 0.85;
+}
+
+/* A line of the credits as it rolls through the frame (lib/credits.js writes --credit and
+   --credit-y): it fades in out of the bottom bar, travels a little more than the page,
+   and fades out towards the top one. Comes after the rules above on purpose: it takes
+   over their `opacity`, keeping it as --o. */
+[data-credit] {
+  opacity: calc(var(--credit, 1) * var(--o, 1));
+  transform: translate3d(0, var(--credit-y, 0px), 0);
+}
+
+/* figures of one width, so a number that counts up does not push its label about */
+.contact__facts b {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .contact__facts li {
