@@ -10,6 +10,7 @@ import LaptopScreen from './screens/LaptopScreen.vue'
 import PhoneScreen from './screens/PhoneScreen.vue'
 import SketchCanvas from './SketchCanvas.vue'
 import VideoScrub from './VideoScrub.vue'
+import RollText from './RollText.vue'
 import { FRAME, EXTEND, LAPTOP, PHONE, SHEET, GLOW, DESIGN } from '../scene/geometry.js'
 import { POSTER } from '../scene/poster.js'
 import { quadToQuad, rectToQuad, toCss, growQuad } from '../lib/homography.js'
@@ -132,7 +133,8 @@ function onSketchReady() {
   render(state.p)
 }
 const FIGMA_LAYERS = 6
-const caps = reactive({ intro: 1, chapters: CHAPTERS.map(() => 0) })
+// `skip`: the «Пропустити пролог» button, there until the zoom begins
+const caps = reactive({ intro: 1, chapters: CHAPTERS.map(() => 0), skip: 1 })
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
 const seg = (p, [a, b]) => clamp01((p - a) / (b - a))
@@ -361,6 +363,7 @@ function render(rawP) {
       ui.barOpacity = 1
       ui.barSolid = true
       ui.sceneCue = false
+      caps.skip = 0
     } else {
       // The fixed header steps aside during the zoom; the page on the screen
       // carries its own nav, which lands exactly where the header reappears.
@@ -376,6 +379,8 @@ function render(rawP) {
       ui.sceneCue = p < 0.04
       ui.barSolid = seg(p, T.final) > 0
       ui.barOpacity = debug.screen ? 0 : clamp01(1 - zoomOut + seg(p, T.final))
+      // the skip button goes with them: from the zoom on, the title card is a moment away
+      caps.skip = debug.screen ? 0 : 1 - zoomOut
     }
   }
 
@@ -420,6 +425,31 @@ function placeScreens() {
   })
 }
 
+// «Пропустити пролог»: a cut to the title card, for whoever came for the facts and not
+// the film (a recruiter with a minute). The scene is scrubbed, so a plain jump of the
+// scroll would play the whole prologue in fast-forward. Instead the picture dips to
+// black, the scroll jumps to the end of the pin and the scrub is settled at once, and
+// the title card comes up out of the black.
+const CUT_MS = 280
+const cut = ref(false)
+let cutTimer = 0
+function skipPrologue() {
+  const st = tween?.scrollTrigger
+  if (!st || cut.value) return
+  cut.value = true
+  cutTimer = setTimeout(() => {
+    window.scrollTo({ top: Math.ceil(st.end), behavior: 'instant' })
+    ScrollTrigger.update()
+    st.getTween()?.progress(1)
+    tween.progress(1)
+    render(1)
+    // the button is gone by now: the focus goes to the first button of the title card
+    // (the card's own nav is hidden there, the fixed header stands in for it)
+    finalEl.value?.querySelector('.hero__actions a')?.focus({ preventScroll: true })
+    cut.value = false
+  }, CUT_MS)
+}
+
 let resizeTimer = 0
 function onResize() {
   clearTimeout(resizeTimer)
@@ -450,6 +480,7 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+  clearTimeout(cutTimer)
   clearTimeout(resizeTimer)
   window.removeEventListener('resize', onResize)
   tween?.scrollTrigger?.kill()
@@ -522,7 +553,7 @@ onBeforeUnmount(() => {
       <div class="cap cap--intro" :style="{ opacity: caps.intro }">
         <p class="cap__n">MOISEIEV · Пролог</p>
         <p class="cap__title">Фронтенд-розробник</p>
-        <p class="cap__text">Промо-сторінки з&nbsp;анімаціями. У&nbsp;верстці з&nbsp;2016&nbsp;року.</p>
+        <p class="cap__text">Сайти й&nbsp;інтерфейси з&nbsp;анімацією. У&nbsp;верстці з&nbsp;2016&nbsp;року.</p>
         <!-- on wide screens the bottom bar says this line (CreditsBar); here it would fall
              on the white window sill. The calm version has no such cue and keeps it. -->
         <p class="cap__hint" :class="{ 'is-kept': reduced }">Гортайте — покажу, як ескіз стає сторінкою</p>
@@ -545,6 +576,19 @@ onBeforeUnmount(() => {
     <div v-if="!reduced" ref="finalEl" class="scene__final" data-tone="dark" data-scene="4">
       <SiteHero :with-nav="false" live />
     </div>
+
+    <!-- a real button over the photo, above the bottom bar; the calm version has no
+         prologue to skip. The black it cuts through lies over everything in the scene. -->
+    <button
+      v-if="!reduced"
+      type="button"
+      class="scene__skip line-link"
+      :style="{ opacity: caps.skip, visibility: caps.skip > 0.01 ? 'visible' : 'hidden' }"
+      @click="skipPrologue"
+    >
+      <RollText text="Пропустити пролог" />
+    </button>
+    <div v-if="!reduced" class="scene__cut" :class="{ 'is-on': cut }" aria-hidden="true" />
   </section>
 </template>
 
@@ -822,5 +866,72 @@ onBeforeUnmount(() => {
   inset: 0;
   opacity: 0;
   pointer-events: none;
+}
+
+/* «Пропустити пролог»: an underlined credit with a fast-forward mark, bottom right, just
+   above the bottom bar (--bar in base.css; no container here, so vw stands in for cqi).
+   Only background-color is reset: the underline is the background image of .line-link. */
+.scene__skip {
+  position: absolute;
+  z-index: 3;
+  right: max(16px, 4vw);
+  bottom: calc(max(52px, 4.6vw) + clamp(12px, 2.4vh, 28px));
+  padding: 0 0 7px;
+  border: 0;
+  background-color: transparent;
+  color: var(--on-photo);
+  font: 400 max(11px, 0.74vw) / 1 var(--credits);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(8, 7, 6, 0.6);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* a wider field to hit, a finger's width on a phone */
+.scene__skip::before {
+  content: '';
+  position: absolute;
+  inset: -18px -20px;
+}
+
+.scene__skip::after {
+  content: '▶▶';
+  display: inline-block;
+  margin-left: 0.9em;
+  color: var(--accent);
+  font-size: 0.72em;
+  letter-spacing: -0.1em;
+  transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.scene__skip:hover::after,
+.scene__skip:focus-visible::after {
+  transform: translateX(0.45em);
+}
+
+/* on a tall screen the titles take the bottom, so the button sits top right, under the nav */
+@media (orientation: portrait) {
+  .scene__skip {
+    top: clamp(64px, 9.5vh, 96px);
+    bottom: auto;
+    font-size: 11px;
+  }
+}
+
+/* the cut: quick into black, slower out of it */
+.scene__cut {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.scene__cut.is-on {
+  opacity: 1;
+  transition-duration: 0.26s;
 }
 </style>

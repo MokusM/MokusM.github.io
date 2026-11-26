@@ -51,6 +51,8 @@ onBeforeUnmount(() => io?.disconnect())
       decoding="async"
     />
     <span v-else class="media__hint">{{ media.hint }}</span>
+    <!-- a label on the frame, where the picture alone does not say what it is -->
+    <figcaption v-if="src && media.caption" class="media__cap">{{ media.caption }}</figcaption>
   </figure>
 </template>
 
@@ -87,5 +89,17 @@ onBeforeUnmount(() => io?.disconnect())
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.55;
+}
+
+/* the label: a credit in the lower left corner, on its own shade so it reads on any picture */
+.media__cap {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 36px 14px 12px;
+  background: linear-gradient(rgba(8, 7, 6, 0), rgba(8, 7, 6, 0.78));
+  color: var(--on-photo);
+  font: 400 11px / 1.45 var(--credits);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 </style>

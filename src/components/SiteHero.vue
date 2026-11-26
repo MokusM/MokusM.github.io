@@ -56,7 +56,8 @@ function open(e, slug) {
       <div class="hero__body">
         <p class="hero__lead">
           І&nbsp;куди їде заголовок, і&nbsp;як світло лягає на&nbsp;фото. Я&nbsp;фронтенд-розробник: з&nbsp;2016 року
-          верстаю промо-сторінки з&nbsp;анімаціями на&nbsp;Vue&nbsp;3 і&nbsp;Nuxt, понад 60&nbsp;проєктів.
+          верстаю лендинги, промо, магазини й&nbsp;інтерфейси на&nbsp;Vue&nbsp;3 і&nbsp;Nuxt, найохочіше
+          з&nbsp;анімацією.
         </p>
         <div class="hero__actions">
           <!-- the title says how a button moves matters, so on the real page these two do:

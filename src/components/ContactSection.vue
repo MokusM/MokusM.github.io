@@ -1,6 +1,6 @@
 <script setup>
-// About, skills and contacts: scene 06, the closing credits. Facts and contacts come
-// from the old site (mokusm.github.io); the skills are the current stack from the brief.
+// About, experience, skills, the crew and contacts: scene 06, the closing credits. The
+// texts and facts live in content/profile.js.
 // Before the contact card the desk comes back once more: K1, the clean sheet.
 // The lines of "about" and "skills" roll through the frame as the page scrolls, like the
 // credits at the end of a film (lib/credits.js), and the figures count up as they arrive;
@@ -14,13 +14,17 @@ import RollText from './RollText.vue'
 import { vReveal } from '../lib/reveal.js'
 import { vCredit } from '../lib/credits.js'
 import { reducedMotion } from '../state.js'
+import { tie } from '../lib/typo.js'
+import { ABOUT, FACTS, EXPERIENCE, SKILLS, CREW, CREW_NOTE, EMAIL, PHONE, LINKS } from '../content/profile.js'
+import { caseHref, openCase } from '../lib/case-route.js'
 
-// `count`: a figure that counts up to its value when the facts come into view
-const FACTS = [
-  { value: '2016', label: 'у верстці', count: { from: 2000, to: 2016 } },
-  { value: '60+', label: 'готових проєктів', count: { from: 0, to: 60, suffix: '+' } },
-  { value: '2 місце', label: 'DevChallenge 11, Front-end, Pro' },
-]
+// the case about this site, linked from the crew
+const MAKING_OF = 'portfolio'
+function openMaking(e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+  e.preventDefault()
+  openCase(MAKING_OF)
+}
 
 // What each fact shows right now. A figure that will count up waits at its start, so it
 // does not jump back to it in view when the count begins; the calm version, which never
@@ -47,15 +51,6 @@ function countUp() {
     })
   })
 }
-
-const SKILLS = ['Vue 3 · Nuxt', 'GSAP · ScrollTrigger', 'Pixi.js', 'SCSS · анімації CSS і SVG', 'Figma → код']
-
-const LINKS = [
-  { label: 'GitHub', href: 'https://github.com/MokusM' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/koljamoiseiev/' },
-]
-
-const EMAIL = 'moceevmukola@gmail.com'
 </script>
 
 <template>
@@ -67,14 +62,22 @@ const EMAIL = 'moceevmukola@gmail.com'
     <!-- the credits proper: every line rolls through the frame on its own (v-credit) -->
     <div id="about" class="contact__block contact__about">
       <p v-credit class="contact__eyebrow">Про мене</p>
-      <p v-credit class="contact__lead">
-        Верстаю з&nbsp;2016 року. Люблю складні макети й&nbsp;анімації, а&nbsp;в&nbsp;команді ще
-        й&nbsp;навчав верстальників і&nbsp;допомагав з&nbsp;технічними питаннями.
-      </p>
+      <p v-credit class="contact__lead">{{ tie(ABOUT) }}</p>
       <ul v-reveal="0.6" class="contact__facts" @reveal="countUp">
         <li v-for="(f, i) in FACTS" :key="f.label" v-credit>
           <b>{{ shown[i] }}</b>
           <span>{{ f.label }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div id="experience" class="contact__block">
+      <p v-credit class="contact__eyebrow">Досвід</p>
+      <ul class="contact__jobs">
+        <li v-for="j in EXPERIENCE" :key="j.years" v-credit>
+          <span class="contact__job-years">{{ j.years }} · {{ j.place }}</span>
+          <strong class="contact__job-title">{{ j.role }}</strong>
+          <span class="contact__job-text">{{ tie(j.text) }}</span>
         </li>
       </ul>
     </div>
@@ -84,6 +87,26 @@ const EMAIL = 'moceevmukola@gmail.com'
       <ul class="contact__skills">
         <li v-for="s in SKILLS" :key="s" v-credit>{{ s }}</li>
       </ul>
+    </div>
+
+    <!-- who made the site, as a film names its crew: this is where the AI tools are named -->
+    <div id="crew" class="contact__block">
+      <p v-credit class="contact__eyebrow">Знімальна група</p>
+      <ul class="contact__crew">
+        <li v-for="c in CREW" :key="c.role" v-credit>
+          <span class="contact__crew-role">{{ c.role }}</span>
+          <span class="contact__crew-name">
+            {{ c.name }}<small v-if="c.note">{{ tie(c.note) }}</small>
+          </span>
+        </li>
+      </ul>
+      <p v-credit class="contact__note">{{ tie(CREW_NOTE) }}</p>
+      <!-- the case about the site itself (content/cases.js) -->
+      <p v-credit class="contact__more">
+        <a class="line-link" :href="caseHref(MAKING_OF)" @click="openMaking">
+          <RollText text="Як знято це портфоліо" />
+        </a>
+      </p>
     </div>
 
     <!-- the film ends where it began: the same desk, a clean sheet again -->
@@ -104,9 +127,15 @@ const EMAIL = 'moceevmukola@gmail.com'
         <span class="rv-rise" style="--i: 1"><span>Обговорімо ваш проєкт</span></span>
       </p>
       <a class="contact__mail line-link rv-up" style="--i: 5" :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
-      <ul class="contact__links rv-up" style="--i: 6">
+      <!-- an entry without `href` is a placeholder (profile.js): dimmed, not a link -->
+      <p class="contact__phone rv-up" style="--i: 6">
+        <a v-if="PHONE.href" :href="PHONE.href">{{ PHONE.text }}</a>
+        <span v-else class="contact__stub" title="Заглушка: номер ще не додано">{{ PHONE.text }}</span>
+      </p>
+      <ul class="contact__links rv-up" style="--i: 7">
         <li v-for="l in LINKS" :key="l.label">
-          <a :href="l.href" target="_blank" rel="noopener"><RollText :text="l.label" /></a>
+          <a v-if="l.href" :href="l.href" target="_blank" rel="noopener"><RollText :text="l.label" /></a>
+          <span v-else class="contact__stub" title="Заглушка: посилання ще не додано">{{ l.label }}</span>
         </li>
       </ul>
     </div>
@@ -358,6 +387,92 @@ const EMAIL = 'moceevmukola@gmail.com'
   margin-top: 0;
 }
 
+/* the jobs: the years and the company as a credit, the role as a name, a line of what */
+.contact__jobs,
+.contact__crew {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__jobs li,
+.contact__crew li {
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.contact__job-years,
+.contact__crew-role {
+  display: block;
+  font: 400 12px / 1.4 var(--credits);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.contact__job-title,
+.contact__crew-name {
+  display: block;
+  font: 300 clamp(22px, 2vw, 30px) / 1.2 var(--serif-display);
+  font-variant-numeric: lining-nums;
+}
+
+.contact__job-title {
+  margin-top: 10px;
+}
+
+.contact__job-text {
+  display: block;
+  max-width: 30em;
+  margin-top: 8px;
+  font: 300 16px / 1.55 var(--serif-text);
+  opacity: 0.8;
+}
+
+/* the crew: the role on the left, the name on the right, as film credits are set */
+.contact__crew {
+  gap: 16px;
+}
+
+.contact__crew li {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  column-gap: 20px;
+  align-items: baseline;
+  padding-top: 14px;
+}
+
+.contact__crew-name small {
+  display: block;
+  margin-top: 6px;
+  font: 300 15px / 1.4 var(--serif-text);
+  opacity: 0.7;
+}
+
+/* two classes: `.contact p { margin: 0 }` outranks one */
+.contact__block .contact__note {
+  max-width: 30em;
+  margin-top: 28px;
+  font: 300 16px / 1.6 var(--serif-text);
+  --o: 0.8;
+}
+
+/* the link to the case about the site: an underlined credit, as the buttons of the title card */
+.contact__block .contact__more {
+  margin-top: 24px;
+  font: 400 12px / 1 var(--credits);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.contact__more a {
+  display: inline-block;
+  padding-bottom: 7px;
+  text-decoration: none;
+}
+
 /* the contact: centred, the biggest card */
 #contact {
   display: block;
@@ -379,8 +494,33 @@ const EMAIL = 'moceevmukola@gmail.com'
   font-weight: 300;
 }
 
+/* the phone: a credit under the mail (two classes, as for the note above) */
+#contact .contact__phone {
+  margin-top: 16px;
+  font: 400 12px / 1.4 var(--credits);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.26em;
+}
+
+.contact__phone a {
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.contact__phone a:hover {
+  opacity: 1;
+}
+
+/* a placeholder, until the real number or link is added (profile.js) */
+.contact__stub {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .contact__links {
+  flex-wrap: wrap;
   justify-content: center;
+  row-gap: 16px;
 }
 
 .contact__sign {
@@ -422,6 +562,12 @@ const EMAIL = 'moceevmukola@gmail.com'
   /* `.contact p { margin: 0 }` outranks a single class, hence the longer selector */
   .contact__block:not(#contact) .contact__eyebrow {
     margin-bottom: 18px;
+  }
+
+  /* the crew: the role over the name */
+  .contact__crew li {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
   }
 
   /* the signature: the name over the role */
