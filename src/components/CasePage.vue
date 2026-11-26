@@ -397,10 +397,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   opacity: 1;
 }
 
+/* names are upright Light, as in the list of cases; the italic is the narrator's voice */
 .case__title,
 .case__next-title {
-  font-style: italic;
-  font-weight: 200;
+  font-weight: 300;
   letter-spacing: -0.02em;
 }
 

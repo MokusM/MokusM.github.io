@@ -283,11 +283,11 @@ const EMAIL = 'moceevmukola@gmail.com'
   border-top-color: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
+/* upright Light: the italic is kept for the narrator's lines (see CasesSection) */
 .contact__facts b,
 .contact__skills,
 .contact__title {
-  font-style: italic;
-  font-weight: 200;
+  font-weight: 300;
 }
 
 .contact__facts span,
