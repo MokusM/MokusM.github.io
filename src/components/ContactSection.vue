@@ -1,7 +1,9 @@
 <script setup>
-// About, skills and contacts. Facts and contacts come from the old site
-// (mokusm.github.io); the skills are the current stack from the brief.
+// About, skills and contacts: scene 06, the closing credits. Facts and contacts come
+// from the old site (mokusm.github.io); the skills are the current stack from the brief.
+// Before the contact card the desk comes back once more: K1, the clean sheet.
 import LogoMark from './LogoMark.vue'
+import SceneCut from './SceneCut.vue'
 
 const FACTS = [
   { value: '2016', label: 'у верстці' },
@@ -22,7 +24,9 @@ const EMAIL = 'moceevmukola@gmail.com'
 <template>
   <!-- the closing credits sit on the page colour, so the header reads them as a paper
        section ("dark" tone: ink text on the page colour) -->
-  <section class="contact" data-tone="dark">
+  <section class="contact" data-tone="dark" data-scene="6">
+    <p class="contact__scene">Сцена 06 — Титри</p>
+
     <div id="about" class="contact__block contact__about">
       <p class="contact__eyebrow">Про мене</p>
       <p class="contact__lead">
@@ -43,6 +47,18 @@ const EMAIL = 'moceevmukola@gmail.com'
         <li v-for="s in SKILLS" :key="s">{{ s }}</li>
       </ul>
     </div>
+
+    <!-- the film ends where it began: the same desk, a clean sheet again -->
+    <SceneCut
+      class="contact__cut"
+      frame="k1"
+      focus="40% 76%"
+      :zoom="1.75"
+      :zoom-tall="1.2"
+      side="right"
+      label="Далі буде"
+      line="Наступний чистий аркуш — ваш."
+    />
 
     <div id="contact" class="contact__block">
       <p class="contact__eyebrow">Контакти</p>
@@ -207,9 +223,30 @@ const EMAIL = 'moceevmukola@gmail.com'
 
 .contact {
   display: block;
-  padding: clamp(120px, 14vw, 220px) max(16px, 4vw) clamp(48px, 6vw, 88px);
-  background: var(--paper);
+  /* the bottom padding leaves room for the fixed bottom bar (SceneBar; --bar in base.css,
+     vw standing in for cqi), so the signature is not hidden under it */
+  padding: clamp(88px, 10vw, 160px) max(16px, 4vw) calc(clamp(48px, 6vw, 88px) + max(52px, 4.6vw));
+  /* the film's air, as on the cases: grain and a faint pool of lamp light */
+  background:
+    var(--grain),
+    radial-gradient(ellipse 58% 34% at 14% 22%, rgba(217, 164, 94, 0.06), rgba(217, 164, 94, 0) 70%),
+    var(--paper);
   color: var(--ink);
+}
+
+/* the scene number over the credits, as over every scene */
+.contact__scene {
+  margin-bottom: clamp(56px, 7vw, 112px) !important;
+  color: var(--accent);
+  font: 400 12px / 1 var(--credits);
+  letter-spacing: 0.32em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* the last still runs the full width of the window, past the section's padding */
+.contact__cut {
+  margin: 0 calc(-1 * max(16px, 4vw)) clamp(64px, 7vw, 112px);
 }
 
 .contact__block {
