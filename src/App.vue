@@ -6,6 +6,8 @@ import SiteHero from './components/SiteHero.vue'
 import CasesSection from './components/CasesSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import CasePage from './components/CasePage.vue'
+import SceneCut from './components/SceneCut.vue'
+import SceneBar from './components/SceneBar.vue'
 import { ui, reducedMotion } from './state.js'
 import { route } from './lib/case-route.js'
 
@@ -23,6 +25,21 @@ function syncTone() {
   if (hit) ui.headerTone = hit.dataset.tone
   // over the photo (data-clear) the header stays transparent
   ui.headerSolid = Boolean(hit) && !hit.hasAttribute('data-clear')
+
+  // The bottom bar counts the scenes (SceneBar): the section in the middle of the screen
+  // names its number in data-scene, and there the bar has the page colour. While the
+  // scroll scene plays it has none there and runs the bar itself, counting its own
+  // chapters (HeroScene); its finished page is scene 4.
+  const mid = document
+    .elementsFromPoint(window.innerWidth / 2, window.innerHeight / 2)
+    .map((el) => el.closest('[data-scene]'))
+    .find(Boolean)
+  if (mid) {
+    ui.scene = Number(mid.dataset.scene)
+    ui.sceneCue = false
+    ui.barSolid = true
+    ui.barOpacity = 1
+  }
 }
 
 // the page behind an open case does not scroll (base.css)
@@ -58,13 +75,26 @@ onBeforeUnmount(() => {
       :reduced="reduced"
       :data-tone="reduced ? 'light' : null"
       :data-clear="reduced ? '' : null"
+      :data-scene="reduced ? 0 : null"
     />
-    <section v-if="reduced" class="static-hero" data-tone="dark">
+    <section v-if="reduced" class="static-hero" data-tone="dark" data-scene="4">
       <SiteHero :with-nav="false" live />
     </section>
     <CasesSection />
+    <!-- a cutaway back to the desk: the sketch every case began with -->
+    <SceneCut
+      data-tone="dark"
+      data-scene="5"
+      frame="k2"
+      focus="40% 70%"
+      :zoom="1.45"
+      :zoom-tall="1.15"
+      label="Перебивка"
+      line="Кожна з цих сторінок починалася так само: з олівця й аркуша."
+    />
     <ContactSection />
   </main>
+  <SceneBar />
   <CasePage />
 </template>
 

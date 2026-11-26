@@ -10,7 +10,9 @@
 //   stack      — list of technologies, shown as plain text
 //   url        — live site, optional ('' hides the link)
 //   cover      — media for the list and the top of the case page; `thumb` — a small copy
-//                for the strip at the bottom of the first screen
+//                for the strip at the bottom of the first screen; `focus` — which part
+//                of it that wide strip shows (CSS background-position), `zoom` — how
+//                much closer than "the cover fills the strip" (1.5 = a detail)
 //   blocks     — the case page body, in order:
 //                { kind: 'text', title, text, list? }   text paragraph(s); list — bullet points
 //                { kind: 'media', items: [media, …] }   one item — full width, two or three — in a row
@@ -54,7 +56,7 @@ export const CASES = [
     role: 'Верстка з макета, анімації',
     stack: ['HTML', 'SCSS', 'jQuery', 'AOS', 'Slick'],
     url: 'https://mokusm.github.io/pr/ecotorf/',
-    cover: { ...media('eco-torf', 'cover', 'Перший екран: брикети з торфу, вантажівка'), thumb: 'cases/eco-torf/thumb.webp' },
+    cover: { ...media('eco-torf', 'cover', 'Перший екран: брикети з торфу, вантажівка'), thumb: 'cases/eco-torf/thumb.webp', focus: '50% 58%' },
     blocks: [
       {
         kind: 'text',
@@ -90,7 +92,7 @@ export const CASES = [
     role: 'Верстка з макета, анімації',
     stack: ['HTML', 'SCSS', 'jQuery', 'Locomotive Scroll', 'Slick'],
     url: 'https://mokusm.github.io/pr/m3opt/',
-    cover: { ...media('m3-opt', 'cover', 'Перший екран: об’ємний логотип M3 OPT і кельма з цементом'), thumb: 'cases/m3-opt/thumb.webp' },
+    cover: { ...media('m3-opt', 'cover', 'Перший екран: об’ємний логотип M3 OPT і кельма з цементом'), thumb: 'cases/m3-opt/thumb.webp', focus: '50% 17%' },
     blocks: [
       {
         kind: 'text',
@@ -130,6 +132,8 @@ export const CASES = [
     cover: {
       ...media('google-ads-webinar', 'cover', 'Перший екран: «Вебінар по КМС Google Ads» і фото автора'),
       thumb: 'cases/google-ads-webinar/thumb.webp',
+      focus: '0% 68%',
+      zoom: 1.5,
     },
     blocks: [
       {
