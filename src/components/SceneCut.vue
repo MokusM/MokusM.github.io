@@ -24,12 +24,17 @@ defineProps({
        mode is on data-side, not a class: v-reveal marks this element, and a bound
        class would be one more reason for Vue to rewrite its attributes. -->
   <div v-reveal="0.35" class="cut" :data-side="side">
-    <FilmStill :frame="frame" :focus="focus" :zoom="zoom" :zoom-tall="zoomTall" />
-    <div class="cut__cap">
-      <p v-if="label" class="cut__label rv-wipe" style="--i: 7">{{ label }}</p>
-      <p class="cut__line">
-        <span class="rv-rise" style="--i: 9"><span>{{ line }}</span></span>
-      </p>
+    <!-- The slit is cut in this inner frame, never in .cut itself: the browser measures
+         how much of the watched element is in view after its own clip-path, so a .cut
+         clipped down to a slit would count as 1% visible and never open. -->
+    <div class="cut__frame">
+      <FilmStill :frame="frame" :focus="focus" :zoom="zoom" :zoom-tall="zoomTall" />
+      <div class="cut__cap">
+        <p v-if="label" class="cut__label rv-wipe" style="--i: 7">{{ label }}</p>
+        <p class="cut__line">
+          <span class="rv-rise" style="--i: 9"><span>{{ line }}</span></span>
+        </p>
+      </div>
     </div>
   </div>
 </template>
@@ -42,16 +47,21 @@ defineProps({
   min-height: 300px;
   overflow: hidden;
   color: var(--on-photo);
+}
+
+.cut__frame {
+  position: absolute;
+  inset: 0;
   clip-path: inset(0);
 }
 
 /* before it has come in: a slit across the middle, like a shutter about to open; the
    move is on the way in only, so the slit itself is set at once */
-.cut[data-rv]:not([data-rv-in]) {
+.cut[data-rv]:not([data-rv-in]) .cut__frame {
   clip-path: inset(49.6% 0);
 }
 
-.cut[data-rv-in] {
+.cut[data-rv-in] .cut__frame {
   transition: clip-path 1.6s var(--ease-film);
 }
 

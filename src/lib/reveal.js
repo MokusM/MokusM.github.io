@@ -4,6 +4,8 @@
 // how is in base.css: children with `rv-rise` (a line rising from under its own edge),
 // `rv-up` (fading up), `rv-wipe` (drawn from the left), each delayed by its `--i`.
 // The calm version gets no marks at all, so everything is simply there.
+// Never hide the marked element itself with clip-path: the observer measures it after
+// its own clip, so it would never count as in view. Clip a child.
 //
 // v-reveal="0.4" waits until that share of the element is in view (default: its first
 // 5%) — for a large thing whose own opening should be seen, like a cutaway still. Keep
