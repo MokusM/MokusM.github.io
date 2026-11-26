@@ -60,7 +60,11 @@ const EMAIL = 'moceevmukola@gmail.com'
         <LogoMark class="contact__logo" />
         <span class="contact__word">MOISEIEV</span>
       </div>
-      <p>Микола Мойсеєв · фронтенд-розробник</p>
+      <!-- two parts, so a narrow screen sets them as two centred lines, not a broken one -->
+      <p class="contact__credit">
+        <span>Микола Мойсеєв</span><span class="contact__dot" aria-hidden="true"> · </span
+        ><span>фронтенд-розробник</span>
+      </p>
     </footer>
   </section>
 </template>
@@ -315,11 +319,31 @@ const EMAIL = 'moceevmukola@gmail.com'
   .contact__eyebrow {
     grid-column: 1;
     grid-row: auto;
+  }
+
+  /* only the label changes sides; the contact card stays centred (#contact) */
+  .contact__eyebrow {
     text-align: left;
   }
 
-  .contact__eyebrow {
+  /* `.contact p { margin: 0 }` outranks a single class, hence the longer selector */
+  .contact__block:not(#contact) .contact__eyebrow {
     margin-bottom: 18px;
+  }
+
+  /* the signature: the name over the role */
+  .contact__sign .contact__credit {
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .contact__credit span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .contact__credit .contact__dot {
+    display: none;
   }
 }
 </style>

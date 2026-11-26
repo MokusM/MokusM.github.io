@@ -1,6 +1,8 @@
 /* «Кіно» (26.11): a dark film page. The names come from the first, light version of the
    site: --paper is the page colour, --ink the text on it. */
 :root {
+  /* a dark page: the browser draws its own parts dark too (scrollbars, on the case page as well) */
+  color-scheme: dark;
   --paper: #0b0a08;
   --ink: #efe9df;
   --night: #0b0a09;
