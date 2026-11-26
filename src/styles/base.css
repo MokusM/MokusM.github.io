@@ -132,7 +132,6 @@ img {
 
 .rv-rise > * {
   display: block;
-  transition: transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
 }
 
 [data-rv]:not([data-rv-in]) .rv-rise > * {
@@ -140,12 +139,6 @@ img {
 }
 
 /* fading up */
-.rv-up {
-  transition:
-    opacity 0.9s ease calc(var(--i, 0) * 90ms),
-    transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
-}
-
 [data-rv]:not([data-rv-in]) .rv-up,
 [data-rv].rv-up:not([data-rv-in]) {
   opacity: 0;
@@ -155,12 +148,30 @@ img {
 /* drawn from the left, like a label being typed */
 .rv-wipe {
   clip-path: inset(-0.3em -0.3em -0.3em 0);
-  transition: clip-path 1s var(--ease-film) calc(var(--i, 0) * 90ms);
 }
 
 [data-rv]:not([data-rv-in]) .rv-wipe,
 [data-rv].rv-wipe:not([data-rv-in]) {
   clip-path: inset(-0.3em 100% -0.3em 0);
+}
+
+/* The moves belong to the way in only. The hidden state above applies at once when the
+   element is marked; with a transition on it, things already on screen when the page
+   loads would fade out and back in. */
+[data-rv-in] .rv-rise > * {
+  transition: transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
+}
+
+[data-rv-in] .rv-up,
+[data-rv-in].rv-up {
+  transition:
+    opacity 0.9s ease calc(var(--i, 0) * 90ms),
+    transform 1.1s var(--ease-film) calc(var(--i, 0) * 90ms);
+}
+
+[data-rv-in] .rv-wipe,
+[data-rv-in].rv-wipe {
+  transition: clip-path 1s var(--ease-film) calc(var(--i, 0) * 90ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

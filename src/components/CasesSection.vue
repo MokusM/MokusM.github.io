@@ -31,11 +31,23 @@ function hover(i) {
 // year, role. The name is already in the row and on the cover itself.
 const slate = (c, i) => [c.client, c.year, c.role].filter(Boolean).join(' · ') || `Кейс ${caseNumber(i)}`
 
-function open(e, slug) {
+function open(e, slug, i) {
   // new tab / window: let the browser follow the link, the case opens there
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
   e.preventDefault()
-  openCase(slug)
+  openCase(slug, coverRect(i))
+}
+
+// The cover the visitor is looking at as the case opens — in the preview on wide screens
+// (when it shows this case), in the row itself on narrow ones — so the case page can
+// grow out of it. Nothing if that cover is not on screen: the page then slides in.
+function coverRect(i) {
+  const wide = Boolean(stage.value?.offsetParent)
+  const el = wide ? (i === active.value ? frames[i] : null) : rows[i]?.querySelector('.row__media')
+  if (!el) return null
+  const r = el.getBoundingClientRect()
+  if (!r.width || r.bottom < 0 || r.top > window.innerHeight) return null
+  return { left: r.left, top: r.top, width: r.width, height: r.height }
 }
 
 // The preview is a projector gate. The next case is the next frame of the film: the old
@@ -124,7 +136,7 @@ onBeforeUnmount(() => {
             :href="caseHref(c.slug)"
             @mouseenter="hover(i)"
             @focus="active = i"
-            @click="open($event, c.slug)"
+            @click="open($event, c.slug, i)"
           >
             <CaseMedia class="row__media rv-up" :media="c.cover" />
             <span class="row__label rv-up" style="--i: 1">
@@ -241,11 +253,14 @@ onBeforeUnmount(() => {
   height: 1px;
   background: color-mix(in srgb, var(--ink) 20%, transparent);
   transform-origin: 0 50%;
-  transition: transform 1.4s var(--ease-film);
 }
 
 .row[data-rv]:not([data-rv-in])::before {
   transform: scaleX(0);
+}
+
+.row[data-rv-in]::before {
+  transition: transform 1.4s var(--ease-film);
 }
 
 /* while the pointer is on the list, the other rows step back */
@@ -374,7 +389,6 @@ onBeforeUnmount(() => {
   overflow: hidden;
   opacity: 0.75;
   white-space: nowrap;
-  transition: opacity 0.8s ease 0.3s;
 }
 
 .preview__slate span {
@@ -406,7 +420,6 @@ onBeforeUnmount(() => {
   inset: 0;
   overflow: hidden;
   clip-path: inset(0);
-  transition: clip-path 1.3s var(--ease-film) 0.15s;
 }
 
 .preview__item {
@@ -429,7 +442,6 @@ onBeforeUnmount(() => {
   height: 18px;
   border: 0 solid var(--ink);
   transform: translate(calc(var(--push) * var(--sx) * 9px), calc(var(--push) * var(--sy) * 9px));
-  transition: opacity 0.8s ease 0.5s;
 }
 
 .preview__corner--tl {
@@ -472,6 +484,19 @@ onBeforeUnmount(() => {
 .preview[data-rv]:not([data-rv-in]) .preview__corner,
 .preview[data-rv]:not([data-rv-in]) .preview__slate {
   opacity: 0;
+}
+
+/* the moves are on the way in only: the states above are set at once */
+.preview[data-rv-in] .preview__gate {
+  transition: clip-path 1.3s var(--ease-film) 0.15s;
+}
+
+.preview[data-rv-in] .preview__slate {
+  transition: opacity 0.8s ease 0.3s;
+}
+
+.preview[data-rv-in] .preview__corner {
+  transition: opacity 0.8s ease 0.5s;
 }
 
 /* narrow screens: no preview, each row carries its cover; under it the number with the

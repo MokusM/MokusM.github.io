@@ -1,14 +1,15 @@
 <script setup>
-// A case page: slides up over the site at #/cases/<slug> and back down on close,
-// so the page underneath stays where it was. It scrolls on its own; the site behind
-// is inert while it is open (App.vue). Esc, "Усі кейси" or Back close it; "Наступний"
-// swaps the case in place. Content comes from src/content/cases.js.
+// A case page: comes in over the site at #/cases/<slug> and slides back down on close,
+// so the page underneath stays where it was. Opened from its cover in the list it grows
+// out of that cover (growFrom below); opened any other way it slides up. It scrolls on
+// its own; the site behind is inert while it is open (App.vue). Esc, "Усі кейси" or
+// Back close it; "Наступний" swaps the case in place. Content: src/content/cases.js.
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import CaseMedia from './CaseMedia.vue'
 import RollText from './RollText.vue'
 import { CASES, caseNumber, findCase } from '../content/cases.js'
-import { route, closeCase, openCase, caseHref } from '../lib/case-route.js'
+import { route, closeCase, openCase, caseHref, takeOrigin } from '../lib/case-route.js'
 import { reducedMotion } from '../state.js'
 
 // the case on the page; kept while the page slides away after closing
@@ -33,10 +34,10 @@ function go(e, slug) {
   openCase(slug)
 }
 
-// the header of the case comes in line by line
-function reveal(delay = 0) {
-  const items = root.value?.querySelectorAll('[data-reveal]')
-  if (!items?.length || reducedMotion) return
+// the header of the case comes in line by line (`skip`: an element that is on its own way)
+function reveal(delay = 0, skip = null) {
+  const items = [...(root.value?.querySelectorAll('[data-reveal]') ?? [])].filter((el) => el !== skip)
+  if (!items.length || reducedMotion) return
   gsap.fromTo(
     items,
     { y: 36, opacity: 0 },
@@ -48,10 +49,61 @@ function focusTitle() {
   root.value?.querySelector('.case__title')?.focus({ preventScroll: true })
 }
 
+// The page grows out of the cover it was opened from. It is cut down to that cover's
+// rectangle and opens from there to the whole window, while a copy of the cover flies
+// from where the visitor saw it to its place on the page; the real cover takes over when
+// the copy lands. `from` is that rectangle on the screen (lib/case-route.js).
+let flight = null // the flying copy, while it is in the air
+
+function land() {
+  if (!flight) return
+  gsap.killTweensOf(flight)
+  flight.remove()
+  flight = null
+  root.value?.querySelector('.case__cover')?.style.removeProperty('visibility')
+}
+
+function growFrom(el, from, done) {
+  const cover = el.querySelector('.case__cover')
+  const box = el.getBoundingClientRect()
+  const to = cover.getBoundingClientRect()
+
+  flight = document.createElement('img')
+  flight.src = import.meta.env.BASE_URL + c.value.cover.src
+  flight.alt = ''
+  flight.className = 'case-flight'
+  Object.assign(flight.style, {
+    left: `${from.left}px`,
+    top: `${from.top}px`,
+    width: `${from.width}px`,
+    height: `${from.height}px`,
+  })
+  document.body.appendChild(flight)
+  cover.style.visibility = 'hidden'
+
+  const move = { duration: 0.95, ease: 'expo.inOut' }
+  const cut = [
+    from.top - box.top,
+    box.right - (from.left + from.width),
+    box.bottom - (from.top + from.height),
+    from.left - box.left,
+  ]
+  gsap.fromTo(
+    el,
+    { clipPath: `inset(${cut.map((v) => `${Math.max(0, v)}px`).join(' ')})` },
+    { clipPath: 'inset(0px 0px 0px 0px)', ...move, clearProps: 'clipPath', onComplete: done },
+  )
+  gsap.to(flight, { left: to.left, top: to.top, width: to.width, height: to.height, ...move, onComplete: land })
+  reveal(0.4, cover)
+}
+
 function onEnter(el, done) {
   el.scrollTop = 0
+  const from = takeOrigin()
   if (reducedMotion) {
     gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, onComplete: done })
+  } else if (from && c.value.cover.src && c.value.cover.kind !== 'video') {
+    growFrom(el, from, done)
   } else {
     gsap.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: 'expo.out', onComplete: done })
     reveal(0.2)
@@ -60,6 +112,9 @@ function onEnter(el, done) {
 }
 
 function onLeave(el, done) {
+  land() // closed while the cover was still in the air
+  gsap.killTweensOf(el)
+  gsap.set(el, { clearProps: 'clipPath' })
   const finish = () => {
     done()
     opener?.focus?.({ preventScroll: true })
@@ -89,7 +144,10 @@ function onKey(e) {
   if (e.key === 'Escape' && route.slug) closeCase()
 }
 onMounted(() => window.addEventListener('keydown', onKey))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  land()
+})
 </script>
 
 <template>
@@ -425,6 +483,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 /* the film's grain, as on the page behind */
 .case-page {
   background: var(--grain), var(--paper);
+}
+
+/* the copy of the cover that flies in as the page opens (growFrom); it lives in <body>,
+   over the page, so the page's own cut does not clip it */
+:global(.case-flight) {
+  position: fixed;
+  z-index: 61;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 /* a hairline around every picture: the cases' own pages are dark too, and without an
