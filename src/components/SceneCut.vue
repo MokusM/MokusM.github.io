@@ -4,6 +4,7 @@
 // label and a thin italic line. The photo comes back after the first screen, so the page
 // does not turn into plain text on black.
 import FilmStill from './FilmStill.vue'
+import { vReveal } from '../lib/reveal.js'
 
 defineProps({
   frame: { type: String, required: true },
@@ -20,9 +21,12 @@ defineProps({
 <template>
   <div class="cut" :class="`cut--${side}`">
     <FilmStill :frame="frame" :focus="focus" :zoom="zoom" :zoom-tall="zoomTall" />
-    <div class="cut__cap">
-      <p v-if="label" class="cut__label">{{ label }}</p>
-      <p class="cut__line">{{ line }}</p>
+    <!-- the caption comes up like a subtitle once the still is on screen -->
+    <div v-reveal class="cut__cap">
+      <p v-if="label" class="cut__label rv-wipe">{{ label }}</p>
+      <p class="cut__line">
+        <span class="rv-rise" style="--i: 2"><span>{{ line }}</span></span>
+      </p>
     </div>
   </div>
 </template>
@@ -56,6 +60,7 @@ defineProps({
 }
 
 .cut__label {
+  width: fit-content;
   color: var(--accent);
   font: 400 12px / 1.3 var(--credits);
   letter-spacing: 0.32em;
@@ -71,7 +76,8 @@ defineProps({
   text-wrap: balance;
 }
 
-.cut--right .cut__line {
+.cut--right .cut__line,
+.cut--right .cut__label {
   margin-left: auto !important;
 }
 

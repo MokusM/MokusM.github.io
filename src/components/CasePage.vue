@@ -6,6 +6,7 @@
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import CaseMedia from './CaseMedia.vue'
+import RollText from './RollText.vue'
 import { CASES, caseNumber, findCase } from '../content/cases.js'
 import { route, closeCase, openCase, caseHref } from '../lib/case-route.js'
 import { reducedMotion } from '../state.js'
@@ -103,9 +104,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       data-tone="dark"
     >
       <nav class="bar">
-        <a class="bar__back" href="#cases" @click.prevent="closeCase">← Усі кейси</a>
+        <a class="bar__back" href="#cases" @click.prevent="closeCase"><RollText text="← Усі кейси" /></a>
         <span class="bar__count">{{ caseNumber(shown) }} / {{ caseNumber(CASES.length - 1) }}</span>
-        <a class="bar__next" :href="caseHref(next.slug)" @click="go($event, next.slug)">Наступний →</a>
+        <a class="bar__next" :href="caseHref(next.slug)" @click="go($event, next.slug)"><RollText text="Наступний →" /></a>
       </nav>
 
       <article :key="c.slug" class="case">
@@ -132,7 +133,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </div>
             <div v-if="c.url">
               <dt>Сайт</dt>
-              <dd><a :href="c.url" target="_blank" rel="noopener">Відкрити ↗</a></dd>
+              <dd><a class="case__site line-link" :href="c.url" target="_blank" rel="noopener">Відкрити ↗</a></dd>
             </div>
           </dl>
         </header>
@@ -271,6 +272,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .case__meta dd {
   margin: 8px 0 0;
   font: 400 17px / 1.4 var(--serif-text);
+}
+
+/* the underline is a background line (.line-link, base.css), redrawn under the pointer */
+.case__site {
+  padding-bottom: 3px;
+  text-decoration: none;
 }
 
 .case__cover {

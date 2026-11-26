@@ -2,8 +2,12 @@
 // About, skills and contacts: scene 06, the closing credits. Facts and contacts come
 // from the old site (mokusm.github.io); the skills are the current stack from the brief.
 // Before the contact card the desk comes back once more: K1, the clean sheet.
+// Each block comes in as it scrolls into view (lib/reveal.js), line after line, the way
+// closing credits come up.
 import LogoMark from './LogoMark.vue'
 import SceneCut from './SceneCut.vue'
+import RollText from './RollText.vue'
+import { vReveal } from '../lib/reveal.js'
 
 const FACTS = [
   { value: '2016', label: 'у верстці' },
@@ -25,26 +29,28 @@ const EMAIL = 'moceevmukola@gmail.com'
   <!-- the closing credits sit on the page colour, so the header reads them as a paper
        section ("dark" tone: ink text on the page colour) -->
   <section class="contact" data-tone="dark" data-scene="6">
-    <p class="contact__scene">Сцена 06 — Титри</p>
+    <p v-reveal class="contact__scene rv-up">Сцена 06 — Титри</p>
 
-    <div id="about" class="contact__block contact__about">
-      <p class="contact__eyebrow">Про мене</p>
-      <p class="contact__lead">
+    <div id="about" v-reveal class="contact__block contact__about">
+      <p class="contact__eyebrow rv-up">Про мене</p>
+      <p class="contact__lead rv-up" style="--i: 1">
         Верстаю з&nbsp;2016 року. Люблю складні макети й&nbsp;анімації, а&nbsp;в&nbsp;команді ще
         й&nbsp;навчав верстальників і&nbsp;допомагав з&nbsp;технічними питаннями.
       </p>
       <ul class="contact__facts">
-        <li v-for="f in FACTS" :key="f.value">
+        <li v-for="(f, i) in FACTS" :key="f.value" class="rv-up" :style="{ '--i': 2 + i }">
           <b>{{ f.value }}</b>
           <span>{{ f.label }}</span>
         </li>
       </ul>
     </div>
 
-    <div id="skills" class="contact__block">
-      <p class="contact__eyebrow">Навички</p>
+    <div id="skills" v-reveal class="contact__block">
+      <p class="contact__eyebrow rv-up">Навички</p>
       <ul class="contact__skills">
-        <li v-for="s in SKILLS" :key="s">{{ s }}</li>
+        <li v-for="(s, i) in SKILLS" :key="s">
+          <span class="rv-rise" :style="{ '--i': i }"><span>{{ s }}</span></span>
+        </li>
       </ul>
     </div>
 
@@ -60,18 +66,20 @@ const EMAIL = 'moceevmukola@gmail.com'
       line="Наступний чистий аркуш — ваш."
     />
 
-    <div id="contact" class="contact__block">
-      <p class="contact__eyebrow">Контакти</p>
-      <p class="contact__title">Обговорімо ваш проєкт</p>
-      <a class="contact__mail" :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
-      <ul class="contact__links">
+    <div id="contact" v-reveal class="contact__block">
+      <p class="contact__eyebrow rv-up">Контакти</p>
+      <p class="contact__title">
+        <span class="rv-rise" style="--i: 1"><span>Обговорімо ваш проєкт</span></span>
+      </p>
+      <a class="contact__mail line-link rv-up" style="--i: 5" :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
+      <ul class="contact__links rv-up" style="--i: 6">
         <li v-for="l in LINKS" :key="l.label">
-          <a :href="l.href" target="_blank" rel="noopener">{{ l.label }}</a>
+          <a :href="l.href" target="_blank" rel="noopener"><RollText :text="l.label" /></a>
         </li>
       </ul>
     </div>
 
-    <footer class="contact__sign">
+    <footer v-reveal class="contact__sign rv-up">
       <div class="contact__brand">
         <LogoMark class="contact__logo" />
         <span class="contact__word">MOISEIEV</span>
@@ -157,11 +165,11 @@ const EMAIL = 'moceevmukola@gmail.com'
   font: 500 clamp(40px, 4.4vw, 72px) / 1 var(--serif-display);
 }
 
+/* the underline is a background line (.line-link, base.css), redrawn under the pointer */
 .contact__mail {
   display: inline-block;
   margin-top: 28px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
   font: 400 clamp(17px, 1.3vw, 20px) / 1.3 var(--serif-text);
   text-decoration: none;
 }
