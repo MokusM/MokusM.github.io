@@ -3,11 +3,13 @@
 // bar sits in every copy of the first screen (SiteHero) and, fixed to the bottom of the
 // window, runs through the whole page (SceneBar), so at the end of the zoom the copy on
 // the screen and the fixed one land on the same pixels.
+import { SCENE_TOTAL } from '../content/scenes.js'
+
 defineProps({
   tc: { type: String, required: true },
-  // 0 — the prologue, 1…total — the scene
+  // 0 — the prologue, 1…total — the scene (content/scenes.js)
   scene: { type: Number, default: 4 },
-  total: { type: Number, default: 6 },
+  total: { type: Number, default: SCENE_TOTAL },
   // the middle of the bar asks to scroll (the prologue) instead of naming the film
   cue: { type: Boolean, default: false },
 })
@@ -121,7 +123,7 @@ defineProps({
   gap: 1.4em;
 }
 
-/* six frames of the film: the ones behind are lit, the current one is amber */
+/* the frames of the film, one per scene: the ones behind are lit, the current one is amber */
 .credits__ticks {
   display: flex;
   gap: max(3px, 0.28cqi);

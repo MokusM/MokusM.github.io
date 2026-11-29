@@ -3,7 +3,9 @@ import { onMounted, onBeforeUnmount, watch, watchEffect } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroScene from './components/HeroScene.vue'
 import SiteHero from './components/SiteHero.vue'
+import GenresSection from './components/GenresSection.vue'
 import CasesSection from './components/CasesSection.vue'
+import { SCENES } from './content/scenes.js'
 import ContactSection from './components/ContactSection.vue'
 import CasePage from './components/CasePage.vue'
 import SceneCut from './components/SceneCut.vue'
@@ -77,14 +79,15 @@ onBeforeUnmount(() => {
       :data-clear="reduced ? '' : null"
       :data-scene="reduced ? 0 : null"
     />
-    <section v-if="reduced" class="static-hero" data-tone="dark" data-scene="4">
+    <section v-if="reduced" class="static-hero" data-tone="dark" :data-scene="SCENES.live">
       <SiteHero :with-nav="false" live />
     </section>
+    <GenresSection />
     <CasesSection />
     <!-- a cutaway back to the desk: the sketch every case began with -->
     <SceneCut
       data-tone="dark"
-      data-scene="5"
+      :data-scene="SCENES.cases"
       frame="k2"
       focus="40% 70%"
       :zoom="1.45"
