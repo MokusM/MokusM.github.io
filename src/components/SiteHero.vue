@@ -52,15 +52,14 @@ function open(e, slug) {
     <SiteNav class="hero__nav" :style="{ visibility: withNav ? 'visible' : 'hidden' }" />
     <div class="hero__main">
       <p class="hero__scene">Сцена 04 — жива сторінка</p>
-      <h1 class="hero__title">Мені не байдуже,<br />як рухається <em>кнопка</em></h1>
+      <h1 class="hero__title">Найскладніше<br />беру на <em>себе</em></h1>
       <div class="hero__body">
         <p class="hero__lead">
-          І&nbsp;куди їде заголовок, і&nbsp;як світло лягає на&nbsp;фото. Я&nbsp;фронтенд-розробник: з&nbsp;2016 року
-          верстаю лендинги, промо, магазини й&nbsp;інтерфейси на&nbsp;Vue&nbsp;3 і&nbsp;Nuxt, найохочіше
-          з&nbsp;анімацією.
+          Складні сторінки й&nbsp;анімації&nbsp;— те, що я&nbsp;люблю найбільше. Я&nbsp;фронтенд-розробник:
+          з&nbsp;2016 року верстаю лендинги, промо, магазини й&nbsp;інтерфейси на&nbsp;Vue&nbsp;3 і&nbsp;Nuxt.
         </p>
         <div class="hero__actions">
-          <!-- the title says how a button moves matters, so on the real page these two do:
+          <!-- animation is what the lead says I like most, so on the real page these two move:
                they lean towards the pointer, their letters roll, the line is redrawn -->
           <a v-magnetic="live" class="hero__btn hero__btn--solid line-link" href="#cases">
             <RollText text="Дивитися кейси" :split="live" />
@@ -78,7 +77,7 @@ function open(e, slug) {
           <!-- a case without a cover is not shot yet: a slate instead of a still -->
           <span v-if="!c.cover.src" class="hero__case-img hero__slate">
             <span class="hero__slate-row">
-              <span>Сцена {{ String(5 + i).padStart(2, '0') }}</span><span>Дубль 1</span>
+              <span>Кейс {{ caseNumber(i) }}</span><span>Дубль 1</span>
             </span>
             <span class="hero__slate-title">Зйомка скоро</span>
             <span class="hero__slate-row"><span>{{ c.stack.join(' · ') }}</span></span>
@@ -430,9 +429,9 @@ function open(e, slug) {
   }
 
   .hero__title {
-    /* the title in two lines on phones from 320 px, even beside a 19 px scrollbar: the
-       longer line is ≈ 8.45 em wide, so it fits while 8.45 × size ≤ width − 32 px of
-       padding (at 11.4 «кнопка» dropped to a third line) */
+    /* set for the earlier title, whose longer line was ≈ 8.45 em: two lines on phones from
+       320 px, even beside a 19 px scrollbar (8.45 × size ≤ width − 32 px of padding). The
+       present title is shorter, ≈ 5.6 em, and has room to spare at this size. */
     font-size: 10.5cqi;
   }
 
