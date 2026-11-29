@@ -18,6 +18,36 @@
       "runtimeExecutable": "npm.cmd",
       "runtimeArgs": ["run", "dev", "--", "--host", "--port", "5174"],
       "port": 5174
+    },
+    {
+      "name": "remaster-cement",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\remasters\\cement\\node_modules\\nuxt\\bin\\nuxt.mjs", "dev", "D:\\claude\\remasters\\cement", "--port", "5181"],
+      "port": 5181
+    },
+    {
+      "name": "remaster-peat",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\remasters\\peat\\node_modules\\nuxt\\bin\\nuxt.mjs", "dev", "D:\\claude\\remasters\\peat", "--port", "5182"],
+      "port": 5182
+    },
+    {
+      "name": "remaster-webinar",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\remasters\\webinar\\node_modules\\nuxt\\bin\\nuxt.mjs", "dev", "D:\\claude\\remasters\\webinar", "--port", "5183"],
+      "port": 5183
+    },
+    {
+      "name": "remaster-coffee",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\remasters\\coffee\\node_modules\\nuxt\\bin\\nuxt.mjs", "dev", "D:\\claude\\remasters\\coffee", "--port", "5184"],
+      "port": 5184
+    },
+    {
+      "name": "remaster-exchange",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\remasters\\exchange\\node_modules\\nuxt\\bin\\nuxt.mjs", "dev", "D:\\claude\\remasters\\exchange", "--port", "5186"],
+      "port": 5186
     }
   ]
 }
