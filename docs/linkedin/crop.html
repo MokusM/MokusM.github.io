@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LinkedIn banner — picture only</title>
+    <!-- The LinkedIn banner as a picture with nothing written on it: one frame, cut to
+         1584 × 396. The frame and the cut come from the address:
+
+           crop.html?src=../../frames/linkedin/<file>.png&by=-140
+             bw — the width the frame is drawn at (1584: as wide as the banner)
+             bx, by — where its left top corner stands
+             sy — pressed flatter (the beam: the frame is 21:9, the banner 4:1)
+             dim — a darker left lower corner, 0…1, under the profile photo
+             flip — mirrored left to right
+             guide — where LinkedIn puts the profile photo: desktop (solid), phone (dashed)
+
+         Render (Chrome): chrome --headless=new --screenshot=out.png --window-size=1584,396
+           --hide-scrollbars --virtual-time-budget=5000 "file:///…/crop.html?src=…" -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b0a08;
+      }
+
+      .banner {
+        position: relative;
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background: #0b0a08;
+      }
+
+      .banner img {
+        position: absolute;
+        left: var(--bx, 0px);
+        top: var(--by, 0px);
+        width: var(--bw, 1584px);
+        height: auto;
+        transform: scale(var(--sx, 1), var(--sy, 1));
+        transform-origin: 50% 0;
+      }
+
+      .dim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 34% 90% at 14% 100%, rgba(8, 7, 5, var(--dim, 0)), transparent 100%);
+      }
+
+      .guide {
+        display: none;
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid #4cf;
+        background: rgba(60, 200, 255, 0.12);
+      }
+
+      .guide--desktop {
+        left: 47px;
+        top: 175px;
+        width: 315px;
+        height: 315px;
+      }
+
+      .guide--phone {
+        left: 65px;
+        top: 150px;
+        width: 447px;
+        height: 447px;
+        border-style: dashed;
+      }
+
+      .is-guide .guide {
+        display: block;
+      }
+
+      /* ?mock=1 — the profile photo as LinkedIn draws it on a computer: a grey disc in a
+         white ring, for looking at the whole thing */
+      .mock {
+        display: none;
+        position: absolute;
+        left: 47px;
+        top: 175px;
+        width: 315px;
+        height: 315px;
+        box-sizing: border-box;
+        border: 8px solid #fff;
+        border-radius: 50%;
+        background: #8d949c;
+      }
+
+      .is-mock .mock {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <img id="frame" alt="" />
+      <i class="dim"></i>
+      <i class="guide guide--desktop"></i>
+      <i class="guide guide--phone"></i>
+      <i class="mock"></i>
+    </div>
+    <script>
+      const q = new URLSearchParams(location.search)
+      document.getElementById('frame').src = q.get('src') || '../../frames/linkedin/banner-beam-2k.png'
+      const root = document.documentElement.style
+      for (const k of ['bw', 'bx', 'by']) if (q.has(k)) root.setProperty(`--${k}`, `${q.get(k)}px`)
+      for (const k of ['sy', 'dim']) if (q.has(k)) root.setProperty(`--${k}`, q.get(k))
+      if (q.has('flip')) root.setProperty('--sx', -1)
+      if (q.has('guide')) document.body.classList.add('is-guide')
+      if (q.has('mock')) document.body.classList.add('is-mock')
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LinkedIn banner — pictures to choose from</title>
+    <!-- The banners with nothing written on them, one under another, each with the profile
+         photo drawn where LinkedIn puts it on a computer. Render: chrome --headless=new
+         --screenshot=picture-options.png --window-size=1648,1420 --hide-scrollbars
+         --virtual-time-budget=8000 --allow-file-access-from-files file:///…/picture-options.html -->
+    <style>
+      body {
+        margin: 0;
+        padding: 14px 32px 32px;
+        background: #050505;
+        color: #efe9df;
+        font: 400 24px / 1 'Segoe UI', sans-serif;
+      }
+
+      p {
+        margin: 26px 0 14px;
+      }
+
+      b {
+        margin-right: 0.6em;
+        color: #d9a45e;
+        font-weight: 600;
+      }
+
+      iframe {
+        display: block;
+        width: 1584px;
+        height: 396px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="rows"></div>
+    <script>
+      const FRAMES = '../../frames/linkedin'
+      const OPTIONS = [
+        ['Промінь проектора', 'sy=0.62&by=-12'],
+        ['Ескіз у світлі лампи', `src=${FRAMES}/banner-sketch-2k.png&by=-225`],
+        ['Стіл із прологу', `src=${FRAMES}/banner-desk-2k.png&by=-240&flip=1`],
+      ]
+      document.getElementById('rows').innerHTML = OPTIONS.map(
+        ([name, query], i) => `<p><b>${i + 1}</b>${name}</p><iframe src="crop.html?${query}&mock=1"></iframe>`,
+      ).join('')
+    </script>
+  </body>
+</html>

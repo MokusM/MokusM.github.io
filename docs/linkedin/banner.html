@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LinkedIn banner — MOISEIEV</title>
+    <!-- The LinkedIn profile banner, 1584 × 396, in the «Кіно» look of the site: a film frame
+         between letterbox bars, the projector beam, Spectral and Jost. The beam is a frame of
+         its own (Higgsfield, frames/linkedin/banner-beam-2k.png) and falls into the lower
+         left corner, where LinkedIn puts the profile photo; the text keeps to the right.
+
+         Render (Chrome, 2x):
+           chrome --headless=new --screenshot=linkedin-banner-3168.png --window-size=1584,396
+                  --force-device-scale-factor=2 --hide-scrollbars --virtual-time-budget=8000
+                  file:///D:/claude/portfolio/docs/linkedin/banner.html
+         ?guide=1 draws where the profile photo sits (desktop and phone). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;1,200;1,300&family=Jost:wght@300;400;500&display=block"
+    />
+    <style>
+      :root {
+        --paper: #0b0a08;
+        --ink: #efe9df;
+        --accent: #d9a45e;
+        --bar: 46px;
+        --pad: 64px;
+        /* the left edge of the text block: clear of the profile photo on a phone too */
+        --text-x: 984px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        background: var(--paper);
+      }
+
+      .banner {
+        position: relative;
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      /* the frame of the film between the bars */
+      .film {
+        position: absolute;
+        inset: var(--bar) 0;
+        overflow: hidden;
+        background: radial-gradient(ellipse 46% 120% at 79% 50%, #1c1813 0%, #12100d 55%, #0e0d0b 100%);
+      }
+
+      /* The beam comes in from under the top bar, left of the title, and lands in the lower
+         left corner. The frame is 21:9 and the banner 4:1, so it is cut above the lamp and
+         pressed a little flatter (--sy): the light only gets a shallower angle. «lighten»
+         keeps the light and drops the frame's own blacks, so its edges leave no seam on
+         the card; the mask takes off the haze at the right edge, past the tip of the beam. */
+      .beam {
+        position: absolute;
+        left: var(--bx, -26px);
+        top: var(--by, -48px);
+        width: var(--bw, 1080px);
+        height: auto;
+        transform: scaleY(var(--sy, 0.76));
+        transform-origin: 0 0;
+        mix-blend-mode: lighten;
+        -webkit-mask-image: linear-gradient(90deg, #000 95.5%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 95.5%, transparent 100%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        opacity: 0.09;
+        mix-blend-mode: overlay;
+      }
+
+      /* the letterbox bars: tracked credits, as on the site */
+      .bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--bar);
+        padding: 0 var(--pad);
+        color: color-mix(in srgb, var(--ink) 70%, transparent);
+        font: 400 17px / 1 'Jost', sans-serif;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .bar--top {
+        top: 0;
+      }
+
+      .bar--bottom {
+        bottom: 0;
+        padding-left: var(--text-x);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        color: var(--ink);
+        letter-spacing: 0.3em;
+      }
+
+      .logo svg {
+        height: 1.05em;
+        fill: currentColor;
+      }
+
+      .tc {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.2em;
+      }
+
+      .scene {
+        display: flex;
+        align-items: center;
+        gap: 1.2em;
+      }
+
+      .ticks {
+        display: flex;
+        gap: 5px;
+      }
+
+      .ticks i {
+        width: 14px;
+        height: 2px;
+        background: color-mix(in srgb, currentColor 32%, transparent);
+      }
+
+      .ticks .is-done {
+        background: currentColor;
+      }
+
+      .ticks .is-now {
+        background: var(--accent);
+      }
+
+      /* the title card */
+      .main {
+        position: absolute;
+        left: var(--text-x);
+        right: var(--pad);
+        top: var(--bar);
+        bottom: var(--bar);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 20px;
+        color: var(--accent);
+        font: 400 17px / 1 'Jost', sans-serif;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .title {
+        margin: 0;
+        font: italic 200 63px / 1.05 'Spectral', Georgia, serif;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+
+      /* The banner's own title is all italic (chosen 27.11: at this size the upright word
+         read as another font). The accent is only for the options (?t=…): one upright word
+         in the italic title, as on the site — the same Spectral 200, only not slanted;
+         ?flat=1 sets it in italic too. */
+      .title em {
+        font-style: normal;
+      }
+
+      .is-flat .title em {
+        font-style: italic;
+      }
+
+      .lead {
+        margin: 20px 0 0;
+        font: 300 20px / 1 'Jost', sans-serif;
+        letter-spacing: 0.02em;
+        opacity: 0.85;
+        white-space: nowrap;
+      }
+
+      /* ?guide=1 — where LinkedIn puts the profile photo: desktop (solid), phone (dashed) */
+      .guide {
+        display: none;
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid #4cf;
+        background: rgba(60, 200, 255, 0.12);
+      }
+
+      .guide--desktop {
+        left: 47px;
+        top: 175px;
+        width: 315px;
+        height: 315px;
+      }
+
+      .guide--phone {
+        left: 65px;
+        top: 150px;
+        width: 447px;
+        height: 447px;
+        border-style: dashed;
+      }
+
+      .is-guide .guide {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <div class="film">
+        <img class="beam" src="../../frames/linkedin/banner-beam-2k.png" alt="" />
+        <i class="grain"></i>
+      </div>
+
+      <div class="bar bar--top">
+        <span class="logo">
+          <svg viewBox="0 0 222 300" aria-hidden="true">
+            <polygon points="110.8,90.8 0,1.3 0.1,217.2 30.7,195.3 30.9,65.9 111,130.7 222,41 222,1.3" />
+            <polygon points="191.3,105.3 191.1,234.8 111.1,169.9 0,259.7 0,299.3 111.2,209.8 222,299.3 221.9,83.5" />
+          </svg>
+          MOISEIEV
+        </span>
+        <span>Портфоліо · 2026</span>
+      </div>
+
+      <div class="main">
+        <p class="eyebrow">Фронтенд-розробник · з 2016 року</p>
+        <h1 class="title">Найскладніше<br />беру на себе</h1>
+      </div>
+
+      <div class="bar bar--bottom">
+        <span class="tc">00:00:48:10</span>
+        <span>Vue 3 · Nuxt · GSAP</span>
+      </div>
+
+      <i class="guide guide--desktop"></i>
+      <i class="guide guide--phone"></i>
+    </div>
+    <script>
+      const q = new URLSearchParams(location.search)
+      if (q.has('guide')) document.body.classList.add('is-guide')
+      if (q.has('flat')) document.body.classList.add('is-flat')
+      // the titles that were compared: ?t=0…4 (title-options.html shows them side by side);
+      // 0 was the title of the site's first screen until 27.11, 1 is the one taken instead,
+      // on the banner and on the site
+      const TITLES = [
+        'Мені не байдуже,<br />як рухається <em>кнопка</em>',
+        'Найскладніше<br />беру на <em>себе</em>',
+        'Як на картинці,<br />тільки <em>живе</em>',
+        'Люблю, коли<br />сторінка <em>рухається</em>',
+        'Сайт складається<br />з <em>дрібниць</em>',
+      ]
+      if (TITLES[q.get('t')]) document.querySelector('.title').innerHTML = TITLES[q.get('t')]
+      // a close look at a part of it: ?shift=-792 moves the banner in a narrower window
+      if (q.has('shift')) document.querySelector('.banner').style.marginLeft = `${q.get('shift')}px`
+      // tuning the beam: ?bw=1080&by=-48&bx=-26&sy=0.76
+      for (const k of ['bw', 'by', 'bx']) if (q.has(k)) document.documentElement.style.setProperty(`--${k}`, `${q.get(k)}px`)
+      if (q.has('sy')) document.documentElement.style.setProperty('--sy', q.get('sy'))
+    </script>
+  </body>
+</html>

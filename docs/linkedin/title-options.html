@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LinkedIn banner — title options</title>
+    <!-- The titles to choose from, side by side: the right part of banner.html for each
+         ?t=…, on the left with the upright accent word (as on the site), on the right the
+         whole title in italic. Render: chrome --headless=new --screenshot=title-options.png
+         --window-size=1400,1552 --virtual-time-budget=12000 file:///…/title-options.html -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=block"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 28px 32px 32px;
+        background: #050505;
+        color: #efe9df;
+        font: 400 17px / 1 'Jost', sans-serif;
+        letter-spacing: 0.06em;
+      }
+
+      .head,
+      .row {
+        display: grid;
+        grid-template-columns: 660px 660px;
+        gap: 16px;
+      }
+
+      .head {
+        margin-bottom: 14px;
+        color: #d9a45e;
+        font-size: 15px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .name {
+        grid-column: 1 / -1;
+        margin: 26px 0 10px;
+        font-size: 22px;
+      }
+
+      .name b {
+        margin-right: 0.6em;
+        color: #d9a45e;
+        font-weight: 500;
+      }
+
+      /* the right part of the banner, the film between the bars */
+      .tile {
+        width: 660px;
+        height: 304px;
+        overflow: hidden;
+      }
+
+      .tile iframe {
+        display: block;
+        width: 1584px;
+        height: 396px;
+        margin: -46px 0 0 -924px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head"><span>Одне слово прямим, як на сайті</span><span>Увесь заголовок курсивом</span></div>
+    <div id="rows"></div>
+    <script>
+      const NAMES = [
+        null,
+        'Найскладніше беру на себе',
+        'Як на картинці, тільки живе',
+        'Люблю, коли сторінка рухається',
+        'Сайт складається з дрібниць',
+      ]
+      const rows = document.getElementById('rows')
+      NAMES.forEach((name, t) => {
+        if (!name) return
+        rows.insertAdjacentHTML(
+          'beforeend',
+          `<div class="row">
+            <p class="name"><b>${t}</b>${name}</p>
+            <div class="tile"><iframe src="banner.html?t=${t}"></iframe></div>
+            <div class="tile"><iframe src="banner.html?t=${t}&flat=1"></iframe></div>
+          </div>`,
+        )
+      })
+    </script>
+  </body>
+</html>
