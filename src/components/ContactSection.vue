@@ -1,5 +1,5 @@
 <script setup>
-// About, experience, skills, the crew and contacts: scene 06, the closing credits. The
+// About, experience, skills, the crew and contacts: the last scene, the closing credits. The
 // texts and facts live in content/profile.js.
 // Before the contact card the desk comes back once more: K1, the clean sheet.
 // The lines of "about" and "skills" roll through the frame as the page scrolls, like the
@@ -17,6 +17,7 @@ import { reducedMotion } from '../state.js'
 import { tie } from '../lib/typo.js'
 import { ABOUT, FACTS, EXPERIENCE, SKILLS, CREW, CREW_NOTE, EMAIL, PHONE, LINKS } from '../content/profile.js'
 import { caseHref, openCase } from '../lib/case-route.js'
+import { SCENES, sceneLabel } from '../content/scenes.js'
 
 // the case about this site, linked from the crew
 const MAKING_OF = 'portfolio'
@@ -56,8 +57,8 @@ function countUp() {
 <template>
   <!-- the closing credits sit on the page colour, so the header reads them as a paper
        section ("dark" tone: ink text on the page colour) -->
-  <section class="contact" data-tone="dark" data-scene="6">
-    <p v-reveal class="contact__scene rv-up">Сцена 06 — Титри</p>
+  <section class="contact" data-tone="dark" :data-scene="SCENES.credits">
+    <p v-reveal class="contact__scene rv-up">{{ sceneLabel(SCENES.credits, 'Титри') }}</p>
 
     <!-- the credits proper: every line rolls through the frame on its own (v-credit) -->
     <div id="about" class="contact__block contact__about">

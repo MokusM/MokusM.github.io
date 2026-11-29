@@ -1,5 +1,5 @@
 <script setup>
-// The case index, scene 05 of the film: one row per case, quick to scan — number, name,
+// The case index, a scene of the film (content/scenes.js): one row per case, quick to scan — number, name,
 // a line about it, then the kind of page and the stack. On wide screens half of the
 // section is a sticky preview, a camera viewfinder showing the case under the pointer,
 // or, without a pointer (touch, keyboard, plain scrolling), the row in the middle of the
@@ -12,6 +12,7 @@ import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import CaseMedia from './CaseMedia.vue'
 import { CASES, caseNumber } from '../content/cases.js'
+import { SCENES, sceneLabel } from '../content/scenes.js'
 import { caseHref, openCase } from '../lib/case-route.js'
 import { vReveal } from '../lib/reveal.js'
 import { reducedMotion } from '../state.js'
@@ -110,9 +111,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="cases" class="cases" data-tone="dark" data-scene="5">
+  <section id="cases" class="cases" data-tone="dark" :data-scene="SCENES.cases">
     <header v-reveal class="cases__head">
-      <p class="cases__eyebrow rv-wipe">Сцена 05 — Кейси</p>
+      <p class="cases__eyebrow rv-wipe">{{ sceneLabel(SCENES.cases, 'Кейси') }}</p>
       <h2 class="cases__title">
         <span class="rv-rise" style="--i: 1"><span>Що я вже зробив</span></span>
       </h2>
