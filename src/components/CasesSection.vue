@@ -11,7 +11,7 @@
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import CaseMedia from './CaseMedia.vue'
-import { CASES, caseNumber } from '../content/cases.js'
+import { CASES, ARCHIVE, caseNumber } from '../content/cases.js'
 import { SCENES, sceneLabel } from '../content/scenes.js'
 import { caseHref, openCase } from '../lib/case-route.js'
 import { vReveal } from '../lib/reveal.js'
@@ -156,6 +156,18 @@ onBeforeUnmount(() => {
         </li>
       </ol>
 
+      <!-- earlier work: one line, like the small print at the end of the credits -->
+      <p v-reveal class="cases__archive rv-up">
+        <span class="cases__archive-label">Ранні роботи</span>
+        <template v-for="(a, i) in ARCHIVE" :key="a.url">
+          <a class="cases__archive-link line-link" :href="a.url" target="_blank" rel="noopener">{{ a.title }}, {{ a.year }}</a><span
+            v-if="i < ARCHIVE.length - 1"
+            class="cases__archive-sep"
+            aria-hidden="true"
+          > · </span>
+        </template>
+      </p>
+
       <div class="cases__preview" aria-hidden="true">
         <div v-reveal class="preview">
           <p class="preview__slate">
@@ -245,6 +257,28 @@ onBeforeUnmount(() => {
 
 .row {
   transition: opacity 0.35s ease;
+}
+
+/* under the list, in the list's half: small, like the last lines of the credits */
+.cases__archive {
+  grid-column: 1 / 7;
+  grid-row: 2;
+  margin: 28px 0 0;
+  font: 400 15px / 1.7 var(--serif-text);
+  opacity: 0.74;
+}
+
+.cases__archive-label {
+  margin-right: 1.4em;
+  font: 400 11px / 1.5 var(--credits);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.cases__archive-link {
+  padding-bottom: 2px;
+  text-decoration: none;
 }
 
 /* the hairline over a row is drawn from the left as the row comes in */
@@ -374,6 +408,7 @@ onBeforeUnmount(() => {
 
 .cases__preview {
   grid-column: 7 / 13;
+  grid-row: 1;
   padding-left: 2.5vw;
 }
 

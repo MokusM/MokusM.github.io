@@ -2,7 +2,7 @@
 // Media live in public/cases/<slug>/.
 //
 // A case:
-//   slug       — part of the link, latin letters and dashes: #/cases/eco-torf
+//   slug       — part of the link, latin letters and dashes: #/cases/plus
 //   title      — project name
 //   summary    — one line: what it is and why it is interesting
 //   type       — kind of page: промо-сторінка, лендинг, спецпроєкт…
@@ -11,6 +11,7 @@
 //   client, year, role — '' hides the field
 //   stack      — list of technologies, shown as plain text
 //   url        — live site, optional ('' hides the link)
+//   before     — the original of a remaster, optional
 //   cover      — media for the list and the top of the case page; `thumb` — a small copy
 //                for the strip at the bottom of the first screen; `focus` — which part
 //                of it that wide strip shows (CSS background-position), `zoom` — how
@@ -21,7 +22,7 @@
 //   placeholder — true for a case still to be written: the first screen shows "скоро"
 //
 // A media item: { src, kind: 'image' | 'video', poster, alt, ratio, hint, caption }
-//   src    — path inside public/, e.g. 'cases/eco-torf/cover.webp'; empty — a placeholder frame
+//   src    — path inside public/, e.g. 'cases/plus/cover.webp'; empty — a placeholder frame
 //   kind   — 'video' plays muted in a loop while on screen (mp4/webm, ~6–10 s), poster is its still
 //   ratio  — CSS aspect-ratio of the frame, e.g. '16 / 10'
 //   hint   — what goes there; shown only on the placeholder frame
@@ -30,13 +31,13 @@
 // Screenshots of a live site: scripts/capture-site.mjs (desktop 1440 × 900 and phone
 // 390 × 844 at chosen scroll positions), then WebP — cover/screen 1600 px wide,
 // thumb 640, phone shots 780.
-
-// The three below are older jQuery landing pages, to be rebuilt on the current stack
-// later. The texts are drafts from what the pages show — check them. Years: Эко Торф and
-// M3 Opt from the copyright in their footers; the webinar has none, 2020 is an estimate
-// (same toolkit and SCSS layout as Эко Торф).
+//
+// Order (docs/roadmap.md, «Ревізія 30.11»): what a reader must see in the first 30
+// seconds goes first. The facts are from the README of each project; the texts are
+// drafts — check them.
 
 const DESKTOP = '16 / 10'
+const WIDE = '16 / 9'
 const PHONE = '390 / 844'
 
 function media(slug, name, alt, ratio = DESKTOP) {
@@ -48,127 +49,10 @@ function phones(slug, alts) {
 }
 
 export const CASES = [
-  {
-    slug: 'eco-torf',
-    title: 'Эко Торф',
-    summary:
-      'Лендинг постачальника паливних брикетів з торфу: порівняння з газом, дровами й вугіллям, фасовки з цінами, відгуки й питання.',
-    type: 'Лендинг',
-    genre: 'promo',
-    client: '',
-    year: '2020',
-    role: 'Верстка з макета, анімації',
-    stack: ['HTML', 'SCSS', 'jQuery', 'AOS', 'Slick'],
-    url: 'https://mokusm.github.io/pr/ecotorf/',
-    cover: { ...media('eco-torf', 'cover', 'Перший екран: брикети з торфу, вантажівка'), thumb: 'cases/eco-torf/thumb.webp', focus: '50% 58%' },
-    blocks: [
-      {
-        kind: 'text',
-        title: 'Задача',
-        text: 'Односторінковий сайт для продажу торф’яних брикетів по Україні: пояснити, чим брикети вигідні, показати фасовки з цінами й зібрати заявки.',
-      },
-      {
-        kind: 'media',
-        items: [media('eco-torf', 'screen', 'Інфографіка: одна тонна брикетів замінює 500 м³ газу, 7 м³ дров або 700 кг вугілля')],
-      },
-      {
-        kind: 'text',
-        title: 'Що зроблено',
-        text: 'Верстка з макета на темному тлі з яскравими акцентами, блоки з’являються під час прокрутки.',
-        list: [
-          'Інфографіка «одна тонна брикетів замінює» з круговими показниками для газу, дров і вугілля',
-          'Каталог фасовок з перемиканням (мішок, термопак, біг-бег, навал) і характеристиками',
-          'Слайдери товарів і відгуків, розгортні питання, форми з маскою телефону й перевіркою',
-          'Адаптив під телефон',
-        ],
-      },
-      phones('eco-torf', ['Телефон: перший екран', 'Телефон: інфографіка', 'Телефон: фасовки']),
-    ],
-  },
-  {
-    slug: 'm3-opt',
-    title: 'M3 Opt',
-    summary:
-      'Лендинг продажу цементу оптом і в роздріб: ціни, карта портів відвантаження, марки цементу й плавна прокрутка з паралаксом.',
-    type: 'Лендинг',
-    genre: 'promo',
-    client: '',
-    year: '2021',
-    role: 'Верстка з макета, анімації',
-    stack: ['HTML', 'SCSS', 'jQuery', 'Locomotive Scroll', 'Slick'],
-    url: 'https://mokusm.github.io/pr/m3opt/',
-    cover: { ...media('m3-opt', 'cover', 'Перший екран: об’ємний логотип M3 OPT і кельма з цементом'), thumb: 'cases/m3-opt/thumb.webp', focus: '50% 17%' },
-    blocks: [
-      {
-        kind: 'text',
-        title: 'Задача',
-        text: 'Сайт постачальника цементу: показати умови для опту й роздробу, звідки йде відвантаження й які марки є, і привести до заявки.',
-      },
-      {
-        kind: 'media',
-        items: [media('m3-opt', 'screen', 'Блоки «Оптові продажі» й «Роздріб» з цінами')],
-      },
-      {
-        kind: 'text',
-        title: 'Що зроблено',
-        text: 'Верстка з макета з плавною прокруткою й паралаксом на Locomotive Scroll.',
-        list: [
-          'Перший екран з об’ємним логотипом, шари якого рухаються з різною швидкістю',
-          'Карта України з портами відвантаження й складами',
-          'Слайдер марок цементу, відгуки, форми зворотного дзвінка',
-          'Прелоадер і власна смуга прокрутки',
-          'Адаптив під телефон',
-        ],
-      },
-      phones('m3-opt', ['Телефон: перший екран', 'Телефон: опт і роздріб', 'Телефон: марки цементу']),
-    ],
-  },
-  {
-    slug: 'google-ads-webinar',
-    title: 'Вебінар Google Ads',
-    summary:
-      'Лендинг платного вебінару з реклами в КМС Google Ads: автор, програма, кейси з цифрами, відгуки й запис з лічильником місць.',
-    type: 'Лендинг вебінару',
-    genre: 'promo',
-    client: '',
-    year: '2020',
-    role: 'Верстка з макета, анімації',
-    stack: ['HTML', 'SCSS', 'jQuery', 'GSAP', 'AOS', 'Slick'],
-    url: 'https://mokusm.github.io/pr/gads/',
-    cover: {
-      ...media('google-ads-webinar', 'cover', 'Перший екран: «Вебінар по КМС Google Ads» і фото автора'),
-      thumb: 'cases/google-ads-webinar/thumb.webp',
-      focus: '0% 68%',
-      zoom: 1.5,
-    },
-    blocks: [
-      {
-        kind: 'text',
-        title: 'Задача',
-        text: 'Сторінка для продажу місць на вебінар: познайомити з автором, показати програму, кейси й відгуки і привести до запису.',
-      },
-      {
-        kind: 'media',
-        items: [media('google-ads-webinar', 'screen', 'Блок «Привіт!» з каскадом контурних заголовків')],
-      },
-      {
-        kind: 'text',
-        title: 'Що зроблено',
-        text: 'Верстка з макета з анімаціями на GSAP і появою блоків під час прокрутки.',
-        list: [
-          'Великі контурні заголовки, що повторюються каскадом, і біжучий рядок',
-          'Слайдери кейсів з цифрами й відгуків',
-          'Лічильник вільних місць і форма запису',
-          'Адаптив під телефон',
-        ],
-      },
-      phones('google-ads-webinar', ['Телефон: перший екран', 'Телефон: про автора', 'Телефон: що ви отримаєте']),
-    ],
-  },
   // The site itself, as a case: how it is made and where the AI tools were used. The
   // screens are taken from the running site (scripts/capture-site.mjs with ?p=…), the
-  // pair of desk frames from frames/test. The facts are from docs/storyboard.md; the
-  // text is a draft — check it. No `url` until the site is live.
+  // pair of desk frames from frames/test. The facts are from docs/storyboard.md. No `url`
+  // until the site is live.
   {
     slug: 'portfolio',
     title: 'Як знято це портфоліо',
@@ -230,8 +114,8 @@ export const CASES = [
       {
         kind: 'media',
         items: [
-          { ...media('portfolio', 'rejected', 'Відкинутий кадр: рівний ракурс згори, чистий стіл, усе на своїх місцях', '16 / 9'), caption: 'Відкинуто: як стокове фото' },
-          { ...media('portfolio', 'chosen', 'Обраний кадр: косий ракурс, подряпаний стіл, графітовий пил', '16 / 9'), caption: 'Обрано: косий ракурс, фактура' },
+          { ...media('portfolio', 'rejected', 'Відкинутий кадр: рівний ракурс згори, чистий стіл, усе на своїх місцях', WIDE), caption: 'Відкинуто: як стокове фото' },
+          { ...media('portfolio', 'chosen', 'Обраний кадр: косий ракурс, подряпаний стіл, графітовий пил', WIDE), caption: 'Обрано: косий ракурс, фактура' },
         ],
       },
       {
@@ -241,9 +125,211 @@ export const CASES = [
       phones('portfolio', ['Телефон: ескіз на аркуші', 'Телефон: Figma на ноутбуці', 'Телефон: жива сторінка в руці']),
     ],
   },
+  // A released slot, rebuilt from scratch from its Figma file and the animator's Spine
+  // files (D:\claude\remasters\crypto-chain). Stills from the dev build, a win with
+  // ?seed=11 (scripts/capture-site.mjs --eval with a Space key press).
+  {
+    slug: 'crypto-chain',
+    title: 'Crypto Chain',
+    summary:
+      'Слот 5 × 3, зібраний наново з макета Figma й анімацій Spine: барабани, фріспіни, Big Win, дві компоновки під орієнтацію екрана і звук, синтезований у коді.',
+    type: 'Гра на canvas',
+    genre: 'canvas',
+    client: '',
+    year: '2026',
+    role: 'Збірка з макета й Spine, ігрова логіка, звук',
+    stack: ['TypeScript', 'Vue 3', 'PixiJS 8', 'Spine', 'GSAP', 'Web Audio'],
+    url: '',
+    cover: {
+      ...media('crypto-chain', 'cover', 'Слот Crypto Chain: неонова кімната, барабани 5 × 3 з монетами, биком і ведмедем, панель ставки внизу'),
+      thumb: 'cases/crypto-chain/thumb.webp',
+      focus: '50% 40%',
+    },
+    blocks: [
+      {
+        kind: 'text',
+        title: 'Задача',
+        text: 'Гра вже вийшла. Я зібрав її наново з нуля з того, що дають студії: макет Figma на дві компоновки і 12 анімацій Spine від аніматора. Мета — щоб на будь-якому екрані гра виглядала й рухалась так, як задумали дизайнер і аніматор, а під картинкою була справжня, перевірена математика.',
+      },
+      {
+        kind: 'media',
+        items: [media('crypto-chain', 'win', 'Виграш: дикі символи на трьох барабанах, решта поля притухла, табло рахує 85 967 FUN')],
+      },
+      {
+        kind: 'text',
+        title: 'Що було складним',
+        text: 'Найбільше часу пішло не на картинку, а на те, щоб вона збігалась з макетом і анімаціями до пікселя.',
+        list: [
+          'Аніматор експортував файли у Spine 4.1, рантайм — 4.2. Усі 12 анімацій звірено кадр за кадром: розбіжність до 0,00001 px',
+          'Дві компоновки з макета, 1932 × 940 і 780 × 1416. Поворот телефона перемикає їх на ходу, навіть посеред бонусу, і кожна вантажить лише свої картинки',
+          'Математика окремо від графіки. Генератор із зерном повторює ту саму серію, а симуляція 3 млн спінів дає RTP 98,2 %, виграш раз на 1,9 спіна, фріспіни раз на 47',
+          'Панель, модалки й діалог купівлі бонусу зняті з макета й звірені накладанням',
+          'Звук без жодного файлу: розгін барабанів, стук зупинки кожного, фанфари Big Win — Web Audio',
+          'Для тих, хто вимкнув анімації, спін коротший, без розмиття й відскоку',
+        ],
+      },
+      phones('crypto-chain', ['Телефон: вертикальна компоновка зі своєю панеллю', 'Телефон: scatter на п’ятому барабані', 'Телефон: виграш з дикими символами']),
+    ],
+  },
+  // A remaster of my 2021 crypto exchange interface (D:\claude\remasters\exchange). The
+  // design is the original one; the calculator, steps, languages and the light theme work.
+  {
+    slug: 'plus',
+    title: 'PLUS',
+    summary:
+      'Інтерфейс обміну криптовалют: калькулятор рахує в обидва боки, кроки заявки пам’ятають введене, три мови й світла тема. Сторінки втричі легші за оригінал.',
+    type: 'Інтерфейс',
+    genre: 'spa',
+    client: '',
+    year: '2021 · ремастер 2026',
+    role: 'Верстка, логіка інтерфейсу',
+    stack: ['Nuxt 4', 'Vue 3', 'GSAP', 'VueUse', 'SCSS'],
+    url: '',
+    before: 'https://mokusm.github.io/pr/plus/',
+    cover: {
+      ...media('plus', 'cover', 'Головна PLUS: великий напис «Обмін валюти» і калькулятор BTC → ETH з жовтою кнопкою «Обмін»'),
+      thumb: 'cases/plus/thumb.webp',
+      focus: '50% 56%',
+      zoom: 1.4,
+    },
+    blocks: [
+      {
+        kind: 'text',
+        title: 'Задача',
+        text: 'Мій інтерфейс 2021 року на jQuery був лише картинкою: суми не рахувались, у селекті стояли вісім однакових «BTC», перемикачі мови й теми нічого не робили. Дизайн лишився той самий, а все, що мало працювати, тепер працює.',
+      },
+      {
+        kind: 'media',
+        items: [media('plus', 'step-2', 'Крок 2: адреса депозиту з QR-кодом, кнопка «Копіювати», номер заявки й список кроків праворуч')],
+      },
+      {
+        kind: 'text',
+        title: 'Що зроблено',
+        text: 'Чотири HTML-копії з однаковими шапкою й підвалом стали компонентами, тексти — константами по мовах.',
+        list: [
+          'Калькулятор рахує наживо в обидва боки, «поміняти місцями» міняє валюти, курс видно в деталях заявки',
+          'Свій селект замість bootstrap-select: відкривається вгору, якщо внизу мало місця, працює зі стрілок, Enter і Esc',
+          'Введене живе між кроками в localStorage: перехід назад і перезавантаження нічого не губить',
+          'Українська, англійська й польська. Світлої теми в макеті не було: кольори переведено на CSS-змінні, тема вмикається ще до першого кадру, тож сторінка не блимає',
+          'QR генерується з адреси, «Копіювати» працює через Clipboard API',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('plus', 'step-1', 'Крок 1: суми, адреса гаманця, ідентифікатор і прапорці'),
+          media('plus', 'faq', 'Вкладки «Без лімітів», «Фіксований відсоток», «Анонімно» з таймером-кільцем'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Цифри',
+        text: 'Сторінка втричі легша: 1026 → 362 КБ. Головне — шрифти: іконковий шрифт на 201 монету (759 КБ заради двох іконок) замінено вісьмома SVG, Montserrat обрізано до потрібних знаків. На телефоні Lighthouse: швидкодія 76 → 85, доступність 76 → 95, LCP 6,2 → 3,4 с.',
+      },
+      phones('plus', ['Телефон: калькулятор', 'Телефон: крок 1', 'Телефон: крок 2 з QR']),
+    ],
+  },
+  // A remaster of my 2021 jQuery landing page (D:\claude\remasters\cement): the same
+  // design, new code. Shots from the remaster's case/ folder, numbers from its README.
+  {
+    slug: 'm3-opt',
+    title: 'M3 Opt',
+    summary:
+      'Ремастер мого лендингу 2021 року: дизайн той самий, код новий. Сторінка схудла з 7,9 до 2,2 МБ, Lighthouse на телефоні виріс з 24 до 67.',
+    type: 'Лендинг',
+    genre: 'promo',
+    client: '',
+    year: '2021 · ремастер 2026',
+    role: 'Верстка, анімації',
+    stack: ['Nuxt 4', 'Vue 3', 'GSAP ScrollTrigger', 'Lenis', 'Swiper'],
+    url: '',
+    before: 'https://mokusm.github.io/pr/m3opt/',
+    cover: { ...media('m3-opt', 'cover', 'Перший екран: об’ємний логотип M3 OPT і кельма з цементом'), thumb: 'cases/m3-opt/thumb.webp', focus: '50% 17%' },
+    blocks: [
+      {
+        kind: 'text',
+        title: 'Задача',
+        text: 'Лендинг постачальника цементу 2021 року стояв на jQuery, Locomotive Scroll і п’яти плагінах і на телефоні вантажився пів хвилини. Дизайн не міняю: той самий макет, ті самі анімації — але сторінка має бути легкою, доступною й зібраною з компонентів.',
+      },
+      {
+        kind: 'media',
+        items: [media('m3-opt', 'screen', 'Карта України з портами відвантаження й складами')],
+      },
+      {
+        kind: 'text',
+        title: 'Що було складним',
+        list: [
+          'Карта. Назви областей в оригінальному SVG були намальовані контурами літер. Тепер це текст українською, а 63 маркери портів і складів — кнопки з підказками, що працюють і з клавіатури',
+          'Анімації з тими самими тривалостями й затримками, але на GSAP ScrollTrigger через matchMedia. Плавна прокрутка — Lenis замість Locomotive, який працював лише на Windows',
+          'Nuxt підтягував і WebP, і запасні PNG ще до показу сторінки: 45 зайвих запитів і 4,8 МБ. Prefetch картинок вимкнено, для телефона — окремий легший набір',
+          'Доступність: справжні кнопки замість посилань-заглушок, видимий фокус, масштабування пальцями. Для тих, хто вимкнув анімації, — без прелоадера й руху',
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Цифри',
+        text: 'Передано 7,9 → 2,2 МБ на комп’ютері й 8,0 → 1,2 МБ на телефоні. Lighthouse на телефоні: швидкодія 24 → 67, доступність 56 → 96. LCP 30,7 → 6,5 с, зсув макета 0,567 → 0,007. Швидкодію на телефоні досі стримують прелоадер і важкі фотофони з оригінального дизайну.',
+      },
+      phones('m3-opt', ['Телефон: перший екран', 'Телефон: марки цементу', 'Телефон: кроки замовлення']),
+    ],
+  },
+  // A remaster of my 2022 test task «Сундуки» (D:\claude\remasters\chest): new stack,
+  // new art from Higgsfield, new animation. Shots and the video from its case/ folder.
+  {
+    slug: 'chest',
+    title: 'Скарбниця гнома',
+    summary:
+      'Міні-гра на PixiJS: гном-скарбник дає ключі, сундук тремтить, світиться крізь шпарини й вибухає монетами. Одна сцена WebGL зі світлом факела.',
+    type: 'Гра на canvas',
+    genre: 'canvas',
+    client: '',
+    year: '2022 · ремастер 2026',
+    role: 'Анімації, ігрова логіка',
+    stack: ['PixiJS 8', 'Nuxt 4', 'Vue 3', 'GSAP'],
+    url: '',
+    before: 'https://chest-chi.vercel.app/',
+    cover: { ...media('chest', 'cover', 'Сундук відкрився: монети розлітаються по полю 3 × 3, гном з ключем-ціпком праворуч', WIDE), thumb: 'cases/chest/thumb.webp', focus: '35% 45%' },
+    blocks: [
+      {
+        kind: 'text',
+        title: 'Задача',
+        text: 'Тестове завдання 2022 року: відкрити сундук на полі 3 × 3. В оригіналі відкриття — п’ять кадрів PNG по 200 мс, а виграш — кожна друга спроба. Тут кожне відкриття має бути маленькою сценою, а гра — чесною й без грошової теми.',
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/chest/opening.mp4',
+            kind: 'video',
+            poster: 'cases/chest/opening-poster.webp',
+            alt: 'Відкриття сундука: тремтіння, світло крізь шви, кришка злітає, монети й іскри, гном радіє',
+            ratio: WIDE,
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Що зроблено',
+        list: [
+          'Одна сцена WebGL: стіну освітлює шейдер з мерехтливим факелом і теплою підсвіткою від відкритого сундука',
+          'Відкриття за 2,9 с: тремтіння наростає, світиться замкова щілина, потім шов, крізь шпарини б’ють промені, кришка злітає. Програш — свій сценарій: холодна щілина, пил і троль у сундуку',
+          'Гном розрізаний на шари: дихає, кліпає, нахиляє ціпок до вибраного сундука, радіє виграшу й зітхає на програш',
+          'Нагороди за таблицею шансів, прогрес зберігається, ключі відновлюються щодня',
+          'Поле 1920 × 1080 масштабується під будь-яке вікно цілим, як у грі',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('chest', 'win', 'Картка нагороди після відкриття', WIDE),
+          media('chest', 'empty', 'Порожній сундук: холодне світло й уламок ключа', WIDE),
+        ],
+      },
+    ],
+  },
   // The browser game from github.com/MokusM/arcade-shooter. Stills and the fight video
   // are taken from the live game with a bot playing it (desktop 1600 × 900, phone
-  // 390 × 844), so every frame is a real moment of play. The text is a draft — check it.
+  // 390 × 844), so every frame is a real moment of play.
   {
     slug: 'arcade-shooter',
     title: 'Arcade Shooter',
@@ -257,7 +343,7 @@ export const CASES = [
     stack: ['PixiJS 8', 'JavaScript', 'Web Audio'],
     url: 'https://arcade-shooter-five.vercel.app',
     cover: {
-      ...media('arcade-shooter', 'cover', 'Рівень 2: влучання в боса, іскри й трасер, корабель ухиляється від червоної кулі', '16 / 9'),
+      ...media('arcade-shooter', 'cover', 'Рівень 2: влучання в боса, іскри й трасер, корабель ухиляється від червоної кулі', WIDE),
       thumb: 'cases/arcade-shooter/thumb.webp',
       focus: '60% 30%',
     },
@@ -275,7 +361,7 @@ export const CASES = [
             kind: 'video',
             poster: 'cases/arcade-shooter/fight-poster.webp',
             alt: 'Бій з босом: бос стріляє й рухається, корабель влучає, бос димить і вибухає ланцюжком',
-            ratio: '16 / 9',
+            ratio: WIDE,
           },
         ],
       },
@@ -295,8 +381,8 @@ export const CASES = [
       {
         kind: 'media',
         items: [
-          media('arcade-shooter', 'screen', 'Рівень 1: астероїд розлітається на уламки, у кадрі ще шість', '16 / 9'),
-          { ...media('arcade-shooter', 'xray', 'Режим «рентген»: кола зіткнень навколо боса й рамка навколо корабля, панель з FPS і кількістю частинок', '16 / 9'), caption: 'Рентген: зони зіткнень' },
+          media('arcade-shooter', 'screen', 'Рівень 1: астероїд розлітається на уламки, у кадрі ще шість', WIDE),
+          { ...media('arcade-shooter', 'xray', 'Режим «рентген»: кола зіткнень навколо боса й рамка навколо корабля, панель з FPS і кількістю частинок', WIDE), caption: 'Рентген: зони зіткнень' },
         ],
       },
       {
@@ -307,13 +393,21 @@ export const CASES = [
       {
         kind: 'media',
         items: [
-          media('arcade-shooter', 'title', 'Стартовий екран: назва, правила й керування', '16 / 9'),
-          media('arcade-shooter', 'win', 'Екран перемоги: рівень, час і постріли, що лишилися', '16 / 9'),
+          media('arcade-shooter', 'title', 'Стартовий екран: назва, правила й керування', WIDE),
+          media('arcade-shooter', 'win', 'Екран перемоги: рівень, час і постріли, що лишилися', WIDE),
         ],
       },
       phones('arcade-shooter', ['Телефон: стартовий екран', 'Телефон: вибух астероїда', 'Телефон: влучання в боса']),
     ],
   },
+]
+
+// Earlier work, one line under the list: year, name, a link to the original page.
+// Their remasters (webinar, peat, coffee) get links here once they are deployed.
+export const ARCHIVE = [
+  { year: '2020', title: 'Еко Торф', url: 'https://mokusm.github.io/pr/ecotorf/' },
+  { year: '2020', title: 'Вебінар Google Ads', url: 'https://mokusm.github.io/pr/gads/' },
+  { year: '2017', title: 'Coffee maker', url: 'https://mokusm.github.io/pr/coffe/' },
 ]
 
 export const caseNumber = (i) => String(i + 1).padStart(2, '0')

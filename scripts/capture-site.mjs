@@ -2,11 +2,13 @@
 // positions, as PNG. Pick the good ones and convert them to WebP for
 // public/cases/<slug>/ (see src/content/cases.js).
 //
-//   node scripts/capture-site.mjs <url> <out-dir> [--desktop 0,1,2] [--mobile 0,1,2]
+//   node scripts/capture-site.mjs <url> <out-dir> [--desktop 0,1,2] [--mobile 0,1,2] [--eval <js>]
 //
 // Positions are in screen heights: 0 — the first screen, 1.5 — one and a half screens
 // down. Scrolling is done with the mouse wheel, so smooth-scroll libraries
-// (Locomotive Scroll and the like) follow it too.
+// (Locomotive Scroll and the like) follow it too. The same position again (0,0,0) is
+// another shot 1.8 s later: a sequence of a game or an animation.
+// --eval runs in the page once it has loaded, before the first shot: a click, a key press.
 // Needs Google Chrome and Node 22+ (built-in WebSocket); with nvm on this machine:
 //   C:\Users\admin\AppData\Local\nvm\v24.13.1\node.exe scripts/capture-site.mjs …
 
@@ -30,6 +32,7 @@ const opt = (name, def) => {
 }
 const DESKTOP = opt('--desktop', '0,1,2')
 const MOBILE = opt('--mobile', '0,1,2')
+const EVAL = rest.includes('--eval') ? rest[rest.indexOf('--eval') + 1] : ''
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const PORT = 9333
@@ -118,7 +121,9 @@ async function pass(kind, metrics, positions) {
   await sleep(4000) // preloaders, fonts, entrance animations
   await send('Runtime.evaluate', { expression: DISMISS })
   await sleep(600)
+  if (EVAL) await send('Runtime.evaluate', { expression: EVAL })
   let at = 0
+  let shot = 0
   for (const k of positions) {
     // scroll down in wheel steps, like a visitor, so scroll-triggered animations run
     let rest = (k - at) * metrics.height
@@ -136,7 +141,7 @@ async function pass(kind, metrics, positions) {
     }
     at = k
     await sleep(1800)
-    await shoot(join(out, `${kind}-${String(k).replace('.', '_')}.png`))
+    await shoot(join(out, `${kind}-${String(k).replace('.', '_')}-${++shot}.png`))
   }
 }
 
