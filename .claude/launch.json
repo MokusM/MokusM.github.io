@@ -48,6 +48,12 @@
       "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
       "runtimeArgs": ["D:\\claude\\remasters\\exchange\\node_modules\\nuxt\\bin\\nuxt.mjs", "dev", "D:\\claude\\remasters\\exchange", "--port", "5186"],
       "port": 5186
+    },
+    {
+      "name": "remaster-crypto-chain",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\remasters\\crypto-chain\\node_modules\\vite\\bin\\vite.js", "D:\\claude\\remasters\\crypto-chain", "--port", "5189"],
+      "port": 5189
     }
   ]
 }
