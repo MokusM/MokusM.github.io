@@ -193,6 +193,10 @@ onBeforeUnmount(() => {
               <dt>Сайт</dt>
               <dd><a class="case__site line-link" :href="c.url" target="_blank" rel="noopener">Відкрити ↗</a></dd>
             </div>
+            <div v-if="c.before">
+              <dt>Оригінал</dt>
+              <dd><a class="case__site line-link" :href="c.before" target="_blank" rel="noopener">Відкрити ↗</a></dd>
+            </div>
           </dl>
         </header>
 
@@ -202,7 +206,7 @@ onBeforeUnmount(() => {
           <section v-if="b.kind === 'text'" class="block block--text">
             <h2 class="block__title">{{ b.title }}</h2>
             <div class="block__body">
-              <p>{{ b.text }}</p>
+              <p v-if="b.text">{{ b.text }}</p>
               <ul v-if="b.list">
                 <li v-for="item in b.list" :key="item">{{ item }}</li>
               </ul>
