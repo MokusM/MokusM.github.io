@@ -1,7 +1,10 @@
 <script setup>
 // The laptop as a row of full-screen apps: Figma (02) -> editor (03) -> browser with
 // the live page (04). Moving between them slides like switching spaces on a Mac.
+// Before Figma the laptop is locked (01): the lock screen lies over the row and fades
+// out as it unlocks.
 import { computed } from 'vue'
+import ScreenLock from './ScreenLock.vue'
 import ScreenFigma from './ScreenFigma.vue'
 import ScreenCode from './ScreenCode.vue'
 import FigmaPip from './FigmaPip.vue'
@@ -12,6 +15,8 @@ import { CODE_TEXT, chunkAt } from './hero-code.js'
 const props = defineProps({
   w: { type: Number, required: true },
   h: { type: Number, required: true },
+  typed: { type: Number, default: 0 }, // the password, chapter 01, 0..1
+  unlock: { type: Number, default: 0 }, // the lock screen giving way to Figma, 0..1
   layer: { type: Number, default: 0 }, // selected Figma layer in chapter 02
   codeT: { type: Number, default: 0 }, // chapter 03 progress, 0..1
   liveIn: { type: Number, default: 0 }, // chapter 04, 0..1
@@ -24,6 +29,20 @@ const UI_W = 1280
 const ui = computed(() => {
   const s = props.w / UI_W
   return { s, w: UI_W, h: Math.round(props.h / s) }
+})
+
+// Unlocking, the clock and the field go first, then the bare wallpaper dissolves into
+// Figma: two busy screens crossfading would read as a double exposure. On the way the
+// lock screen lifts off towards the viewer, growing about its centre.
+const part = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)))
+const lockStyle = computed(() => {
+  const { s, w, h } = ui.value
+  const k = s * (1 + 0.05 * props.unlock)
+  return {
+    width: w + 'px',
+    height: h + 'px',
+    transform: `translate(${((s - k) * w) / 2}px, ${((s - k) * h) / 2}px) scale(${k})`,
+  }
 })
 
 const tl = computed(() => codeTimeline(props.codeT))
@@ -62,6 +81,12 @@ const active = computed(() => chunkAt(chars.value))
 
     <div v-show="near(2)" class="app" :style="appStyle(2)">
       <SiteHero />
+    </div>
+
+    <div v-show="unlock < 1" class="app" :style="{ opacity: 1 - part(unlock, 0.35, 1) }">
+      <div class="app__ui" :style="lockStyle">
+        <ScreenLock :w="ui.w" :h="ui.h" :typed="typed" :out="part(unlock, 0, 0.4)" />
+      </div>
     </div>
   </div>
 </template>

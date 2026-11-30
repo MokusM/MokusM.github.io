@@ -29,7 +29,12 @@ const T = {
   push: [0.36, 0.45], // the camera moves in on the laptop for Figma and code…
   lean: [0.555, 0.62], // …leans in closer as the editor opens, so the code can be read…
   pull: [0.72, 0.79], // …and back out for the hand with the phone
-  wake: [0.4, 0.46], // laptop screen wakes up with Figma
+  lock: [0.3, 0.385], // the sketch is done: the password goes into the locked laptop…
+  wake: [0.4, 0.46], // …and it unlocks into Figma
+  // Portrait frames one thing at a time: the camera leaves the sheet sooner, and the
+  // password waits until the laptop is in the shot
+  pushTall: [0.32, 0.41],
+  lockTall: [0.36, 0.395],
   figma: [0.46, 0.56], // layers get selected one by one
   code: [0.56, 0.74], // Figma gives way to the editor, the component is typed (code-timeline.js)
   live: [0.74, 0.81], // K2 -> K5: hand with the phone; the laptop switches to the browser
@@ -112,7 +117,22 @@ const glowStyle = {
   height: `${GLOW.h}px`,
 }
 
-const screen = reactive({ layer: 0, codeT: 0, liveIn: 0, phoneChrome: 1 })
+const screen = reactive({ typed: 0, unlock: 0, layer: 0, codeT: 0, liveIn: 0, phoneChrome: 1 })
+// the lock screen is dim: it lights the keyboard this much of what Figma does
+const LOCK_LIGHT = 0.3
+
+// K1 fades in, and the laptop's lock screen comes on with it, once the picture is decoded:
+// `load` comes earlier, and a big frame would still be blank while the screen already lit
+function onK1Load(e) {
+  const img = e.target
+  Promise.resolve(img.decode?.())
+    .catch(() => {})
+    .then(() => {
+      k1In.value = true
+      render(props.reduced ? STATIC_P : state.p)
+    })
+}
+
 // stroke-by-stroke drawing (SketchCanvas); until it is ready, or without WebGL,
 // the sketch comes in as a soft wipe down the sheet instead
 const sketch = reactive({ t: 0, visible: true, ready: false, failed: false })
@@ -222,7 +242,7 @@ function cameraRect(p) {
     return mix(wideShot(), near, pushAt(p))
   }
   let r = mix(SHOTS.intro(), SHOTS.sheet(), inOut(seg(p, [0.02, 0.1])))
-  r = mix(r, SHOTS.laptop(), inOut(seg(p, T.push)))
+  r = mix(r, SHOTS.laptop(), inOut(seg(p, T.pushTall)))
   return mix(r, SHOTS.phone(), inOut(seg(p, [0.72, 0.8])))
 }
 
@@ -314,8 +334,11 @@ function render(rawP) {
     k5.value.style.opacity = liveT
   }
 
+  // the screen shows its lock screen from the first frame; without K1 (still loading,
+  // or failed) it stays dark until it unlocks
   const wake = seg(p, T.wake)
-  laptopEl.value.style.opacity = wake
+  const lit = k1In.value ? 1 : wake
+  laptopEl.value.style.opacity = lit
   laptopEl.value.style.setProperty('--glare', 1 - zoomT)
   // During V3 the live page sits on the phone's screen as tracked in each frame and
   // lights up with it, so the generated screen never shows; afterwards it is K5's.
@@ -335,10 +358,12 @@ function render(rawP) {
   // ends up exactly as the page underneath
   screen.phoneChrome = portrait.value ? 1 - seg(zoomT, [0.45, 0.9]) : 1
 
+  screen.typed = seg(p, portrait.value ? T.lockTall : T.lock)
+  screen.unlock = wake
   screen.layer = Math.min(FIGMA_LAYERS - 1, Math.floor(seg(p, T.figma) * FIGMA_LAYERS))
   screen.codeT = seg(p, T.code)
   screen.liveIn = seg(p, T.live)
-  glow.value.style.opacity = wake * lerp(0.5, 1, screen.liveIn) * (1 - zoomT)
+  glow.value.style.opacity = lit * lerp(LOCK_LIGHT, 1, wake) * lerp(0.5, 1, screen.liveIn) * (1 - zoomT)
 
   scrims.value.style.opacity = 1 - zoomT
   if (props.reduced) {
@@ -502,7 +527,7 @@ onBeforeUnmount(() => {
         :src="frameSrc('k1')"
         alt=""
         decoding="async"
-        @load="k1In = true"
+        @load="onK1Load"
       />
       <img ref="k2" class="frame" :src="frameSrc('k2')" alt="" decoding="async" />
       <SketchCanvas
@@ -526,10 +551,12 @@ onBeforeUnmount(() => {
       <img class="strip" :src="frameSrc('top')" alt="" decoding="async" :style="stripStyle.top" />
       <img class="strip" :src="frameSrc('bottom')" alt="" decoding="async" :style="stripStyle.bottom" />
       <div ref="glow" class="glow" :style="glowStyle" />
-      <div ref="laptopEl" class="screen" inert>
+      <div ref="laptopEl" class="screen screen--laptop" inert>
         <LaptopScreen
           :w="laptopSize.w"
           :h="laptopSize.h"
+          :typed="screen.typed"
+          :unlock="screen.unlock"
           :layer="screen.layer"
           :code-t="screen.codeT"
           :live-in="screen.liveIn"
@@ -668,6 +695,11 @@ onBeforeUnmount(() => {
   background: linear-gradient(118deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 42%);
   opacity: var(--glare, 1);
   pointer-events: none;
+}
+
+/* comes on together with K1 (.frame--k1) */
+.screen--laptop {
+  transition: opacity 0.7s ease;
 }
 
 .screen--phone {
