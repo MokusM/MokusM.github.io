@@ -193,6 +193,10 @@ onBeforeUnmount(() => {
               <dt>Сайт</dt>
               <dd><a class="case__site line-link" :href="c.url" target="_blank" rel="noopener">Відкрити ↗</a></dd>
             </div>
+            <div v-if="c.code">
+              <dt>Код</dt>
+              <dd><a class="case__site line-link" :href="c.code" target="_blank" rel="noopener">GitHub ↗</a></dd>
+            </div>
             <div v-if="c.before">
               <dt>Оригінал</dt>
               <dd><a class="case__site line-link" :href="c.before" target="_blank" rel="noopener">Відкрити ↗</a></dd>

@@ -11,6 +11,7 @@
 //   client, year, role — '' hides the field
 //   stack      — list of technologies, shown as plain text
 //   url        — live site, optional ('' hides the link)
+//   code       — the repository, optional
 //   before     — the original of a remaster, optional
 //   cover      — media for the list and the top of the case page; `thumb` — a small copy
 //                for the strip at the bottom of the first screen; `focus` — which part
@@ -139,7 +140,8 @@ export const CASES = [
     year: '2026',
     role: 'Збірка з макета й Spine, ігрова логіка, звук',
     stack: ['TypeScript', 'Vue 3', 'PixiJS 8', 'Spine', 'GSAP', 'Web Audio'],
-    url: '',
+    url: 'https://mokusm.github.io/crypto-chain/',
+    code: 'https://github.com/MokusM/crypto-chain',
     cover: {
       ...media('crypto-chain', 'cover', 'Слот Crypto Chain: неонова кімната, барабани 5 × 3 з монетами, биком і ведмедем, панель ставки внизу'),
       thumb: 'cases/crypto-chain/thumb.webp',
@@ -184,7 +186,8 @@ export const CASES = [
     year: '2021 · ремастер 2026',
     role: 'Верстка, логіка інтерфейсу',
     stack: ['Nuxt 4', 'Vue 3', 'GSAP', 'VueUse', 'SCSS'],
-    url: '',
+    url: 'https://mokusm.github.io/plus-exchange/',
+    code: 'https://github.com/MokusM/plus-exchange',
     before: 'https://mokusm.github.io/pr/plus/',
     cover: {
       ...media('plus', 'cover', 'Головна PLUS: великий напис «Обмін валюти» і калькулятор BTC → ETH з жовтою кнопкою «Обмін»'),
@@ -242,7 +245,8 @@ export const CASES = [
     year: '2021 · ремастер 2026',
     role: 'Верстка, анімації',
     stack: ['Nuxt 4', 'Vue 3', 'GSAP ScrollTrigger', 'Lenis', 'Swiper'],
-    url: '',
+    url: 'https://mokusm.github.io/m3opt/',
+    code: 'https://github.com/MokusM/m3opt',
     before: 'https://mokusm.github.io/pr/m3opt/',
     cover: { ...media('m3-opt', 'cover', 'Перший екран: об’ємний логотип M3 OPT і кельма з цементом'), thumb: 'cases/m3-opt/thumb.webp', focus: '50% 17%' },
     blocks: [
@@ -286,7 +290,8 @@ export const CASES = [
     year: '2022 · ремастер 2026',
     role: 'Анімації, ігрова логіка',
     stack: ['PixiJS 8', 'Nuxt 4', 'Vue 3', 'GSAP'],
-    url: '',
+    url: 'https://mokusm.github.io/gnome-treasury/',
+    code: 'https://github.com/MokusM/gnome-treasury',
     before: 'https://chest-chi.vercel.app/',
     cover: { ...media('chest', 'cover', 'Сундук відкрився: монети розлітаються по полю 3 × 3, гном з ключем-ціпком праворуч', WIDE), thumb: 'cases/chest/thumb.webp', focus: '35% 45%' },
     blocks: [
@@ -342,6 +347,7 @@ export const CASES = [
     role: 'Ігрова логіка, графіка, анімації, звук',
     stack: ['PixiJS 8', 'JavaScript', 'Web Audio'],
     url: 'https://arcade-shooter-five.vercel.app',
+    code: 'https://github.com/MokusM/arcade-shooter',
     cover: {
       ...media('arcade-shooter', 'cover', 'Рівень 2: влучання в боса, іскри й трасер, корабель ухиляється від червоної кулі', WIDE),
       thumb: 'cases/arcade-shooter/thumb.webp',
