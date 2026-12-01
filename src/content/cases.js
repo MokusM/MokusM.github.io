@@ -188,7 +188,7 @@ export const CASES = [
     stack: ['Nuxt 4', 'Vue 3', 'GSAP', 'VueUse', 'SCSS'],
     url: 'https://mokusm.github.io/plus-exchange/',
     code: 'https://github.com/MokusM/plus-exchange',
-    before: 'https://mokusm.github.io/pr/plus/',
+    before: 'https://mokusm.github.io/originals/plus/',
     cover: {
       ...media('plus', 'cover', 'Головна PLUS: великий напис «Обмін валюти» і калькулятор BTC → ETH з жовтою кнопкою «Обмін»'),
       thumb: 'cases/plus/thumb.webp',
@@ -247,7 +247,7 @@ export const CASES = [
     stack: ['Nuxt 4', 'Vue 3', 'GSAP ScrollTrigger', 'Lenis', 'Swiper'],
     url: 'https://mokusm.github.io/m3opt/',
     code: 'https://github.com/MokusM/m3opt',
-    before: 'https://mokusm.github.io/pr/m3opt/',
+    before: 'https://mokusm.github.io/originals/m3opt/',
     cover: { ...media('m3-opt', 'cover', 'Перший екран: об’ємний логотип M3 OPT і кельма з цементом'), thumb: 'cases/m3-opt/thumb.webp', focus: '50% 17%' },
     blocks: [
       {
@@ -411,9 +411,9 @@ export const CASES = [
 // Earlier work, one line under the list: year, name, a link to the original page.
 // Their remasters (webinar, peat, coffee) get links here once they are deployed.
 export const ARCHIVE = [
-  { year: '2020', title: 'Еко Торф', url: 'https://mokusm.github.io/pr/ecotorf/' },
-  { year: '2020', title: 'Вебінар Google Ads', url: 'https://mokusm.github.io/pr/gads/' },
-  { year: '2017', title: 'Coffee maker', url: 'https://mokusm.github.io/pr/coffe/' },
+  { year: '2020', title: 'Еко Торф', url: 'https://mokusm.github.io/originals/ecotorf/' },
+  { year: '2020', title: 'Вебінар Google Ads', url: 'https://mokusm.github.io/originals/gads/' },
+  { year: '2017', title: 'Coffee maker', url: 'https://mokusm.github.io/originals/coffe/' },
 ]
 
 export const caseNumber = (i) => String(i + 1).padStart(2, '0')
