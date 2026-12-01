@@ -52,8 +52,7 @@ function phones(slug, alts) {
 export const CASES = [
   // The site itself, as a case: how it is made and where the AI tools were used. The
   // screens are taken from the running site (scripts/capture-site.mjs with ?p=…), the
-  // pair of desk frames from frames/test. The facts are from docs/storyboard.md. No `url`
-  // until the site is live.
+  // pair of desk frames from frames/test. The facts are from docs/storyboard.md.
   {
     slug: 'portfolio',
     title: 'Як знято це портфоліо',
@@ -65,7 +64,8 @@ export const CASES = [
     year: '2026',
     role: 'Ідея, розкадровка, код',
     stack: ['Vue 3', 'GSAP ScrollTrigger', 'WebGL', 'Higgsfield', 'Claude Code'],
-    url: '',
+    url: 'https://mokusm.github.io/',
+    code: 'https://github.com/MokusM/MokusM.github.io',
     cover: {
       ...media('portfolio', 'cover', 'Стіл: ескіз на аркуші, жива сторінка на ноутбуці й на телефоні в руці'),
       thumb: 'cases/portfolio/thumb.webp',
