@@ -11,7 +11,6 @@ export const ABOUT =
 export const FACTS = [
   { value: '2016', label: 'у верстці', count: { from: 2000, to: 2016 } },
   { value: '60+', label: 'готових проєктів', count: { from: 0, to: 60, suffix: '+' } },
-  { value: '2 місце', label: 'DevChallenge 11, Front-end, Pro' },
 ]
 
 // From the resume, the newest first. `place` is the company; the current one is under NDA.
