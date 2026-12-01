@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<title>Микола Мойсеєв — Frontend Developer</title>
+<meta name="author" content="Микола Мойсеєв" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=Jost:wght@400;500&display=block"
+/>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 17mm 14mm;
+  }
+
+  :root {
+    --ink: #1b1915;
+    --soft: #5c564c;
+    --line: #d9d2c5;
+    --accent: #9a6624;
+    --serif: 'Spectral', Georgia, serif;
+    --sans: 'Jost', 'Segoe UI', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 400 9.6pt / 1.45 var(--sans);
+  }
+
+  @media screen {
+    body {
+      max-width: 176mm;
+      margin: 15mm auto;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p,
+  ul,
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6mm;
+    align-items: end;
+    padding-bottom: 5mm;
+    border-bottom: 0.6pt solid var(--ink);
+  }
+
+  .head h1 {
+    font: 300 30pt / 1 var(--serif);
+    letter-spacing: -0.01em;
+  }
+
+  .head__role {
+    margin-top: 2.4mm;
+    font: 500 8.4pt / 1.3 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .head__line {
+    margin-top: 2.6mm;
+    font: italic 300 11.5pt / 1.3 var(--serif);
+    color: var(--soft);
+  }
+
+  .contacts {
+    font-size: 9pt;
+    line-height: 1.55;
+    text-align: right;
+  }
+
+  .contacts a:hover {
+    color: var(--accent);
+  }
+
+  .contacts .site {
+    font-weight: 500;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: 31mm 1fr;
+    gap: 5mm;
+    padding: 4.2mm 0;
+    border-bottom: 0.4pt solid var(--line);
+  }
+
+  section:last-child {
+    border-bottom: 0;
+  }
+
+  h2 {
+    font: 500 7.6pt / 1.9 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .job + .job,
+  .work + .work {
+    margin-top: 3.4mm;
+  }
+
+  .job,
+  .work {
+    break-inside: avoid;
+  }
+
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+    font: 400 11.5pt / 1.3 var(--serif);
+  }
+
+  h3 small {
+    flex: none;
+    font: 400 8.6pt / 1.9 var(--sans);
+    color: var(--soft);
+  }
+
+  .job__place {
+    margin-top: 0.3mm;
+    font-size: 8.8pt;
+    color: var(--soft);
+  }
+
+  .points {
+    margin-top: 1.4mm;
+  }
+
+  .points li {
+    position: relative;
+    padding-left: 3.6mm;
+  }
+
+  .points li + li {
+    margin-top: 0.5mm;
+  }
+
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 1.6mm;
+    border-top: 0.6pt solid var(--accent);
+  }
+
+  .work p {
+    margin-top: 0.8mm;
+  }
+
+  .work__stack {
+    margin-top: 0.8mm;
+    font-size: 8.4pt;
+    color: var(--soft);
+  }
+
+  .work__links {
+    margin-top: 0.6mm;
+    font-size: 8.4pt;
+    color: var(--accent);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin: 0;
+    gap: 1mm 4mm;
+  }
+
+  .skills dt {
+    color: var(--soft);
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  .note {
+    margin-top: 2.4mm;
+    font-size: 8.8pt;
+    color: var(--soft);
+  }
+
+  .plain p + p {
+    margin-top: 1.4mm;
+  }
+
+  .plain small {
+    color: var(--soft);
+    font-size: 8.8pt;
+  }
+
+  .nw {
+    white-space: nowrap;
+  }
+
+  code {
+    font-size: 0.92em;
+  }
+
+  .page-break {
+    break-before: page;
+  }
+</style>
+</head>
+<body>
+  <header class="head">
+    <div>
+      <h1>Микола Мойсеєв</h1>
+      <p class="head__role">Frontend Developer · Vue 3 · GSAP · PixiJS</p>
+      <p class="head__line">Найскладніше беру на себе: складні макети й анімація.</p>
+    </div>
+    <p class="contacts">
+      Київ<br />
+      <a href="tel:+380631522267">+38 063 152 22 67</a><br />
+      <a href="mailto:moiseievmukola@gmail.com">moiseievmukola@gmail.com</a><br />
+      <a href="https://t.me/k_moiseiev">t.me/k_moiseiev</a><br />
+      <a class="site" href="https://mokusm.github.io/">mokusm.github.io</a><br />
+      <a href="https://github.com/MokusM">github.com/MokusM</a><br />
+      <a href="https://www.linkedin.com/in/koljamoiseiev/">linkedin.com/in/koljamoiseiev</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Про себе</h2>
+    <p>
+      Верстаю з&nbsp;2016 року: промо-сторінки й лендинги, інтернет-магазини, SPA-презентації,
+      адмін-панелі, листи. Збираю з&nbsp;макетів Figma і&nbsp;PSD адаптивно й&nbsp;точно до
+      макета. Найсильніше&nbsp;— складні макети й&nbsp;анімація: GSAP і&nbsp;ScrollTrigger,
+      CSS/SVG, canvas на&nbsp;PixiJS, WebGL. З&nbsp;2023 року роблю промо-сайти на&nbsp;Vue&nbsp;3
+      для продукту під NDA і&nbsp;відповідаю за&nbsp;швидкість завантаження й&nbsp;відповідність
+      дизайну.
+    </p>
+  </section>
+
+  <section>
+    <h2>Досвід</h2>
+    <div>
+      <div class="job">
+        <h3>Frontend Developer <small>08.2023 — тепер</small></h3>
+        <p class="job__place">Проєкт під NDA</p>
+        <ul class="points">
+          <li>Верстаю промо-сайти й лендинги з&nbsp;макетів Figma і&nbsp;PSD на&nbsp;Vue&nbsp;3.</li>
+          <li>Роблю інтерактивні блоки й анімації на&nbsp;GSAP.</li>
+          <li>Відповідаю за&nbsp;швидкість завантаження й&nbsp;адаптив під різні пристрої.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Frontend Developer <small>09.2020 — 08.2023</small></h3>
+        <p class="job__place">InchKiev</p>
+        <ul class="points">
+          <li>SPA-презентації для планшетів на&nbsp;Vue: багато анімацій на&nbsp;GSAP, кілька мов інтерфейсу (i18n).</li>
+          <li>Вів проєкти разом із&nbsp;дизайнерами й&nbsp;менеджерами&nbsp;— від макета до&nbsp;здачі.</li>
+          <li>Верстав email-розсилки.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>HTML-верстальник <small>2016 — 2020</small></h3>
+        <p class="job__place">SlicePlanet</p>
+        <ul class="points">
+          <li>Верстав з&nbsp;нуля за&nbsp;макетами PSD і&nbsp;Figma: лендинги з&nbsp;анімацією, інтернет-магазини, сайти-візитки, адмін-панелі на&nbsp;Vue.</li>
+          <li>Доопрацьовував готові сайти: баги, адаптив, шаблони WordPress, Bitrix, MODX; оптимізував швидкість.</li>
+          <li>Верстав email-розсилки, навчав верстальників і&nbsp;допомагав команді з&nbsp;технічними питаннями.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Навички</h2>
+    <div>
+      <dl class="skills">
+        <dt>Фреймворки</dt>
+        <dd>Vue 2/3, Nuxt, Vuex, Vite</dd>
+        <dt>Анімація</dt>
+        <dd>GSAP, ScrollTrigger, CSS/SVG-анімація, PixiJS (canvas), Spine, <span class="nw">WebGL-шейдери</span></dd>
+        <dt>Верстка</dt>
+        <dd>HTML5, CSS3, SCSS, адаптив і&nbsp;mobile-first, кросбраузерність, BEM, <span class="nw">email-верстка</span></dd>
+        <dt>JavaScript</dt>
+        <dd>ES2015+, TypeScript, jQuery</dd>
+        <dt>Інструменти</dt>
+        <dd>Git, npm, ESLint, Webpack, Gulp, Chrome DevTools, Lighthouse</dd>
+        <dt>Дизайн</dt>
+        <dd>Figma, Photoshop, Zeplin</dd>
+        <dt>CMS</dt>
+        <dd>WordPress, Bitrix, MODX (правки шаблонів)</dd>
+        <dt>ШІ</dt>
+        <dd>Claude Code у&nbsp;розробці, Higgsfield для кадрів і&nbsp;відео</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2>Роботи</h2>
+    <div>
+      <div class="work">
+        <h3>Портфоліо mokusm.github.io <small>2026</small></h3>
+        <p>
+          Сайт-фільм: прокрутка веде від олівцевого ескізу до&nbsp;живого сайту на&nbsp;екрані телефона у&nbsp;фото.
+          Справжній HTML накладено на&nbsp;екран через <code>matrix3d</code>, ескіз малює шейдер, кадри йдуть під прокрутку.
+        </p>
+        <p class="work__stack">Vue 3 · GSAP ScrollTrigger · WebGL</p>
+      </div>
+      <div class="work">
+        <h3>Crypto Chain <small>2026</small></h3>
+        <p>
+          Випущений слот, зібраний наново з&nbsp;нуля з&nbsp;макета Figma на&nbsp;дві компоновки й&nbsp;12 анімацій Spine
+          від аніматора: барабани, бонус фріспінів, таблиця виплат, звук.
+        </p>
+        <p class="work__stack">TypeScript · Vue 3 · PixiJS 8 · Spine · GSAP · Web Audio</p>
+        <p class="work__links"><a href="https://mokusm.github.io/crypto-chain/">mokusm.github.io/crypto-chain</a></p>
+      </div>
+      <div class="work">
+        <h3>PLUS — обмін валют <small>2021 · ремастер 2026</small></h3>
+        <p>
+          Мій інтерфейс 2021 року на&nbsp;jQuery переписано на&nbsp;Nuxt: калькулятор обміну, кроки заявки,
+          три мови, світла тема. Сторінка втричі легша: 1026&nbsp;→&nbsp;362&nbsp;КБ.
+        </p>
+        <p class="work__stack">Nuxt 4 · Vue 3 · GSAP · SCSS</p>
+        <p class="work__links"><a href="https://mokusm.github.io/plus-exchange/">mokusm.github.io/plus-exchange</a></p>
+      </div>
+      <div class="work">
+        <h3>M3 Opt — лендинг <small>2021 · ремастер 2026</small></h3>
+        <p>
+          Лендинг постачальника цементу з&nbsp;jQuery і&nbsp;п’яти плагінів переведено на&nbsp;Nuxt зі&nbsp;збереженням дизайну.
+          На&nbsp;телефоні передається 8,0&nbsp;→&nbsp;1,2&nbsp;МБ, доступність у&nbsp;Lighthouse 56&nbsp;→&nbsp;96.
+        </p>
+        <p class="work__stack">Nuxt 4 · Vue 3 · GSAP ScrollTrigger · Lenis</p>
+        <p class="work__links"><a href="https://mokusm.github.io/m3opt/">mokusm.github.io/m3opt</a></p>
+      </div>
+      <div class="work">
+        <h3>Скарбниця гнома <small>2022 · ремастер 2026</small></h3>
+        <p>Міні-гра з&nbsp;тестового завдання: замість п’яти кадрів PNG&nbsp;— анімація відкриття сундуків і&nbsp;виграшу на&nbsp;PixiJS.</p>
+        <p class="work__stack">PixiJS 8 · Nuxt 4 · GSAP</p>
+        <p class="work__links"><a href="https://mokusm.github.io/gnome-treasury/">mokusm.github.io/gnome-treasury</a></p>
+      </div>
+      <div class="work">
+        <h3>Arcade Shooter <small>2026</small></h3>
+        <p>Браузерна аркада на&nbsp;PixiJS 8 і&nbsp;чистому JavaScript: два рівні, бос зі&nbsp;шкалою здоров’я, частинки, звук.</p>
+        <p class="work__stack">PixiJS 8 · JavaScript · Web Audio</p>
+        <p class="work__links"><a href="https://github.com/MokusM/arcade-shooter">github.com/MokusM/arcade-shooter</a></p>
+      </div>
+      <p class="note">Код усіх робіт&nbsp;— на&nbsp;github.com/MokusM. Комерційні проєкти з&nbsp;2023 року&nbsp;— під NDA.</p>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>Освіта</h2>
+    <div>
+      <p>
+        Національний педагогічний університет імені М.&nbsp;П.&nbsp;Драгоманова, 2008&nbsp;—&nbsp;2013<br />
+        <small>Фізико-математичний факультет, учитель математики та&nbsp;інформатики</small>
+      </p>
+      <p>
+        Курси: «Веб-розробник»&nbsp;— LoftSchool, 2019; «JavaScript. Просунутий курс»&nbsp;— ITEA, 2018
+      </p>
+    </div>
+  </section>
+
+  <section class="plain">
+    <h2>Мови</h2>
+    <p>Українська&nbsp;— рідна · Англійська&nbsp;— Pre-Intermediate (A2)</p>
+  </section>
+</body>
+</html>

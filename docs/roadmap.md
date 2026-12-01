@@ -16,7 +16,7 @@
 
 До публікації:
 
-- [ ] Справжні контакти в `src/content/profile.js`: телефон, Telegram, PDF резюме — від Миколи
+- [x] Справжні контакти (01.12): нова пошта `moiseievmukola@gmail.com`, телефон, Telegram, PDF резюме. Резюме — `resume/index.html`, друк у `public/mykola-moiseiev-cv.pdf`: `npm run resume`
 - [ ] Прибрати факт про DevChallenge з `FACTS`
 - [ ] ШІ — в одному місці (кейс про портфоліо): прибрати `Claude Code · Higgsfield` з навичок; «Знімальну групу» в титрах лишити або скоротити — рішення Миколи
 - [ ] Crypto Chain: незакомічені зміни в `remasters\crypto-chain` (HUD, компоновка, бонус) — з'ясувати, чия це робота, довести й задеплоїти; роль в оригінальному релізі в тексті кейсу

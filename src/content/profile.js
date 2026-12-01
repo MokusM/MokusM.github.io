@@ -56,15 +56,17 @@ export const CREW = [
 export const CREW_NOTE =
   'ШІ тут — знімальна група: кадри й чорнова робота. Рішення, смак і перевірка кожного кадру — мої.'
 
-export const EMAIL = 'moceevmukola@gmail.com'
+export const EMAIL = 'moiseievmukola@gmail.com'
 
-// PLACEHOLDERS — replace before the site goes live (docs/roadmap.md, stage 1).
 // An entry without `href` is shown dimmed and is not a link.
-export const PHONE = { text: '+380 00 000 00 00', href: '' }
+export const PHONE = { text: '+38 063 152 22 67', href: 'tel:+380631522267' }
+
+// public/mykola-moiseiev-cv.pdf, printed from resume/index.html (scripts/build-resume.mjs)
+export const RESUME_PDF = `${import.meta.env.BASE_URL}mykola-moiseiev-cv.pdf`
 
 export const LINKS = [
   { label: 'GitHub', href: 'https://github.com/MokusM' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/koljamoiseiev/' },
-  { label: 'Telegram', href: '' },
-  { label: 'Резюме · PDF', href: '' },
+  { label: 'Telegram', href: 'https://t.me/k_moiseiev' },
+  { label: 'Резюме · PDF', href: RESUME_PDF },
 ]
