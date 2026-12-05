@@ -1,8 +1,37 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const page = (path) => fileURLToPath(new URL(path, import.meta.url))
+
+// The resume is plain HTML outside the app, the same files the PDFs are printed from
+// (scripts/build-resume.mjs): served at /cv/ and /en/cv/ by the dev server and copied
+// there by the build.
+const RESUME = {
+  'cv/index.html': './resume/index.html',
+  'cv/resume.css': './resume/resume.css',
+  'en/cv/index.html': './resume/en.html',
+  'en/cv/resume.css': './resume/resume.css',
+}
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8' }
+
+const resumePages = () => ({
+  name: 'resume-pages',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const path = req.url.split('?')[0].slice(1).replace(/\/$/, '/index.html')
+      if (!RESUME[path]) return next()
+      res.setHeader('Content-Type', TYPES[path.split('.').pop()])
+      res.end(readFileSync(page(RESUME[path])))
+    })
+  },
+  generateBundle() {
+    for (const [fileName, source] of Object.entries(RESUME)) {
+      this.emitFile({ type: 'asset', fileName, source: readFileSync(page(source)) })
+    }
+  },
+})
 
 // Vite 4 so the project runs on Node 16 as well as on Node 24.
 // Two pages of the same app: index.html is Ukrainian, en/index.html English; each sets its
@@ -10,7 +39,7 @@ const page = (path) => fileURLToPath(new URL(path, import.meta.url))
 // not './': the English page lives one folder down, and the pictures, frames and the PDF
 // are addressed from the root on both pages.
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), resumePages()],
   base: '/',
   server: { port: 5173, strictPort: true },
   build: {

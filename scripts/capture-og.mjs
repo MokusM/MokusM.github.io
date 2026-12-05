@@ -1,9 +1,10 @@
-// The link preview card, public/og.jpg (1200 × 630): the title card of the first screen
-// without the strip of cases, so it does not go stale when the cases change. Run it again
-// whenever the title or the subheading changes.
+// The link preview cards, 1200 × 630: the title card of the first screen without the strip
+// of cases, so it does not go stale when the cases change — public/og.jpg from the
+// Ukrainian page, public/og-en.jpg from the English one. Run it again whenever the title
+// or the subheading changes.
 //
 //   npm run dev                      (in another terminal; the card is shot from the dev page)
-//   node scripts/capture-og.mjs [url]
+//   node scripts/capture-og.mjs [uk|en] [origin]      origin: http://localhost:5173
 //
 // ?p=1 is the dev-only freeze of the scene at its end, where the title card stands.
 // Needs Google Chrome and Node 22+ (built-in WebSocket); with nvm on this machine:
@@ -15,17 +16,20 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const url = process.argv[2] || 'http://localhost:5173/?p=1'
-const OUT = fileURLToPath(new URL('../public/og.jpg', import.meta.url))
+const lang = process.argv[2] === 'en' ? 'en' : 'uk'
+const origin = process.argv[3] || 'http://localhost:5173'
+const url = `${origin}${{ uk: '/', en: '/en/' }[lang]}?p=1`
+const OUT = fileURLToPath(new URL(`../public/${{ uk: 'og.jpg', en: 'og-en.jpg' }[lang]}`, import.meta.url))
 if (typeof WebSocket === 'undefined') {
   console.log('Needs Node 22 or newer (built-in WebSocket).')
   process.exit(1)
 }
 
-// no strip of cases; the hero's own bottom bar with the still timecode instead of the
-// fixed one, whose timecode runs
+// no strip of cases and no language switch; the hero's own bottom bar with the still
+// timecode instead of the fixed one, whose timecode runs
 const CSS = `
   .hero__cases { display: none !important; }
+  .site-nav li:has(> .site-nav__lang) { display: none !important; }
   .scene-bar { visibility: hidden !important; }
   .hero--live > .credits { visibility: visible !important; }
   .scene__skip { display: none !important; }
