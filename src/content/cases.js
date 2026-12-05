@@ -6,7 +6,8 @@
 //   genre      — the kind of work, a key from content/genres.js: promo, shop, spa, canvas,
 //                email, support; «Жанри» counts the cases of each
 //   stack      — list of technologies, shown as plain text
-//   url        — live site, optional ('' hides the link)
+//   url        — live site, optional ('' hides the link); { uk, en } for a site that opens
+//                in the page's language by its link (?lang=en)
 //   code       — the repository, optional
 //   before     — the original of a remaster, optional
 //   cover      — media for the list and the top of the case page; `thumb` — a small copy
@@ -76,7 +77,7 @@ export const CASE_FACTS = [
     slug: 'plus',
     genre: 'spa',
     stack: ['Nuxt 4', 'Vue 3', 'GSAP', 'VueUse', 'SCSS'],
-    url: 'https://mokusm.github.io/plus-exchange/',
+    url: { uk: 'https://mokusm.github.io/plus-exchange/', en: 'https://mokusm.github.io/plus-exchange/?lang=en' },
     code: 'https://github.com/MokusM/plus-exchange',
     before: 'https://mokusm.github.io/originals/plus/',
     cover: { src: 'cases/plus/cover.webp', ratio: DESKTOP, thumb: 'cases/plus/thumb.webp', focus: '50% 56%', zoom: 1.4 },
@@ -98,7 +99,7 @@ export const CASE_FACTS = [
     slug: 'chest',
     genre: 'canvas',
     stack: ['PixiJS 8', 'Nuxt 4', 'Vue 3', 'GSAP'],
-    url: 'https://mokusm.github.io/gnome-treasury/',
+    url: { uk: 'https://mokusm.github.io/gnome-treasury/', en: 'https://mokusm.github.io/gnome-treasury/?lang=en' },
     code: 'https://github.com/MokusM/gnome-treasury',
     before: 'https://chest-chi.vercel.app/',
     cover: { src: 'cases/chest/cover.webp', ratio: WIDE, thumb: 'cases/chest/thumb.webp', focus: '35% 45%' },
@@ -117,10 +118,11 @@ export const CASE_FACTS = [
 ]
 
 const TEXT = { uk, en }[LANG]
+const inLanguage = (link) => (link && typeof link === 'object' ? link[LANG] : link)
 
 export const CASES = CASE_FACTS.map((facts) => {
   const { coverAlt, ...text } = TEXT.CASES[facts.slug]
-  return { ...facts, ...text, cover: { ...facts.cover, alt: coverAlt } }
+  return { ...facts, url: inLanguage(facts.url), ...text, cover: { ...facts.cover, alt: coverAlt } }
 })
 
 // Earlier work, one line under the list: year, name, a link to the original page.
