@@ -3,32 +3,53 @@
 // so at the end of the zoom they land on exactly the same pixels.
 import LogoMark from './LogoMark.vue'
 import RollText from './RollText.vue'
+import { t } from '../content/ui.js'
+import { OTHER } from '../content/lang.js'
 
 defineProps({
   // the fixed header, the one that can be pointed at: its labels roll under the pointer.
   // The copies on the screens are plain text of the same width.
   interactive: { type: Boolean, default: false },
 })
+
+// The other language at the same place: the section or the case in the hash goes along.
+function switchLanguage(e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+  e.preventDefault()
+  window.location.href = OTHER.path + window.location.hash
+}
 </script>
 
 <template>
   <nav class="site-nav">
-    <a class="site-nav__logo" href="#top" aria-label="MOISEIEV — на початок">
+    <a class="site-nav__logo" href="#top" :aria-label="t.nav.home">
       <LogoMark class="site-nav__mark" />
       <span class="site-nav__word">MOISEIEV</span>
     </a>
     <ul class="site-nav__links">
-      <li>
-        <a href="#cases"><RollText text="Кейси" :split="interactive" /></a>
+      <li class="site-nav__section">
+        <a href="#cases"><RollText :text="t.nav.cases" :split="interactive" /></a>
+      </li>
+      <li class="site-nav__section">
+        <a href="#skills"><RollText :text="t.nav.skills" :split="interactive" /></a>
+      </li>
+      <li class="site-nav__section">
+        <a href="#contact"><RollText :text="t.nav.contact" :split="interactive" /></a>
       </li>
       <li>
-        <a href="#skills"><RollText text="Навички" :split="interactive" /></a>
+        <a
+          class="site-nav__lang"
+          :href="OTHER.path"
+          :hreflang="OTHER.code"
+          :lang="OTHER.code"
+          :aria-label="OTHER.name"
+          @click="switchLanguage"
+        >
+          <RollText :text="OTHER.label" :split="interactive" />
+        </a>
       </li>
       <li>
-        <a href="#contact"><RollText text="Контакти" :split="interactive" /></a>
-      </li>
-      <li>
-        <a class="site-nav__cta line-link" href="#contact"><RollText text="Написати" :split="interactive" /></a>
+        <a class="site-nav__cta line-link" href="#contact"><RollText :text="t.nav.write" :split="interactive" /></a>
       </li>
     </ul>
   </nav>
@@ -78,14 +99,30 @@ a {
   list-style: none;
 }
 
+/* the other language: a quieter credit than the sections */
+.site-nav__lang {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.site-nav__lang:hover,
+.site-nav__lang:focus-visible {
+  opacity: 1;
+}
+
 /* the underline is a background line (.line-link, base.css), redrawn under the pointer;
    the extra pixel keeps the box as tall as it was with a border */
 .site-nav__cta {
   padding-bottom: calc(0.35em + 1px);
 }
 
+/* on the phone: the language and the call to write */
 @container (max-width: 720px) {
-  .site-nav__links li:not(:last-child) {
+  .site-nav__links {
+    gap: 6cqi;
+  }
+
+  .site-nav__section {
     display: none;
   }
 }

@@ -10,6 +10,7 @@ import { vMagnetic } from '../lib/magnetic.js'
 import { CASES, caseNumber } from '../content/cases.js'
 import { caseHref, openCase } from '../lib/case-route.js'
 import { STILL_TIMECODE } from '../lib/timecode.js'
+import { t } from '../content/ui.js'
 
 defineProps({
   withNav: { type: Boolean, default: true },
@@ -23,7 +24,7 @@ defineProps({
 // the strip at the bottom: the first three cases
 const HERO_CASES = CASES.slice(0, 3)
 const base = import.meta.env.BASE_URL
-const cap = (c, i) => (c.placeholder ? `Кейс ${caseNumber(i)} · ${c.type}` : `${caseNumber(i)} · ${c.title}`)
+const cap = (c, i) => (c.placeholder ? `${t.cases.case} ${caseNumber(i)} · ${c.type}` : `${caseNumber(i)} · ${c.title}`)
 
 function open(e, slug) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
@@ -51,35 +52,32 @@ function open(e, slug) {
     </div>
     <SiteNav class="hero__nav" :style="{ visibility: withNav ? 'visible' : 'hidden' }" />
     <div class="hero__main">
-      <p class="hero__scene">Сцена 04 — жива сторінка</p>
-      <h1 class="hero__title">Найскладніше<br />беру на <em>себе</em></h1>
+      <p class="hero__scene">{{ t.hero.scene }}</p>
+      <h1 class="hero__title" v-html="t.hero.title" />
       <div class="hero__body">
-        <p class="hero__lead">
-          Складні сторінки й&nbsp;анімації&nbsp;— те, що я&nbsp;люблю найбільше. Я&nbsp;фронтенд-розробник:
-          з&nbsp;2016 року верстаю лендинги, промо, магазини й&nbsp;інтерфейси на&nbsp;Vue&nbsp;3 і&nbsp;Nuxt.
-        </p>
+        <p class="hero__lead" v-html="t.hero.lead" />
         <div class="hero__actions">
           <!-- animation is what the lead says I like most, so on the real page these two move:
                they lean towards the pointer, their letters roll, the line is redrawn -->
           <a v-magnetic="live" class="hero__btn hero__btn--solid line-link" href="#cases">
-            <RollText text="Дивитися кейси" :split="live" />
+            <RollText :text="t.hero.cases" :split="live" />
           </a>
           <a v-magnetic="live" class="hero__btn line-link" href="#contact">
-            <RollText text="Обговорити проєкт" :split="live" />
+            <RollText :text="t.hero.discuss" :split="live" />
           </a>
         </div>
       </div>
     </div>
-    <ul class="hero__cases" aria-label="Кейси">
+    <ul class="hero__cases" :aria-label="t.nav.cases">
       <li v-for="(c, i) in HERO_CASES" :key="c.slug" class="hero__case">
         <a class="hero__case-link" :href="caseHref(c.slug)" @click="open($event, c.slug)">
           <span class="hero__case-cap">{{ cap(c, i) }}</span>
           <!-- a case without a cover is not shot yet: a slate instead of a still -->
           <span v-if="!c.cover.src" class="hero__case-img hero__slate">
             <span class="hero__slate-row">
-              <span>Кейс {{ caseNumber(i) }}</span><span>Дубль 1</span>
+              <span>{{ t.cases.case }} {{ caseNumber(i) }}</span><span>{{ t.hero.take }}</span>
             </span>
-            <span class="hero__slate-title">Зйомка скоро</span>
+            <span class="hero__slate-title">{{ t.hero.soon }}</span>
             <span class="hero__slate-row"><span>{{ c.stack.join(' · ') }}</span></span>
           </span>
           <span

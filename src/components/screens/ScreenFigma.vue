@@ -3,6 +3,7 @@
 // and the selection boxes are measured from its layout, so they are exact.
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import SiteHero from '../SiteHero.vue'
+import { t } from '../../content/ui.js'
 import {
   DESIGN_W,
   DESIGN_H,
@@ -70,16 +71,16 @@ watch(() => [props.w, props.h], () => nextTick(measure))
         <span class="tool" />
         <span class="tool" />
       </div>
-      <p class="figma__file"><span>Портфоліо</span> / Перший екран</p>
+      <p class="figma__file"><span>{{ t.screens.file }}</span> / {{ t.screens.frame }}</p>
       <div class="figma__right">
         <span class="figma__zoom">{{ Math.round(scale * 100) }}%</span>
-        <span class="figma__share">Поділитися</span>
+        <span class="figma__share">{{ t.screens.share }}</span>
       </div>
     </div>
 
     <aside class="figma__panel figma__panel--left">
-      <p class="figma__heading">Шари</p>
-      <p class="figma__layer figma__layer--frame"><i class="ico ico--frame" />Перший екран</p>
+      <p class="figma__heading">{{ t.screens.layers }}</p>
+      <p class="figma__layer figma__layer--frame"><i class="ico ico--frame" />{{ t.screens.frame }}</p>
       <p
         v-for="(l, i) in LAYERS.slice().reverse()"
         :key="l.name"
@@ -95,7 +96,7 @@ watch(() => [props.w, props.h], () => nextTick(measure))
         class="figma__frame-name"
         :style="{ left: frameRect.x + 'px', top: frameRect.y - 22 + 'px' }"
       >
-        Перший екран · {{ DESIGN_W }} × {{ DESIGN_H }}
+        {{ t.screens.frame }} · {{ DESIGN_W }} × {{ DESIGN_H }}
       </p>
       <div
         ref="frameHost"
@@ -130,11 +131,11 @@ watch(() => [props.w, props.h], () => nextTick(measure))
         <span>W</span><b>{{ Math.round(box.w) }}</b>
         <span>H</span><b>{{ Math.round(box.h) }}</b>
       </div>
-      <p class="figma__heading">Заповнення</p>
+      <p class="figma__heading">{{ t.screens.fill }}</p>
       <div class="figma__fill"><i style="background: #0b0a08" />0B0A08</div>
       <div class="figma__fill"><i style="background: #efe9df" />EFE9DF</div>
       <div class="figma__fill"><i style="background: #d9a45e" />D9A45E</div>
-      <p class="figma__heading">Текст</p>
+      <p class="figma__heading">{{ t.screens.text }}</p>
       <p class="figma__muted">Spectral · ExtraLight Italic</p>
       <p class="figma__muted">Jost · Light</p>
     </aside>

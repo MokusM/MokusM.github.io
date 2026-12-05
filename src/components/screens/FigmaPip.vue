@@ -3,6 +3,7 @@
 // code is typed, and the selection jumps to the element being written.
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import SiteHero from '../SiteHero.vue'
+import { t } from '../../content/ui.js'
 import { DESIGN_W, DESIGN_H, ELEMENTS, measureBoxes, fallbackBoxes } from './screen-layout.js'
 
 const props = defineProps({
@@ -16,7 +17,7 @@ const BAR = 26
 const PAD = 8
 const scale = (WIDTH - PAD * 2) / DESIGN_W
 
-const NAMES = { bg: 'Перший екран', grid: 'Перший екран', ...Object.fromEntries(ELEMENTS.map((e) => [e.key, e.name])) }
+const NAMES = { bg: t.screens.frame, grid: t.screens.frame, ...Object.fromEntries(ELEMENTS.map((e) => [e.key, e.name])) }
 
 const host = ref(null)
 const boxes = ref(fallbackBoxes(ELEMENTS))
@@ -57,7 +58,7 @@ const name = computed(() => NAMES[props.active] ?? NAMES.bg)
   >
     <div class="pip__bar">
       <i /><i /><i />
-      <span>Figma — Перший екран</span>
+      <span>Figma — {{ t.screens.frame }}</span>
     </div>
     <div
       ref="host"

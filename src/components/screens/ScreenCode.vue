@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { CODE_TEXT, CODE_LINE_COUNT } from './hero-code.js'
 import { EDITOR } from './screen-layout.js'
 import { tokenize } from './code-tokens.js'
+import { t } from '../../content/ui.js'
 
 const props = defineProps({
   w: { type: Number, required: true },
@@ -56,7 +57,7 @@ const typing = computed(() => props.chars > 0 && props.chars < CODE_TEXT.length)
       <span class="editor__tab editor__tab--dim">main.js</span>
     </div>
     <aside class="editor__tree">
-      <p class="editor__tree-title">Провідник</p>
+      <p class="editor__tree-title">{{ t.screens.explorer }}</p>
       <p>▾ src</p>
       <p class="in">▾ components</p>
       <p class="in2 is-open">HeroSection.vue</p>
@@ -92,7 +93,7 @@ const typing = computed(() => props.chars > 0 && props.chars < CODE_TEXT.length)
     </div>
     <div class="editor__status">
       <span>Vue · UTF-8</span>
-      <span>Рядок {{ view.caret + 1 }}</span>
+      <span>{{ t.screens.line }} {{ view.caret + 1 }}</span>
     </div>
     <slot />
   </div>

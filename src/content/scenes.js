@@ -2,6 +2,8 @@
 // the rest are sections of the page. The bottom bar counts them (CreditsBar), and each
 // section names its own number in data-scene (App.vue reads it). A new section gets its
 // number here, so the counter and the labels never drift apart.
+import { t } from './ui.js'
+
 export const SCENES = {
   sketch: 1,
   design: 2,
@@ -16,5 +18,5 @@ export const SCENE_TOTAL = 7
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// «Сцена 05 — Жанри»
-export const sceneLabel = (n, title) => `Сцена ${pad(n)} — ${title}`
+// «Сцена 05 — Жанри», «Scene 05 — Genres»
+export const sceneLabel = (n, title) => `${t.scene} ${pad(n)} — ${title}`

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/check-languages.mjs && vite build",
+    "check": "node scripts/check-languages.mjs",
     "preview": "vite preview",
     "frames": "node scripts/build-frames.mjs",
     "sketch": "node scripts/build-sketch.mjs",

@@ -2,8 +2,8 @@
 // A case page: comes in over the site at #/cases/<slug> and slides back down on close,
 // so the page underneath stays where it was. Opened from its cover in the list it grows
 // out of that cover (growFrom below); opened any other way it slides up. It scrolls on
-// its own; the site behind is inert while it is open (App.vue). Esc, "Усі кейси" or
-// Back close it; "Наступний" swaps the case in place. Content: src/content/cases.js.
+// its own; the site behind is inert while it is open (App.vue). Esc, "All cases" or
+// Back close it; "Next" swaps the case in place. Content: src/content/cases.js.
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import CaseMedia from './CaseMedia.vue'
@@ -11,6 +11,7 @@ import RollText from './RollText.vue'
 import { CASES, caseNumber, findCase } from '../content/cases.js'
 import { route, closeCase, openCase, caseHref, takeOrigin } from '../lib/case-route.js'
 import { reducedMotion } from '../state.js'
+import { t } from '../content/ui.js'
 
 // the case on the page; kept while the page slides away after closing
 const shown = ref(route.slug ? findCase(route.slug) : 0)
@@ -162,44 +163,44 @@ onBeforeUnmount(() => {
       data-tone="dark"
     >
       <nav class="bar">
-        <a class="bar__back" href="#cases" @click.prevent="closeCase"><RollText text="← Усі кейси" /></a>
+        <a class="bar__back" href="#cases" @click.prevent="closeCase"><RollText :text="t.casePage.all" /></a>
         <span class="bar__count">{{ caseNumber(shown) }} / {{ caseNumber(CASES.length - 1) }}</span>
-        <a class="bar__next" :href="caseHref(next.slug)" @click="go($event, next.slug)"><RollText text="Наступний →" /></a>
+        <a class="bar__next" :href="caseHref(next.slug)" @click="go($event, next.slug)"><RollText :text="t.casePage.next" /></a>
       </nav>
 
       <article :key="c.slug" class="case">
         <header class="case__head">
-          <p class="case__eyebrow" data-reveal>Кейс {{ caseNumber(shown) }} · {{ c.type }}</p>
+          <p class="case__eyebrow" data-reveal>{{ t.cases.case }} {{ caseNumber(shown) }} · {{ c.type }}</p>
           <h1 id="case-page-title" class="case__title" tabindex="-1" data-reveal>{{ c.title }}</h1>
           <p class="case__summary" data-reveal>{{ c.summary }}</p>
           <dl class="case__meta" data-reveal>
             <div v-if="c.client">
-              <dt>Клієнт</dt>
+              <dt>{{ t.casePage.client }}</dt>
               <dd>{{ c.client }}</dd>
             </div>
             <div v-if="c.year">
-              <dt>Рік</dt>
+              <dt>{{ t.casePage.year }}</dt>
               <dd>{{ c.year }}</dd>
             </div>
             <div v-if="c.role">
-              <dt>Роль</dt>
+              <dt>{{ t.casePage.role }}</dt>
               <dd>{{ c.role }}</dd>
             </div>
             <div>
-              <dt>Стек</dt>
+              <dt>{{ t.casePage.stack }}</dt>
               <dd>{{ c.stack.join(' / ') }}</dd>
             </div>
             <div v-if="c.url">
-              <dt>Сайт</dt>
-              <dd><a class="case__site line-link" :href="c.url" target="_blank" rel="noopener">Відкрити ↗</a></dd>
+              <dt>{{ t.casePage.site }}</dt>
+              <dd><a class="case__site line-link" :href="c.url" target="_blank" rel="noopener">{{ t.casePage.open }}</a></dd>
             </div>
             <div v-if="c.code">
-              <dt>Код</dt>
+              <dt>{{ t.casePage.code }}</dt>
               <dd><a class="case__site line-link" :href="c.code" target="_blank" rel="noopener">GitHub ↗</a></dd>
             </div>
             <div v-if="c.before">
-              <dt>Оригінал</dt>
-              <dd><a class="case__site line-link" :href="c.before" target="_blank" rel="noopener">Відкрити ↗</a></dd>
+              <dt>{{ t.casePage.original }}</dt>
+              <dd><a class="case__site line-link" :href="c.before" target="_blank" rel="noopener">{{ t.casePage.open }}</a></dd>
             </div>
           </dl>
         </header>
@@ -227,7 +228,7 @@ onBeforeUnmount(() => {
         </template>
 
         <a class="case__next" :href="caseHref(next.slug)" @click="go($event, next.slug)">
-          <span class="case__next-cap">Наступний кейс · {{ caseNumber(nextIndex) }}</span>
+          <span class="case__next-cap">{{ t.casePage.nextCase }} · {{ caseNumber(nextIndex) }}</span>
           <span class="case__next-title">{{ next.title }}<span class="case__next-arrow" aria-hidden="true">→</span></span>
         </a>
       </article>

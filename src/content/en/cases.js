@@ -1,0 +1,289 @@
+// What the cases say, in English, by slug: the pair of uk/cases.js, key for key. Simple
+// English on purpose: the same words can go into a reply to a client.
+// Draft translation of 06.12.2026 — the facts are the Ukrainian ones; check them.
+import { media, phones, WIDE } from '../media.js'
+
+export const CASES = {
+  portfolio: {
+    title: 'How this portfolio was shot',
+    summary:
+      'A site shot like a film: a photorealistic desk with a real page running on its screens, and a camera zoom that takes you inside the site.',
+    type: 'Promo page',
+    client: '',
+    year: '2026',
+    role: 'Idea, storyboard, code',
+    coverAlt: 'Desk: a sketch on a sheet of paper, the live page on a laptop and on a phone in a hand',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A portfolio that is a case in itself. Instead of saying “I can do complex animation”, it shows the path of a page from a pencil sketch to a phone in a hand, made with the same techniques I use for clients.',
+      },
+      { kind: 'media', items: [media('portfolio', 'sketch', 'Scene 01: a sketch of the page on a sheet, the laptop on its lock screen, the phone off')] },
+      {
+        kind: 'text',
+        title: 'How it works',
+        text: 'The whole scene is one still photo of a desk, and the camera move is math. There is no full-screen video here, so the text on the screens stays real text, sharp on any display.',
+        list: [
+          'A real page on the screens. The laptop and the phone in the photo run the same component as the site, pinned to the four corners of the glass with matrix3d',
+          'The zoom changes the perspective, not the scale. The corners of the screen travel to the corners of the window, and at the end the screen matches the window pixel for pixel, so the switch to the real page is invisible',
+          'A shader draws the sketch. A script compares two frames that differ only in the pencil and records, for every pixel of a stroke, when it should appear',
+          'The hand with the phone is 30 frames on canvas, played by scroll. The site moves on the phone screen along corners tracked in every frame',
+          'The light of the screen on the keyboard is made in CSS and depends on what is on the screen right now',
+          'On a phone the camera frames one object at a time and zooms into the phone in the hand. People who turn animations off get a calm version',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('portfolio', 'figma', 'Scene 02: the same first screen in Figma on the laptop'),
+          media('portfolio', 'code', 'Scene 03: a component is typed in the editor, a Figma window in the corner'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Frames and AI',
+        text: 'The desk was shot without a camera: these are Higgsfield frames made from my storyboard. AI here is the film crew, not the director.',
+        list: [
+          'Every next frame is an edit of the previous one. Outside the changed area the frames match pixel for pixel, and this was checked with numbers, not by eye',
+          'The first model gave a polished stock photo: a straight angle, a clean desk. Its frames were rejected for a model that keeps texture and mess',
+          'Everything that could be done in code was done in code: drawing the sketch, the content of the screens, their light. The final cut has five generated frames and one five-second video',
+          'Claude Code was my assistant in the code. What to keep and what to throw away, I decided',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          { ...media('portfolio', 'rejected', 'Rejected frame: a straight angle from above, a clean desk, everything in its place', WIDE), caption: 'Rejected: looks like a stock photo' },
+          { ...media('portfolio', 'chosen', 'Chosen frame: an oblique angle, a scratched desk, graphite dust', WIDE), caption: 'Chosen: oblique angle, texture' },
+        ],
+      },
+      { kind: 'media', items: [media('portfolio', 'zoom', 'Zoom: the laptop screen with the title card almost fills the window')] },
+      phones('portfolio', ['Phone: a sketch on the sheet', 'Phone: Figma on the laptop', 'Phone: the live page in a hand']),
+    ],
+  },
+  'crypto-chain': {
+    title: 'Crypto Chain',
+    summary:
+      'A 5 × 3 slot rebuilt from a Figma design and Spine animations: reels, free spins, Big Win, two layouts for the screen orientation and sound made in code.',
+    type: 'Canvas game',
+    client: '',
+    year: '2026',
+    role: 'Build from the design and Spine, game logic, sound',
+    coverAlt: 'Crypto Chain slot: a neon room, 5 × 3 reels with coins, a bull and a bear, the bet panel at the bottom',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'The game is already released. I rebuilt it from scratch from what studios hand over: a Figma design with two layouts and 12 Spine animations from the animator. The goal: on any screen the game looks and moves the way the designer and the animator meant, with real, tested math under the picture.',
+      },
+      { kind: 'media', items: [media('crypto-chain', 'win', 'A win: wild symbols on three reels, the rest of the field dimmed, the counter shows 85,967 FUN')] },
+      {
+        kind: 'text',
+        title: 'What was hard',
+        text: 'Most of the time went not into the picture but into making it match the design and the animations to the pixel.',
+        list: [
+          'The animator exported the files in Spine 4.1, the runtime is 4.2. All 12 animations were compared frame by frame: the difference is under 0.00001 px',
+          'Two layouts from the design, 1932 × 940 and 780 × 1416. Turning the phone switches them on the fly, even in the middle of a bonus, and each layout loads only its own images',
+          'The math is separate from the graphics. A seeded generator repeats the same series, and a simulation of 3 million spins gives an RTP of 98.2%, a win every 1.9 spins and free spins every 47',
+          'The panel, the modals and the bonus buy dialog are taken from the design and checked by overlaying',
+          'Sound without a single file: the reels spinning up, the knock of each one stopping, the Big Win fanfare — all Web Audio',
+          'For people who turn animations off the spin is shorter, without blur and bounce',
+        ],
+      },
+      phones('crypto-chain', ['Phone: the vertical layout with its own panel', 'Phone: a scatter on the fifth reel', 'Phone: a win with wild symbols']),
+    ],
+  },
+  plus: {
+    title: 'PLUS',
+    summary:
+      'A crypto exchange interface: the calculator works both ways, the order steps remember what you typed, three languages and a light theme. The pages are three times lighter than the original.',
+    type: 'Interface',
+    client: '',
+    year: '2021 · remaster 2026',
+    role: 'Layout, interface logic',
+    coverAlt: 'PLUS home page: a large “Currency exchange” heading and a BTC → ETH calculator with a yellow “Exchange” button',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'My 2021 jQuery interface was only a picture: the amounts did not calculate, the select had eight identical “BTC” items, and the language and theme switches did nothing. The design stayed the same, and everything that should work now works.',
+      },
+      { kind: 'media', items: [media('plus', 'step-2', 'Step 2: a deposit address with a QR code, a “Copy” button, the order number and the list of steps on the right')] },
+      {
+        kind: 'text',
+        title: 'What I did',
+        text: 'Four HTML copies with the same header and footer became components, and the texts became constants for each language.',
+        list: [
+          'The calculator counts live in both directions, “swap” switches the currencies, the rate is shown in the order details',
+          'A custom select instead of bootstrap-select: it opens upward when there is little room below and works with arrows, Enter and Esc',
+          'What you typed is kept between the steps in localStorage: going back or reloading loses nothing',
+          'Ukrainian, English and Polish. The design had no light theme: the colours moved to CSS variables, and the theme turns on before the first frame, so the page does not blink',
+          'The QR code is made from the address, “Copy” works through the Clipboard API',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('plus', 'step-1', 'Step 1: amounts, wallet address, ID and checkboxes'),
+          media('plus', 'faq', 'Tabs “No limits”, “Fixed percentage”, “Anonymous” with a ring timer'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Numbers',
+        text: 'The page is three times lighter: 1026 → 362 KB. The main thing was the fonts: an icon font with 201 coins (759 KB for the sake of two icons) was replaced with eight SVGs, and Montserrat was cut down to the characters in use. Lighthouse on a phone: performance 76 → 85, accessibility 76 → 95, LCP 6.2 → 3.4 s.',
+      },
+      phones('plus', ['Phone: the calculator', 'Phone: step 1', 'Phone: step 2 with the QR code']),
+    ],
+  },
+  'm3-opt': {
+    title: 'M3 Opt',
+    summary:
+      'A remaster of my 2021 landing page: the same design, new code. The page went from 7.9 to 2.2 MB, and Lighthouse on a phone went up from 24 to 67.',
+    type: 'Landing page',
+    client: '',
+    year: '2021 · remaster 2026',
+    role: 'Layout, animation',
+    coverAlt: 'First screen: a 3D M3 OPT logo and a trowel with cement',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A 2021 landing page for a cement supplier ran on jQuery, Locomotive Scroll and five plugins and took half a minute to load on a phone. The design stays: the same layout, the same animations — but the page has to be light, accessible and built from components.',
+      },
+      { kind: 'media', items: [media('m3-opt', 'screen', 'A map of Ukraine with shipping ports and warehouses')] },
+      {
+        kind: 'text',
+        title: 'What was hard',
+        list: [
+          'The map. The region names in the original SVG were drawn as letter outlines. Now they are text in Ukrainian, and the 63 port and warehouse markers are buttons with tooltips that also work from the keyboard',
+          'The animations keep the same durations and delays, but run on GSAP ScrollTrigger with matchMedia. Smooth scrolling is Lenis instead of Locomotive, which worked only on Windows',
+          'Nuxt loaded both the WebP images and the fallback PNGs before the page showed: 45 extra requests and 4.8 MB. Image prefetch is off, and phones get their own lighter set',
+          'Accessibility: real buttons instead of placeholder links, visible focus, pinch zoom. For people who turn animations off — no preloader and no motion',
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Numbers',
+        text: 'Transferred 7.9 → 2.2 MB on a computer and 8.0 → 1.2 MB on a phone. Lighthouse on a phone: performance 24 → 67, accessibility 56 → 96. LCP 30.7 → 6.5 s, layout shift 0.567 → 0.007. On a phone performance is still held back by the preloader and the heavy photo backgrounds of the original design.',
+      },
+      phones('m3-opt', ['Phone: first screen', 'Phone: cement grades', 'Phone: order steps']),
+    ],
+  },
+  chest: {
+    title: 'Gnome Treasury',
+    summary:
+      'A PixiJS mini game: a treasure-keeper gnome gives you keys, a chest shakes, glows through the cracks and bursts with coins. One WebGL scene lit by a torch.',
+    type: 'Canvas game',
+    client: '',
+    year: '2022 · remaster 2026',
+    role: 'Animation, game logic',
+    coverAlt: 'The chest is open: coins fly over the 3 × 3 field, the gnome with a key staff on the right',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A 2022 test task: open a chest on a 3 × 3 field. In the original the opening was five PNG frames of 200 ms, and every second try was a win. Here every opening has to be a small scene, and the game has to be fair and without a money theme.',
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/chest/opening.mp4',
+            kind: 'video',
+            poster: 'cases/chest/opening-poster.webp',
+            alt: 'A chest opens: it shakes, light comes through the seams, the lid flies off, coins and sparks, the gnome is happy',
+            ratio: WIDE,
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'What I did',
+        list: [
+          'One WebGL scene: a shader lights the wall with a flickering torch and a warm glow from the open chest',
+          'A 2.9-second opening: the shaking builds up, the keyhole glows, then the seam, rays break through the cracks, the lid flies off. A loss has its own scene: a cold keyhole, dust and a troll in the chest',
+          'The gnome is cut into layers: he breathes, blinks, tilts his staff toward the chosen chest, celebrates a win and sighs at a loss',
+          'Rewards come from a table of chances, progress is saved, keys come back every day',
+          'The 1920 × 1080 field scales to any window as a whole, as in a game',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('chest', 'win', 'The reward card after an opening', WIDE),
+          media('chest', 'empty', 'An empty chest: cold light and a piece of a key', WIDE),
+        ],
+      },
+    ],
+  },
+  'arcade-shooter': {
+    title: 'Arcade Shooter',
+    summary:
+      'A PixiJS browser shooter: an asteroid field, a boss, particle explosions and sound made in code. You can play it with a keyboard and on a phone.',
+    type: 'Canvas game',
+    client: '',
+    year: '2026',
+    role: 'Game logic, graphics, animation, sound',
+    coverAlt: 'Level 2: a hit on the boss, sparks and a tracer, the ship dodges a red bullet',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A small arcade game that shows work with canvas. The rules are simple on purpose: two levels — a field of eight asteroids and a boss that takes four hits, with 60 seconds and 10 shots for each. So everything rests on the feel: how it shoots, how it explodes and how it reads on a small screen.',
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/arcade-shooter/fight.mp4',
+            kind: 'video',
+            poster: 'cases/arcade-shooter/fight-poster.webp',
+            alt: 'Boss fight: the boss shoots and moves, the ship hits it, the boss smokes and explodes in a chain',
+            ratio: WIDE,
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'What I did',
+        text: 'The scene is in the style of old sci-fi models: dark space, hard side light, film grain. The heavy parts — particles, light and sound — are made in code.',
+        list: [
+          'Particle explosions: sparks, debris, dust and a shock wave. A hit makes the boss flash and shake, the camera shakes, and a damaged boss smokes',
+          'Glowing tracers with trails; the boss’s red “eye” swells while it gets ready to shoot',
+          'Sound without a single audio file: shots, explosions, hits on metal and a low hum are made with Web Audio',
+          'The field scales to any window, and on a vertical phone it rebuilds into portrait with touch buttons',
+          'Pause, also automatic when the tab is hidden, so the time does not run out behind your back',
+          'A bot plays the game from the start to the win and to every loss, on a computer and on a phone: that is how every change was tested',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('arcade-shooter', 'screen', 'Level 1: an asteroid breaks into debris, six more in the frame', WIDE),
+          { ...media('arcade-shooter', 'xray', 'X-ray mode: collision circles around the boss and a box around the ship, a panel with FPS and the particle count', WIDE), caption: 'X-ray: collision areas' },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'X-ray',
+        text: 'The X key shows how the game sees itself: the circles and boxes that really count the hits, the frame rate, the number of particles and when the boss will shoot next. So you can see that under the picture there is real logic, not decoration.',
+      },
+      {
+        kind: 'media',
+        items: [
+          media('arcade-shooter', 'title', 'Start screen: the title, the rules and the controls', WIDE),
+          media('arcade-shooter', 'win', 'Win screen: the level, the time and the shots left', WIDE),
+        ],
+      },
+      phones('arcade-shooter', ['Phone: start screen', 'Phone: an asteroid explodes', 'Phone: a hit on the boss']),
+    ],
+  },
+}
+
+export const ARCHIVE = {
+  ecotorf: 'Eko Torf',
+  gads: 'Google Ads webinar',
+  coffe: 'Coffee maker',
+}

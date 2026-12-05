@@ -2,6 +2,10 @@
 // Figma frame each one comes from, so the mini Figma window can select the element
 // whose code is being typed.
 // Kept in a .js file: a closing script tag inside a .vue file would end its script block.
+// The words are the title card's (t.hero), split into the editor's lines (t.code).
+import { t } from '../../content/ui.js'
+
+const lines = (list) => list.map((l) => `      ${l}\n`).join('')
 
 const SCRIPT = `
 <script setup>
@@ -23,25 +27,14 @@ export const CODE_CHUNKS = [
   { key: 'bg', text: '<template>\n' },
   { key: 'grid', text: '  <section class="hero">\n' },
   { key: 'nav', text: '    <SiteNav />\n' },
-  {
-    key: 'title',
-    text: '    <h1 class="hero__title">\n      Найскладніше<br />\n      беру на себе\n    </h1>\n',
-  },
-  {
-    key: 'lead',
-    text:
-      '    <p class="hero__lead">\n' +
-      '      Складні сторінки й анімації — те, що я люблю найбільше.\n' +
-      '      Я фронтенд-розробник: з 2016 року верстаю лендинги,\n' +
-      '      промо, магазини й інтерфейси на Vue 3 і Nuxt.\n' +
-      '    </p>\n',
-  },
+  { key: 'title', text: `    <h1 class="hero__title">\n${lines(t.code.title)}    </h1>\n` },
+  { key: 'lead', text: `    <p class="hero__lead">\n${lines(t.code.lead)}    </p>\n` },
   {
     key: 'actions',
     text:
       '    <div class="hero__actions">\n' +
-      '      <a class="btn btn--solid" href="#cases">Дивитися кейси</a>\n' +
-      '      <a class="btn" href="#contact">Обговорити проєкт</a>\n' +
+      `      <a class="btn btn--solid" href="#cases">${t.hero.cases}</a>\n` +
+      `      <a class="btn" href="#contact">${t.hero.discuss}</a>\n` +
       '    </div>\n',
   },
   { key: 'cases', text: '    <CaseRow :count="3" />\n' },

@@ -4,6 +4,7 @@
 // window, runs through the whole page (SceneBar), so at the end of the zoom the copy on
 // the screen and the fixed one land on the same pixels.
 import { SCENE_TOTAL } from '../content/scenes.js'
+import { t } from '../content/ui.js'
 
 defineProps({
   tc: { type: String, required: true },
@@ -19,16 +20,16 @@ defineProps({
   <div class="credits" aria-hidden="true">
     <span class="credits__tc">{{ tc }}</span>
     <span class="credits__mid">
-      <span class="credits__name" :class="{ 'is-off': cue }">Портфоліо · 2026</span>
+      <span class="credits__name" :class="{ 'is-off': cue }">{{ t.film }}</span>
       <span class="credits__cue" :class="{ 'is-off': !cue }">
-        <span>Гортайте<span class="credits__cue-more"> — покажу, як ескіз стає сторінкою</span></span><i />
+        <span>{{ t.scroll }}<span class="credits__cue-more">{{ t.scrollMore }}</span></span><i />
       </span>
     </span>
     <span class="credits__scene">
       <span class="credits__ticks">
         <i v-for="n in total" :key="n" :class="{ 'is-done': n < scene, 'is-now': n === scene }" />
       </span>
-      <span class="credits__label">{{ scene ? `Сцена ${scene} / ${total}` : 'Пролог' }}</span>
+      <span class="credits__label">{{ scene ? t.sceneOf(scene, total) : t.prologue }}</span>
     </span>
   </div>
 </template>

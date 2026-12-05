@@ -8,17 +8,9 @@ import { CASES } from '../content/cases.js'
 import { SCENES, sceneLabel } from '../content/scenes.js'
 import { vReveal } from '../lib/reveal.js'
 import { tie } from '../lib/typo.js'
+import { t } from '../content/ui.js'
 
 const number = (i) => String(i + 1).padStart(2, '0')
-
-// 1 кейс, 2–4 кейси, 5+ кейсів (11–14 too)
-function casesWord(n) {
-  const d = n % 10
-  const h = n % 100
-  if (d === 1 && h !== 11) return 'кейс'
-  if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return 'кейси'
-  return 'кейсів'
-}
 
 const count = (key) => CASES.filter((c) => c.genre === key).length
 </script>
@@ -26,13 +18,11 @@ const count = (key) => CASES.filter((c) => c.genre === key).length
 <template>
   <section id="genres" class="genres" data-tone="dark" :data-scene="SCENES.genres">
     <header v-reveal class="genres__head">
-      <p class="genres__eyebrow rv-wipe">{{ sceneLabel(SCENES.genres, 'Жанри') }}</p>
+      <p class="genres__eyebrow rv-wipe">{{ sceneLabel(SCENES.genres, t.genres.scene) }}</p>
       <h2 class="genres__title">
-        <span class="rv-rise" style="--i: 1"><span>Що я роблю</span></span>
+        <span class="rv-rise" style="--i: 1"><span>{{ t.genres.title }}</span></span>
       </h2>
-      <p class="genres__intro rv-up" style="--i: 4">
-        Найбільше люблю складні макети й&nbsp;анімацію, але&nbsp;верстаю все, з&nbsp;чого складається сайт.
-      </p>
+      <p class="genres__intro rv-up" style="--i: 4" v-html="t.genres.intro" />
     </header>
 
     <ol class="genres__list">
@@ -45,7 +35,7 @@ const count = (key) => CASES.filter((c) => c.genre === key).length
         <p class="genre__meta rv-up" style="--i: 4">
           <span>{{ g.where }}</span>
           <a v-if="count(g.key)" class="genre__cases line-link" href="#cases">
-            {{ count(g.key) }} {{ casesWord(count(g.key)) }} <i aria-hidden="true">↓</i>
+            {{ t.genres.count(count(g.key)) }} <i aria-hidden="true">↓</i>
           </a>
         </p>
       </li>

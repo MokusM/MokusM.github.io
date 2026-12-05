@@ -1,0 +1,67 @@
+// Who I am, in Ukrainian: the facts, the jobs, the skills and the film's crew for the
+// closing credits (ContactSection). The English pair is en/profile.js, key for key; the
+// contacts are shared (../profile.js). Plain spaces here: lib/typo.js ties the short words
+// where the text is shown.
+
+export const NAME = 'Микола Мойсеєв'
+export const ROLE = 'фронтенд-розробник'
+
+export const ABOUT =
+  'Верстаю з 2016 року: лендинги й промо, інтернет-магазини, презентації для планшетів, адмін-панелі, листи. ' +
+  'Найбільше люблю складні макети й анімації. У команді навчав верстальників і допомагав з технічними питаннями.'
+
+// `count`: a figure that counts up to its value when the facts come into view
+export const FACTS = [
+  { value: '2016', label: 'у верстці', count: { from: 2000, to: 2016 } },
+  { value: '60+', label: 'готових проєктів', count: { from: 0, to: 60, suffix: '+' } },
+]
+
+// From the resume, the newest first. `place` is the company; the current one is under NDA.
+export const EXPERIENCE = [
+  {
+    years: '2023 — тепер',
+    role: 'Frontend Developer',
+    place: 'проєкт під NDA',
+    text: 'Промо-сайти й лендинги на Vue 3: інтерактивні блоки, анімації, швидкість завантаження.',
+  },
+  {
+    years: '2020 — 2023',
+    role: 'Frontend Developer',
+    place: 'InchKiev',
+    text: 'SPA-презентації для планшетів на Vue: багато анімацій на GSAP, кілька мов інтерфейсу. Вів проєкти від макета до здачі.',
+  },
+  {
+    years: '2016 — 2020',
+    role: 'HTML-верстальник',
+    place: 'SlicePlanet',
+    text: 'Лендинги з анімацією, інтернет-магазини, сайти-візитки, адмін-панелі на Vue, листи. Правки WordPress, Bitrix і MODX.',
+  },
+]
+
+export const SKILLS = [
+  'Vue 3 · Nuxt',
+  'GSAP · ScrollTrigger',
+  'Pixi.js',
+  'SCSS · анімації CSS і SVG',
+  'Figma → код',
+  'Claude Code · Higgsfield',
+]
+
+// Who made this site, set as a film's crew: the role, then the name.
+export const CREW = [
+  { role: 'Режисура й код', name: 'Микола Мойсеєв' },
+  { role: 'Кадри', name: 'Higgsfield', note: 'за моєю розкадровкою' },
+  { role: 'Асистент', name: 'Claude Code' },
+  { role: 'Шрифти', name: 'Spectral · Jost' },
+]
+
+export const CREW_NOTE =
+  'ШІ тут — знімальна група: кадри й чорнова робота. Рішення, смак і перевірка кожного кадру — мої.'
+
+// the labels of the links in the contacts (../profile.js, LINKS)
+export const LINK_LABELS = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  telegram: 'Telegram',
+  resume: 'Резюме · PDF',
+}

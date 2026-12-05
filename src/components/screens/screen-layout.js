@@ -1,27 +1,30 @@
 // Geometry shared by the laptop screens: the Figma file, the exploded layers
 // and the code editor. The layers fly from the Figma frame into exact code lines,
 // so all three must agree on where things are.
+import { t } from '../../content/ui.js'
+
+const NAME = t.screens.names
 
 export const DESIGN_W = 1440
 export const DESIGN_H = 900
 
 // Layers of the first screen, in the order Figma lists them (bottom -> top).
 export const LAYERS = [
-  { key: 'bg', name: 'Фон', kind: 'rect', sel: null },
-  { key: 'grid', name: 'Сітка · 12 колонок', kind: 'grid', sel: '.hero__grid' },
-  { key: 'nav', name: 'Навігація', kind: 'frame', sel: '.hero__nav' },
-  { key: 'title', name: 'Заголовок · H1', kind: 'text', sel: '.hero__title', hug: true },
-  { key: 'body', name: 'Текст і кнопки', kind: 'frame', sel: '.hero__body', hug: true },
-  { key: 'cases', name: 'Кейси · 3 картки', kind: 'frame', sel: '.hero__cases' },
+  { key: 'bg', name: NAME.bg, kind: 'rect', sel: null },
+  { key: 'grid', name: NAME.grid, kind: 'grid', sel: '.hero__grid' },
+  { key: 'nav', name: NAME.nav, kind: 'frame', sel: '.hero__nav' },
+  { key: 'title', name: NAME.title, kind: 'text', sel: '.hero__title', hug: true },
+  { key: 'body', name: NAME.body, kind: 'frame', sel: '.hero__body', hug: true },
+  { key: 'cases', name: NAME.cases, kind: 'frame', sel: '.hero__cases' },
 ]
 
 // Elements that turn into their own tag in chapter 03, in the order they turn.
 export const ELEMENTS = [
-  { key: 'nav', name: 'Навігація', sel: '.hero__nav' },
-  { key: 'title', name: 'Заголовок · H1', sel: '.hero__title' },
-  { key: 'lead', name: 'Текст', sel: '.hero__lead' },
-  { key: 'actions', name: 'Кнопки', sel: '.hero__actions' },
-  { key: 'cases', name: 'Кейси · 3 картки', sel: '.hero__cases' },
+  { key: 'nav', name: NAME.nav, sel: '.hero__nav' },
+  { key: 'title', name: NAME.title, sel: '.hero__title' },
+  { key: 'lead', name: NAME.lead, sel: '.hero__lead' },
+  { key: 'actions', name: NAME.actions, sel: '.hero__actions' },
+  { key: 'cases', name: NAME.cases, sel: '.hero__cases' },
 ]
 
 // Boxes in design pixels. offset* are layout values, untouched by the CSS

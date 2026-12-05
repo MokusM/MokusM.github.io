@@ -15,6 +15,7 @@ import { FRAME, EXTEND, LAPTOP, PHONE, SHEET, GLOW, DESIGN } from '../scene/geom
 import { POSTER } from '../scene/poster.js'
 import { quadToQuad, rectToQuad, toCss, growQuad } from '../lib/homography.js'
 import { ui } from '../state.js'
+import { t } from '../content/ui.js'
 
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
@@ -46,12 +47,13 @@ const T = {
 const SCROLL_SCREENS = window.matchMedia('(pointer: coarse)').matches ? 3 : 6
 const STATIC_P = 0.84 // the calm version shows this moment without scrolling
 
+// when each chapter caption is on; its title and line are in the texts (t.intro.chapters)
 const CHAPTERS = [
-  { at: [0.08, 0.4], n: '01', title: 'Ескіз', text: 'Спершу олівець і чистий аркуш.' },
-  { at: [0.4, 0.58], n: '02', title: 'Макет', text: 'Той самий екран у Figma, до пікселя.' },
-  { at: [0.58, 0.74], n: '03', title: 'Код', text: 'Макет стає Vue-\u2060компонентом.' }, // U+2060: no line break after the hyphen
-  { at: [0.74, 0.88], n: '04', title: 'Живе', text: 'Сторінка, яку ви зараз гортаєте.' },
-]
+  { at: [0.08, 0.4], n: '01' },
+  { at: [0.4, 0.58], n: '02' },
+  { at: [0.58, 0.74], n: '03' },
+  { at: [0.74, 0.88], n: '04' },
+].map((c, i) => ({ ...c, ...t.intro.chapters[i] }))
 
 const root = ref(null)
 const stage = ref(null)
@@ -514,7 +516,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="root" class="scene" aria-label="Від ескізу до живої сторінки">
+  <section ref="root" class="scene" :aria-label="t.intro.label">
     <div
       ref="stage"
       class="stage"
@@ -578,12 +580,12 @@ onBeforeUnmount(() => {
     <!-- the prologue's titles, set like the film's: amber credits, a thin italic line -->
     <div class="scene__captions">
       <div class="cap cap--intro" :style="{ opacity: caps.intro }">
-        <p class="cap__n">MOISEIEV · Пролог</p>
-        <p class="cap__title">Фронтенд-розробник</p>
-        <p class="cap__text">Сайти й&nbsp;інтерфейси з&nbsp;анімацією. У&nbsp;верстці з&nbsp;2016&nbsp;року.</p>
+        <p class="cap__n">{{ t.intro.scene }}</p>
+        <p class="cap__title">{{ t.intro.title }}</p>
+        <p class="cap__text" v-html="t.intro.text" />
         <!-- on wide screens the bottom bar says this line (CreditsBar); here it would fall
              on the white window sill. The calm version has no such cue and keeps it. -->
-        <p class="cap__hint" :class="{ 'is-kept': reduced }">Гортайте — покажу, як ескіз стає сторінкою</p>
+        <p class="cap__hint" :class="{ 'is-kept': reduced }">{{ t.scroll }}{{ t.scrollMore }}</p>
       </div>
       <div
         v-for="(c, i) in CHAPTERS"
@@ -592,7 +594,7 @@ onBeforeUnmount(() => {
         :style="{ opacity: caps.chapters[i] }"
         :aria-hidden="caps.chapters[i] < 0.5"
       >
-        <p class="cap__n">Сцена {{ c.n }} — {{ c.title }}</p>
+        <p class="cap__n">{{ t.scene }} {{ c.n }} — {{ c.title }}</p>
         <p class="cap__line">{{ c.text }}</p>
       </div>
     </div>
@@ -613,7 +615,7 @@ onBeforeUnmount(() => {
       :style="{ opacity: caps.skip, visibility: caps.skip > 0.01 ? 'visible' : 'hidden' }"
       @click="skipPrologue"
     >
-      <RollText text="Пропустити пролог" />
+      <RollText :text="t.intro.skip" />
     </button>
     <div v-if="!reduced" class="scene__cut" :class="{ 'is-on': cut }" aria-hidden="true" />
   </section>

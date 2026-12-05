@@ -16,6 +16,7 @@ import { SCENES, sceneLabel } from '../content/scenes.js'
 import { caseHref, openCase } from '../lib/case-route.js'
 import { vReveal } from '../lib/reveal.js'
 import { reducedMotion } from '../state.js'
+import { t } from '../content/ui.js'
 
 const active = ref(0)
 const hovering = ref(false)
@@ -30,7 +31,7 @@ function hover(i) {
 
 // The line over the preview, like a slate: what the row beside it does not say — client,
 // year, role. The name is already in the row and on the cover itself.
-const slate = (c, i) => [c.client, c.year, c.role].filter(Boolean).join(' · ') || `Кейс ${caseNumber(i)}`
+const slate = (c, i) => [c.client, c.year, c.role].filter(Boolean).join(' · ') || `${t.cases.case} ${caseNumber(i)}`
 
 function open(e, slug, i) {
   // new tab / window: let the browser follow the link, the case opens there
@@ -113,13 +114,11 @@ onBeforeUnmount(() => {
 <template>
   <section id="cases" class="cases" data-tone="dark" :data-scene="SCENES.cases">
     <header v-reveal class="cases__head">
-      <p class="cases__eyebrow rv-wipe">{{ sceneLabel(SCENES.cases, 'Кейси') }}</p>
+      <p class="cases__eyebrow rv-wipe">{{ sceneLabel(SCENES.cases, t.cases.scene) }}</p>
       <h2 class="cases__title">
-        <span class="rv-rise" style="--i: 1"><span>Що я вже зробив</span></span>
+        <span class="rv-rise" style="--i: 1"><span>{{ t.cases.title }}</span></span>
       </h2>
-      <p class="cases__intro rv-up" style="--i: 4">
-        Понад 60 готових проєктів з&nbsp;2016 року. Тут — ті, якими пишаюся найбільше.
-      </p>
+      <p class="cases__intro rv-up" style="--i: 4" v-html="t.cases.intro" />
     </header>
 
     <div class="cases__body">
@@ -141,7 +140,7 @@ onBeforeUnmount(() => {
           >
             <CaseMedia class="row__media rv-up" :media="c.cover" />
             <span class="row__label rv-up" style="--i: 1">
-              <span class="row__n">Кейс {{ caseNumber(i) }}</span>
+              <span class="row__n">{{ t.cases.case }} {{ caseNumber(i) }}</span>
               <span class="row__type">{{ c.type }}</span>
             </span>
             <span class="row__main">
@@ -158,7 +157,7 @@ onBeforeUnmount(() => {
 
       <!-- earlier work: one line, like the small print at the end of the credits -->
       <p v-reveal class="cases__archive rv-up">
-        <span class="cases__archive-label">Ранні роботи</span>
+        <span class="cases__archive-label">{{ t.cases.archive }}</span>
         <template v-for="(a, i) in ARCHIVE" :key="a.url">
           <a class="cases__archive-link line-link" :href="a.url" target="_blank" rel="noopener">{{ a.title }}, {{ a.year }}</a><span
             v-if="i < ARCHIVE.length - 1"

@@ -5,6 +5,7 @@
 // Same evening as the phone: 21:40. The date is today's, the page is live.
 import { computed } from 'vue'
 import LogoMark from '../LogoMark.vue'
+import { t } from '../../content/ui.js'
 
 const props = defineProps({
   w: { type: Number, required: true },
@@ -41,7 +42,7 @@ const date = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric',
         </span>
         <span class="lock__go">→</span>
       </div>
-      <p class="lock__hint">Введіть пароль</p>
+      <p class="lock__hint">{{ t.screens.password }}</p>
     </div>
   </div>
 </template>

@@ -1,0 +1,15 @@
+// The language of the page. Each HTML entry sets its own <html lang>: index.html is
+// Ukrainian, en/index.html English (docs/roadmap.md, «Дві мови»). Everything a visitor
+// reads lives in content/uk and content/en, key for key; the files next to this one pick
+// the language and add what both share (links, pictures, stack).
+// Outside a browser (scripts/check-languages.mjs) it is Ukrainian.
+export const LANG = typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'uk'
+
+const ROOT = '/'
+
+// The switch in the nav leads to the other language. Its label is in that language, so
+// it is kept here and not in the texts of this one.
+export const OTHER = {
+  uk: { code: 'en', label: 'EN', name: 'English version', path: `${ROOT}en/` },
+  en: { code: 'uk', label: 'UA', name: 'Українська версія', path: ROOT },
+}[LANG]

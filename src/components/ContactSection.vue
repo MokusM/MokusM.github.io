@@ -15,12 +15,15 @@ import { vReveal } from '../lib/reveal.js'
 import { vCredit } from '../lib/credits.js'
 import { reducedMotion } from '../state.js'
 import { tie } from '../lib/typo.js'
-import { ABOUT, FACTS, EXPERIENCE, SKILLS, CREW, CREW_NOTE, EMAIL, PHONE, LINKS } from '../content/profile.js'
+import { NAME, ROLE, ABOUT, FACTS, EXPERIENCE, SKILLS, CREW, CREW_NOTE, EMAIL, PHONE, LINKS } from '../content/profile.js'
+import { CASES, findCase } from '../content/cases.js'
 import { caseHref, openCase } from '../lib/case-route.js'
 import { SCENES, sceneLabel } from '../content/scenes.js'
+import { t } from '../content/ui.js'
 
-// the case about this site, linked from the crew
+// the case about this site, linked from the crew under its own title
 const MAKING_OF = 'portfolio'
+const makingOfTitle = CASES[findCase(MAKING_OF)].title
 function openMaking(e) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
   e.preventDefault()
@@ -58,11 +61,11 @@ function countUp() {
   <!-- the closing credits sit on the page colour, so the header reads them as a paper
        section ("dark" tone: ink text on the page colour) -->
   <section class="contact" data-tone="dark" :data-scene="SCENES.credits">
-    <p v-reveal class="contact__scene rv-up">{{ sceneLabel(SCENES.credits, 'Титри') }}</p>
+    <p v-reveal class="contact__scene rv-up">{{ sceneLabel(SCENES.credits, t.credits.scene) }}</p>
 
     <!-- the credits proper: every line rolls through the frame on its own (v-credit) -->
     <div id="about" class="contact__block contact__about">
-      <p v-credit class="contact__eyebrow">Про мене</p>
+      <p v-credit class="contact__eyebrow">{{ t.credits.about }}</p>
       <p v-credit class="contact__lead">{{ tie(ABOUT) }}</p>
       <ul v-reveal="0.6" class="contact__facts" @reveal="countUp">
         <li v-for="(f, i) in FACTS" :key="f.label" v-credit>
@@ -73,7 +76,7 @@ function countUp() {
     </div>
 
     <div id="experience" class="contact__block">
-      <p v-credit class="contact__eyebrow">Досвід</p>
+      <p v-credit class="contact__eyebrow">{{ t.credits.experience }}</p>
       <ul class="contact__jobs">
         <li v-for="j in EXPERIENCE" :key="j.years" v-credit>
           <span class="contact__job-years">{{ j.years }} · {{ j.place }}</span>
@@ -84,7 +87,7 @@ function countUp() {
     </div>
 
     <div id="skills" class="contact__block">
-      <p v-credit class="contact__eyebrow">Навички</p>
+      <p v-credit class="contact__eyebrow">{{ t.credits.skills }}</p>
       <ul class="contact__skills">
         <li v-for="s in SKILLS" :key="s" v-credit>{{ s }}</li>
       </ul>
@@ -92,7 +95,7 @@ function countUp() {
 
     <!-- who made the site, as a film names its crew: this is where the AI tools are named -->
     <div id="crew" class="contact__block">
-      <p v-credit class="contact__eyebrow">Знімальна група</p>
+      <p v-credit class="contact__eyebrow">{{ t.credits.crew }}</p>
       <ul class="contact__crew">
         <li v-for="c in CREW" :key="c.role" v-credit>
           <span class="contact__crew-role">{{ c.role }}</span>
@@ -105,7 +108,7 @@ function countUp() {
       <!-- the case about the site itself (content/cases.js) -->
       <p v-credit class="contact__more">
         <a class="line-link" :href="caseHref(MAKING_OF)" @click="openMaking">
-          <RollText text="Як знято це портфоліо" />
+          <RollText :text="makingOfTitle" />
         </a>
       </p>
     </div>
@@ -118,25 +121,25 @@ function countUp() {
       :zoom="1.75"
       :zoom-tall="1.2"
       side="right"
-      label="Далі буде"
-      line="Наступний чистий аркуш — ваш."
+      :label="t.credits.cutLabel"
+      :line="t.credits.cutLine"
     />
 
     <div id="contact" v-reveal class="contact__block">
-      <p class="contact__eyebrow rv-up">Контакти</p>
+      <p class="contact__eyebrow rv-up">{{ t.credits.contact }}</p>
       <p class="contact__title">
-        <span class="rv-rise" style="--i: 1"><span>Обговорімо ваш проєкт</span></span>
+        <span class="rv-rise" style="--i: 1"><span>{{ t.credits.title }}</span></span>
       </p>
       <a class="contact__mail line-link rv-up" style="--i: 5" :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
       <!-- an entry without `href` is a placeholder (profile.js): dimmed, not a link -->
       <p class="contact__phone rv-up" style="--i: 6">
         <a v-if="PHONE.href" :href="PHONE.href">{{ PHONE.text }}</a>
-        <span v-else class="contact__stub" title="Заглушка: номер ще не додано">{{ PHONE.text }}</span>
+        <span v-else class="contact__stub" :title="t.credits.noPhone">{{ PHONE.text }}</span>
       </p>
       <ul class="contact__links rv-up" style="--i: 7">
         <li v-for="l in LINKS" :key="l.label">
           <a v-if="l.href" :href="l.href" target="_blank" rel="noopener"><RollText :text="l.label" /></a>
-          <span v-else class="contact__stub" title="Заглушка: посилання ще не додано">{{ l.label }}</span>
+          <span v-else class="contact__stub" :title="t.credits.noLink">{{ l.label }}</span>
         </li>
       </ul>
     </div>
@@ -148,8 +151,8 @@ function countUp() {
       </div>
       <!-- two parts, so a narrow screen sets them as two centred lines, not a broken one -->
       <p class="contact__credit">
-        <span>Микола Мойсеєв</span><span class="contact__dot" aria-hidden="true"> · </span
-        ><span>фронтенд-розробник</span>
+        <span>{{ NAME }}</span><span class="contact__dot" aria-hidden="true"> · </span
+        ><span>{{ ROLE }}</span>
       </p>
     </footer>
   </section>

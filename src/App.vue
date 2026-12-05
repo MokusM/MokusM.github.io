@@ -12,6 +12,7 @@ import SceneCut from './components/SceneCut.vue'
 import SceneBar from './components/SceneBar.vue'
 import { ui, reducedMotion } from './state.js'
 import { route } from './lib/case-route.js'
+import { t } from './content/ui.js'
 
 // Calm version: no pinning or zoom — a still of the desk, then the page.
 const reduced = reducedMotion
@@ -92,8 +93,8 @@ onBeforeUnmount(() => {
       focus="40% 70%"
       :zoom="1.45"
       :zoom-tall="1.15"
-      label="Перебивка"
-      line="Кожна з цих сторінок починалася так само: з олівця й аркуша."
+      :label="t.cut.label"
+      :line="t.cut.line"
     />
     <ContactSection />
   </main>
