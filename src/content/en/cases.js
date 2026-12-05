@@ -62,6 +62,85 @@ export const CASES = {
       phones('portfolio', ['Phone: a sketch on the sheet', 'Phone: Figma on the laptop', 'Phone: the live page in a hand']),
     ],
   },
+  'ukrainian-food': {
+    title: 'Zastillia',
+    summary:
+      'A promo page for Ukrainian food: six dishes on a round table you can spin, and a page that recolours itself for each dish. Below it, the story of six regions with an embroidered map.',
+    type: 'Promo page',
+    client: '',
+    year: '2026',
+    role: 'Idea, frames, code',
+    coverAlt: 'First screen: “Borscht” in huge Cyrillic letters, a bowl of borscht on an embroidered tablecloth, with pampushky buns, garlic and beetroot around it',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A concept with no client: a promo page for Ukrainian food where the page itself behaves like a festive feast, a zastillia. The first screen is a round table with six dishes that you can spin; below it comes a short story: which region each dish is from and in what order they are served.',
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            ...media('ukrainian-food', 'hero-pancakes', 'The first screen on deruny, potato pancakes: the background has turned amber and the title dark, with potatoes, onion and cracklings around'),
+            caption: 'Same scene, another dish',
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'How it works',
+        text: 'The photos of the dishes, the table and the ingredients are Higgsfield frames; everything that moves is code. The table is a single photo from above: its tilt and rotation come from CSS and GSAP.',
+        list: [
+          'The plates are separate cut-out photos. Their positions are calculated with the same perspective as the table’s CSS tilt, so they sit exactly on the tablecloth, and the far ones are smaller and darker',
+          'The table is dragged with a mouse or a finger, with inertia, turned with the arrow keys, and every 6 s it turns to the next dish on its own',
+          'Changing the dish recolours the whole page: the background, the text, the particles and the embroidery threads',
+          'The ingredients are four layers that shift with the cursor. The old ones fly away and the new ones fly in from beyond the edge of the screen, large and blurred at first, as if passing close to the camera',
+          'Poppy seeds, salt and crumbs are particles on a canvas: they gather around the dish but never settle on the front plate',
+          'The ribbon at the bottom is an SVG embroidered in cross-stitch. For each dish it is re-stitched in threads of that dish’s colour',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('ukrainian-food', 'story-dumplings', 'The “Varenyky” section: Cherkasy region, a plate of varenyky with cherries, the story of the dish and how it is served'),
+          media('ukrainian-food', 'story-pancakes', 'The “Deruny” section: amber background, dark text, a plate of deruny with sour cream, a big fact about Korosten'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'The story',
+        text: 'Below the first screen there are six sections, one for each dish and its region. When a section reaches the middle of the screen, the page smoothly recolours, and the table up top, off screen, turns to the same dish: the dish you have just read about is waiting at the top.',
+        list: [
+          'The “Feast map” is embroidered from the region borders of OpenStreetMap: each dish in a thread of its own colour on its own region, kutia all over the map. The map stitches itself row by row, hovering highlights a region, a click leads to its section',
+          'A section’s title takes the full width: a canvas measures its length as soon as the font loads',
+          'The sections alternate as mirror images, and the three ingredients of each dish float past the plate as you scroll',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [media('ukrainian-food', 'map', 'The feast map: Ukraine embroidered in cross-stitch; the Poltava, Cherkasy, Zhytomyr, Halychyna and Zakarpattia regions in the threads of their dishes, a legend beside it')],
+      },
+      {
+        kind: 'text',
+        title: 'First load',
+        text: 'The preloader is a star of 113 cross-stitches: it is embroidered from the centre outwards as the table, the dishes, the ingredients and the fonts load. Then the motif zooms in and fades, and the first screen assembles in 2.5 s: the table rises and turns to the dish, the plates land on the tablecloth one by one, the title grows out of a line, the ingredients fly in. The first render of the scene takes the browser about a second, and it used to fall right on the table’s rotation, so the entrance stuttered. Now the scene is rendered while still under the preloader, while the finished motif barely “breathes”.',
+      },
+      {
+        kind: 'media',
+        items: [
+          media('ukrainian-food', 'entrance-1', 'Preloader: the cross-stitch star is complete, the name “Zastillia” below it'),
+          media('ukrainian-food', 'entrance-2', 'Entrance: the table with borscht rises on a coloured spot'),
+          media('ukrainian-food', 'entrance-3', 'Entrance: the plates land on the tablecloth, “Borscht” grows out of a line'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Numbers',
+        text: 'At 2560 the page is the same 1440 layout, only bigger, not stretched with tiny text. Blur and shadows sit on still images while their wrappers move, so the browser draws the filter once; the blurred particles come from a prepared sprite. Median frame time at 2560 × 1440 on integrated graphics: first screen 117 → 17 ms, scrolling the sections up to 133 → 17 ms. The first screen weighs ≈ 1.75 MB on a computer and ≈ 1 MB on a phone. For those who turned animations off: no flights, re-stitching or particle motion, and the table does not spin on its own until you switch it on.',
+      },
+      phones('ukrainian-food', ['Phone: the first screen with borscht', 'Phone: the “Varenyky” section', 'Phone: the embroidered map with the dishes on their regions']),
+    ],
+  },
   'crypto-chain': {
     title: 'Crypto Chain',
     summary:
