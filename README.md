@@ -19,6 +19,8 @@ npm ci
 npm run dev      # локальний сервер
 npm run build    # перевірка мов і збірка в dist/
 npm run resume   # PDF резюме з resume/*.html
+npm run lint     # ESLint (eslint.config.js); стиль коду — Prettier, npm run format
+npm run fonts    # шрифти з @fontsource у public/fonts
 ```
 
 Публікація — GitHub Actions на кожен push у `main` (`.github/workflows`).

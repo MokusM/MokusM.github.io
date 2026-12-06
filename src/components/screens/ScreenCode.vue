@@ -80,7 +80,7 @@ const typing = computed(() => props.chars > 0 && props.chars < CODE_TEXT.length)
             >{{ n }}</span
           >
         </div>
-        <pre class="editor__text"><template v-for="(line, i) in view.lines" :key="i"><span v-for="(t, j) in line" :key="j" :class="'tok-' + t.cls">{{ t.text }}</span><span v-if="i === view.caret" class="caret" :class="{ 'caret--idle': !typing }" />{{ '\n' }}</template></pre>
+        <pre class="editor__text"><template v-for="(line, i) in view.lines" :key="i"><span v-for="(tok, j) in line" :key="j" :class="'tok-' + tok.cls">{{ tok.text }}</span><span v-if="i === view.caret" class="caret" :class="{ 'caret--idle': !typing }" />{{ '\n' }}</template></pre>
       </div>
       <!-- current line highlight -->
       <div

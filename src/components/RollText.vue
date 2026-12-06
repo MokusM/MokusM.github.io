@@ -20,7 +20,7 @@ const chars = computed(() => [...props.text])
       <span class="roll__sr">{{ text }}</span>
       <span aria-hidden="true">
         <span v-for="(c, i) in chars" :key="i" class="roll__c" :data-c="c" :style="{ '--i': i }">{{
-          c === ' ' ? ' ' : c
+          c === ' ' ? '\u00a0' : c
         }}</span>
       </span>
     </template>

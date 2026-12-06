@@ -29,7 +29,7 @@ function draw() {
   drawn = i
 }
 
-function load(src) {
+function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.decoding = 'async'
@@ -51,7 +51,7 @@ async function start() {
       return r.json()
     })
     const list = Array.from({ length: manifest.count }, (_, i) => `${base}${String(i).padStart(3, '0')}.webp`)
-    const imgs = await Promise.all(list.map(load))
+    const imgs = await Promise.all(list.map(loadImage))
     await Promise.all(imgs.map((img) => img.decode?.().catch(() => {})))
     if (!alive) return
     canvas.value.width = manifest.width

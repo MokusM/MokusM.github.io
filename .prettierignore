@@ -1,0 +1,8 @@
+dist/
+public/
+frames/
+node_modules/
+package-lock.json
+.claude/
+# the resume is laid out by hand for print: its whitespace goes into the PDF
+resume/*.html

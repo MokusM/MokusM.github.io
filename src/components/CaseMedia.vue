@@ -60,12 +60,7 @@ onBeforeUnmount(() => io?.disconnect())
       preload="none"
       :aria-label="media.alt || null"
     />
-    <button
-      v-if="src && isVideo"
-      type="button"
-      class="media__play"
-      @click="toggle"
-    >
+    <button v-if="src && isVideo" type="button" class="media__play" @click="toggle">
       <svg class="media__icon" viewBox="0 0 10 12" aria-hidden="true">
         <path v-if="paused" d="M1 0.5 9.5 6 1 11.5Z" />
         <path v-else d="M1 0.5h2.6v11H1zM6.4 0.5H9v11H6.4z" />

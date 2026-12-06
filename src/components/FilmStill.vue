@@ -25,11 +25,11 @@ const root = ref(null)
 const shift = ref(0)
 const grow = ref(1)
 let io = null
-let frame = 0
+let raf = 0
 let seen = false
 
 function update() {
-  frame = 0
+  raf = 0
   if (!root.value) return
   const r = root.value.getBoundingClientRect()
   // −1 when the still enters from below, +1 when it leaves at the top
@@ -43,7 +43,7 @@ function update() {
 }
 
 function onScroll() {
-  if (seen && !frame) frame = requestAnimationFrame(update)
+  if (seen && !raf) raf = requestAnimationFrame(update)
 }
 
 onMounted(() => {
@@ -59,7 +59,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   io?.disconnect()
   window.removeEventListener('scroll', onScroll)
-  cancelAnimationFrame(frame)
+  cancelAnimationFrame(raf)
 })
 </script>
 
