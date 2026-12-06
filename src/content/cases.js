@@ -66,7 +66,7 @@ export const CASE_FACTS = [
     code: 'https://github.com/MokusM/ukrainian-food',
     cover: { src: 'cases/ukrainian-food/cover.webp', ratio: DESKTOP, thumb: 'cases/ukrainian-food/thumb.webp', focus: '50% 36%' },
   },
-  // A released slot, rebuilt from scratch from its Figma file and the animator's Spine
+  // A slot demo built from its Figma file and the animator's Spine
   // files (D:\claude\remasters\crypto-chain). Stills from the dev build, a win with
   // ?seed=11 (scripts/capture-site.mjs --eval with a Space key press).
   {

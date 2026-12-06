@@ -144,7 +144,7 @@ export const CASES = {
   'crypto-chain': {
     title: 'Crypto Chain',
     summary:
-      'A 5 × 3 slot rebuilt from a Figma design and Spine animations: reels, free spins, Big Win, two layouts for the screen orientation and sound made in code.',
+      'A 5 × 3 slot demo built from a Figma design and Spine animations: reels, free spins, Big Win, two layouts for the screen orientation and sound made in code.',
     type: 'Canvas game',
     client: '',
     year: '2026',
@@ -154,7 +154,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'The task',
-        text: 'The game is already released. I rebuilt it from scratch from what studios hand over: a Figma design with two layouts and 12 Spine animations from the animator. The goal: on any screen the game looks and moves the way the designer and the animator meant, with real, tested math under the picture.',
+        text: 'A demo of a slot that I built from a Figma design with two layouts and 12 Spine animations by the animator. It plays for FUN, with no real money. The goal: on any screen the game looks and moves the way the designer and the animator meant, with real, tested math under the picture.',
       },
       { kind: 'media', items: [media('crypto-chain', 'win', 'A win: wild symbols on three reels, the rest of the field dimmed, the counter shows 85,967 FUN')] },
       {
