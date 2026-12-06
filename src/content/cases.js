@@ -85,7 +85,6 @@ export const CASE_FACTS = [
     stack: ['Nuxt 4', 'Vue 3', 'GSAP', 'VueUse', 'SCSS'],
     url: { uk: 'https://mokusm.github.io/plus-exchange/', en: 'https://mokusm.github.io/plus-exchange/?lang=en' },
     code: 'https://github.com/MokusM/plus-exchange',
-    before: 'https://mokusm.github.io/originals/plus/',
     cover: { src: inEnglish('plus', 'cover'), ratio: DESKTOP, thumb: inEnglish('plus', 'thumb'), focus: '50% 56%', zoom: 1.4 },
   },
   // A remaster of my 2021 jQuery landing page (D:\claude\remasters\cement): the same
@@ -96,7 +95,6 @@ export const CASE_FACTS = [
     stack: ['Nuxt 4', 'Vue 3', 'GSAP ScrollTrigger', 'Lenis', 'Swiper'],
     url: 'https://mokusm.github.io/m3opt/',
     code: 'https://github.com/MokusM/m3opt',
-    before: 'https://mokusm.github.io/originals/m3opt/',
     cover: { src: 'cases/m3-opt/cover.webp', ratio: DESKTOP, thumb: 'cases/m3-opt/thumb.webp', focus: '50% 17%' },
   },
   // A remaster of my 2022 test task «Сундуки» (D:\claude\remasters\chest): new stack,
@@ -133,10 +131,8 @@ export const CASES = CASE_FACTS.map((facts) => {
 })
 
 // Earlier work, one line under the list: year, name, a link to the original page.
-// Their remasters (webinar, peat, coffee) get links here once they are deployed.
+// Only originals with no Russian on them; the others come back as remasters.
 export const ARCHIVE_FACTS = [
-  { key: 'ecotorf', year: '2020', url: 'https://mokusm.github.io/originals/ecotorf/' },
-  { key: 'gads', year: '2020', url: 'https://mokusm.github.io/originals/gads/' },
   { key: 'coffe', year: '2017', url: 'https://mokusm.github.io/originals/coffe/' },
 ]
 

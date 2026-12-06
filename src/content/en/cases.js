@@ -362,7 +362,5 @@ export const CASES = {
 }
 
 export const ARCHIVE = {
-  ecotorf: 'Eko Torf',
-  gads: 'Google Ads webinar',
   coffe: 'Coffee maker',
 }

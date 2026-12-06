@@ -375,7 +375,5 @@ export const CASES = {
 
 // the earlier work under the list (../cases.js, ARCHIVE)
 export const ARCHIVE = {
-  ecotorf: 'Еко Торф',
-  gads: 'Вебінар Google Ads',
   coffe: 'Coffee maker',
 }
