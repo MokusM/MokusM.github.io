@@ -211,7 +211,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'Numbers',
-        text: 'The page is three times lighter: 1026 → 362 KB. The main thing was the fonts: an icon font with 201 coins (759 KB for the sake of two icons) was replaced with eight SVGs, and Montserrat was cut down to the characters in use. Lighthouse on a phone: performance 76 → 85, accessibility 76 → 95, LCP 6.2 → 3.4 s.',
+        text: 'The page is three times lighter: 1026 → 362 KB. The main thing was the fonts: an icon font with 201 coins (759 KB, though the original used only two of its icons) was replaced with eight SVGs, one per currency, and Montserrat was cut down to the characters in use. Lighthouse on a phone: performance 76 → 85, accessibility 76 → 95, LCP 6.2 → 3.4 s.',
       },
       phones('plus/en', ['Phone: the calculator', 'Phone: step 1', 'Phone: step 2 with the QR code']),
     ],
@@ -219,7 +219,7 @@ export const CASES = {
   'm3-opt': {
     title: 'M3 Opt',
     summary:
-      'A remaster of my 2021 landing page: the same design, new code. The page went from 7.9 to 2.2 MB, and Lighthouse on a phone went up from 24 to 67.',
+      'A remaster of my 2021 landing page: the same design, new code. The page went from 7.9 to 2.2 MB, Lighthouse accessibility from 56 to 96, and the layout no longer jumps while loading.',
     type: 'Landing page',
     client: '',
     year: '2021 · remaster 2026',
@@ -237,7 +237,7 @@ export const CASES = {
         title: 'What was hard',
         list: [
           'The map. The region names in the original SVG were drawn as letter outlines. Now they are text in Ukrainian, and the 63 port and warehouse markers are buttons with tooltips that also work from the keyboard',
-          'The animations keep the same durations and delays, but run on GSAP ScrollTrigger with matchMedia. Smooth scrolling is Lenis instead of Locomotive, which worked only on Windows',
+          'The animations keep the same durations and delays, but run on GSAP ScrollTrigger with matchMedia. Smooth scrolling is Lenis instead of Locomotive, which the original only switched on for Windows',
           'Nuxt loaded both the WebP images and the fallback PNGs before the page showed: 45 extra requests and 4.8 MB. Image prefetch is off, and phones get their own lighter set',
           'Accessibility: popups open with real buttons, visible focus, pinch zoom. For people who turn animations off — no intro animation, no smooth scrolling and no preloader counter',
         ],
