@@ -136,7 +136,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'Numbers',
-        text: 'At 2560 the page is the same 1440 layout, only bigger, not stretched with tiny text. Blur and shadows sit on still images while their wrappers move, so the browser draws the filter once; the blurred particles come from a prepared sprite. Median frame time at 2560 × 1440 on integrated graphics: first screen 117 → 17 ms, scrolling the sections up to 133 → 17 ms. The first screen weighs ≈ 1.75 MB on a computer and ≈ 1 MB on a phone. For those who turned animations off: no flights, re-stitching or particle motion, and the table does not spin on its own until you switch it on.',
+        text: 'At 2560 the page is the same 1440 layout, only bigger, not stretched with tiny text. Blur and shadows sit on still images while their wrappers move, so the browser draws the filter once; the blurred particles come from a prepared sprite. Median frame time at 2560 × 1440 on integrated graphics: first screen 117 → 17 ms, scrolling the sections up to 133 → 17 ms. The first screen weighs ≈ 1.75 MB on a computer and ≈ 1.5–1.75 MB on a phone. For those who turned animations off: no flights, re-stitching or particle motion, and the table does not spin on its own until you switch it on.',
       },
       phones('ukrainian-food', ['Phone: the first screen with borscht', 'Phone: the “Varenyky” section', 'Phone: the embroidered map with the dishes on their regions']),
     ],
@@ -282,7 +282,7 @@ export const CASES = {
         title: 'What I did',
         list: [
           'One WebGL scene: a shader lights the wall with a flickering torch and a warm glow from the open chest',
-          'A 2.9-second opening: the shaking builds up, the keyhole glows, then the seam, rays break through the cracks, the lid flies off. A loss has its own scene: a cold glow in the seam, dust and a troll in the chest',
+          'A 2.7-second opening: the shaking builds up, the keyhole glows, then the seam, rays break through the cracks, the lid flies off. A loss has its own scene: a cold glow in the seam, dust and a troll in the chest',
           'The gnome is cut into layers: he breathes, blinks, tilts his staff toward the chosen chest, celebrates a win and sighs at a loss',
           'Rewards come from a table of chances, progress is saved, keys come back every day',
           'The 1920 × 1080 field scales to any window as a whole, as in a game',
