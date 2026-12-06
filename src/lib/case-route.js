@@ -8,6 +8,13 @@ const PREFIX = '#/cases/'
 
 export const route = reactive({ slug: null })
 
+// the tab shows the open case, so a shared link or a tab among others reads as that case
+const pageTitle = typeof document !== 'undefined' ? document.title : ''
+function setTitle() {
+  const c = route.slug && CASES.find((x) => x.slug === route.slug)
+  document.title = c ? `${c.title} — ${pageTitle.split(' — ')[0]}` : pageTitle
+}
+
 // true when this page opened the case itself, so closing can go Back instead of
 // leaving a dead history entry; false for a link opened straight into a case
 let pushed = false
@@ -17,6 +24,7 @@ function read() {
   const slug = h.startsWith(PREFIX) ? decodeURIComponent(h.slice(PREFIX.length)) : null
   route.slug = slug && findCase(slug) >= 0 ? slug : null
   if (!route.slug) pushed = false
+  setTitle()
 }
 
 if (typeof window !== 'undefined') {
@@ -57,6 +65,7 @@ export function closeCase() {
   // opened from a link: drop the hash without jumping, land on the list
   window.history.replaceState(null, '', window.location.pathname + window.location.search)
   route.slug = null
+  setTitle()
   document.getElementById('cases')?.scrollIntoView()
 }
 
