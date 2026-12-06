@@ -65,7 +65,7 @@ function countUp() {
 
     <!-- the credits proper: every line rolls through the frame on its own (v-credit) -->
     <div id="about" class="contact__block contact__about">
-      <p v-credit class="contact__eyebrow">{{ t.credits.about }}</p>
+      <h2 v-credit class="contact__eyebrow">{{ t.credits.about }}</h2>
       <p v-credit class="contact__lead">{{ tie(ABOUT) }}</p>
       <ul v-reveal="0.6" class="contact__facts" @reveal="countUp">
         <li v-for="(f, i) in FACTS" :key="f.label" v-credit>
@@ -76,7 +76,7 @@ function countUp() {
     </div>
 
     <div id="experience" class="contact__block">
-      <p v-credit class="contact__eyebrow">{{ t.credits.experience }}</p>
+      <h2 v-credit class="contact__eyebrow">{{ t.credits.experience }}</h2>
       <ul class="contact__jobs">
         <li v-for="j in EXPERIENCE" :key="j.years" v-credit>
           <span class="contact__job-years">{{ j.years }} · {{ j.place }}</span>
@@ -87,7 +87,7 @@ function countUp() {
     </div>
 
     <div id="skills" class="contact__block">
-      <p v-credit class="contact__eyebrow">{{ t.credits.skills }}</p>
+      <h2 v-credit class="contact__eyebrow">{{ t.credits.skills }}</h2>
       <ul class="contact__skills">
         <li v-for="s in SKILLS" :key="s" v-credit>{{ s }}</li>
       </ul>
@@ -95,7 +95,7 @@ function countUp() {
 
     <!-- who made the site, as a film names its crew: this is where the AI tools are named -->
     <div id="crew" class="contact__block">
-      <p v-credit class="contact__eyebrow">{{ t.credits.crew }}</p>
+      <h2 v-credit class="contact__eyebrow">{{ t.credits.crew }}</h2>
       <ul class="contact__crew">
         <li v-for="c in CREW" :key="c.role" v-credit>
           <span class="contact__crew-role">{{ c.role }}</span>
@@ -127,9 +127,9 @@ function countUp() {
 
     <div id="contact" v-reveal class="contact__block">
       <p class="contact__eyebrow rv-up">{{ t.credits.contact }}</p>
-      <p class="contact__title">
+      <h2 class="contact__title">
         <span class="rv-rise" style="--i: 1"><span>{{ t.credits.title }}</span></span>
-      </p>
+      </h2>
       <a class="contact__mail line-link rv-up" style="--i: 5" :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
       <!-- an entry without `href` is a placeholder (profile.js): dimmed, not a link -->
       <p class="contact__phone rv-up" style="--i: 6">
@@ -168,7 +168,8 @@ function countUp() {
   color: var(--paper);
 }
 
-.contact p {
+/* the headings of the credits (h2) are set as the lines around them */
+.contact :is(p, h2) {
   margin: 0;
 }
 
