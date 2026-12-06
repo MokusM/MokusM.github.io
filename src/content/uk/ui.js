@@ -120,6 +120,9 @@ export default {
     original: 'Оригінал',
     open: 'Відкрити ↗',
     nextCase: 'Наступний кейс',
+    // the button on a case's video (CaseMedia)
+    play: 'Відтворити',
+    pause: 'Пауза',
   },
 
   // the closing credits (ContactSection)

@@ -1,8 +1,11 @@
 <script setup>
 // One picture or video of a case (src/content/cases.js). Without `src` it is a
 // placeholder frame with a hint of what goes there. Videos play muted in a loop only
-// while on screen.
+// while on screen, and a button in the corner pauses them (WCAG 2.2.2); the calm version
+// does not start them on its own: the poster stays until the button is pressed.
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { reducedMotion } from '../state.js'
+import { t } from '../content/ui.js'
 
 const props = defineProps({
   media: { type: Object, default: () => ({}) },
@@ -15,13 +18,28 @@ const poster = computed(() => (props.media.poster ? base + props.media.poster : 
 const isVideo = computed(() => props.media.kind === 'video')
 
 const video = ref(null)
+// the visitor's choice: paused stays paused when the video scrolls back into view
+const paused = ref(reducedMotion)
+let inView = false
 let io = null
+
+function sync() {
+  const el = video.value
+  if (!el) return
+  if (inView && !paused.value) el.play().catch(() => {})
+  else el.pause()
+}
+
+function toggle() {
+  paused.value = !paused.value
+  sync()
+}
 
 onMounted(() => {
   if (!video.value) return
   io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) video.value.play().catch(() => {})
-    else video.value.pause()
+    inView = e.isIntersecting
+    sync()
   })
   io.observe(video.value)
 })
@@ -42,6 +60,18 @@ onBeforeUnmount(() => io?.disconnect())
       preload="none"
       :aria-label="media.alt || null"
     />
+    <button
+      v-if="src && isVideo"
+      type="button"
+      class="media__play"
+      @click="toggle"
+    >
+      <svg class="media__icon" viewBox="0 0 10 12" aria-hidden="true">
+        <path v-if="paused" d="M1 0.5 9.5 6 1 11.5Z" />
+        <path v-else d="M1 0.5h2.6v11H1zM6.4 0.5H9v11H6.4z" />
+      </svg>
+      {{ paused ? t.casePage.play : t.casePage.pause }}
+    </button>
     <img
       v-else-if="src"
       class="media__el"
@@ -89,6 +119,42 @@ onBeforeUnmount(() => io?.disconnect())
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.55;
+}
+
+/* pause and play: a credit on its own shade in the lower right corner, over the caption */
+.media__play {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  background: rgba(8, 7, 6, 0.62);
+  color: var(--on-photo);
+  font: 400 11px / 1 var(--credits);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.media__play:hover {
+  background: rgba(8, 7, 6, 0.85);
+}
+
+.media__play:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.media__icon {
+  width: 8px;
+  height: 10px;
+  fill: currentColor;
 }
 
 /* the label: a credit in the lower left corner, on its own shade so it reads on any picture */

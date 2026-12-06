@@ -104,6 +104,8 @@ export default {
     original: 'Original',
     open: 'Open ↗',
     nextCase: 'Next case',
+    play: 'Play',
+    pause: 'Pause',
   },
 
   credits: {
