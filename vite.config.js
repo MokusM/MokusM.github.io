@@ -2,7 +2,9 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { frameSet, ZOOM } from './src/scene/frame-set.js'
 
+const BASE = '/'
 const page = (path) => fileURLToPath(new URL(path, import.meta.url))
 
 // The resume is plain HTML outside the app, the same files the PDFs are printed from
@@ -33,14 +35,39 @@ const resumePages = () => ({
   },
 })
 
+// K1, the first screen's photo, is the largest thing on it, but the app asks for it only once
+// it has started. A script in the head picks the same set of frames as HeroScene (the same
+// function, scene/frame-set.js) and preloads K1 at high priority right away. It goes after
+// the viewport line, before the stylesheets, so it does not wait for them.
+const preloadK1 = () => ({
+  name: 'preload-k1',
+  transformIndexHtml(html) {
+    const pick = String(frameSet).replace(/\n/g, '\n        ')
+    const script = `<script>
+      (() => {
+        const pick = ${pick}
+        const c = navigator.connection
+        const set = pick(innerWidth, innerHeight, devicePixelRatio || 1, c && c.saveData, ${JSON.stringify(ZOOM)})
+        const link = document.createElement('link')
+        link.rel = 'preload'
+        link.as = 'image'
+        link.href = '${BASE}frames/' + set + '/k1.webp'
+        link.setAttribute('fetchpriority', 'high')
+        document.head.append(link)
+      })()
+    </script>`
+    return html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    ${script}`)
+  },
+})
+
 // Vite 4 so the project runs on Node 16 as well as on Node 24.
 // Two pages of the same app: index.html is Ukrainian, en/index.html English; each sets its
 // own <html lang>, which picks the texts (src/content/lang.js). The base is the site root,
 // not './': the English page lives one folder down, and the pictures, frames and the PDF
 // are addressed from the root on both pages.
 export default defineConfig({
-  plugins: [vue(), resumePages()],
-  base: '/',
+  plugins: [vue(), resumePages(), preloadK1()],
+  base: BASE,
   server: { port: 5173, strictPort: true },
   build: {
     rollupOptions: {

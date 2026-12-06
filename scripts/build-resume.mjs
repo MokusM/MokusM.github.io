@@ -1,7 +1,7 @@
 // The resume PDFs, printed by headless Chrome from the same HTML as the pages /cv/ and
 // /en/cv/: resume/index.html → public/mykola-moiseiev-cv.pdf, resume/en.html →
 // public/mykola-moiseiev-cv-en.pdf. Run it again whenever the resume changes. The fonts
-// come from Google Fonts, so it needs the network.
+// are the site's own, from public/fonts (resume/resume.css), so it works offline.
 //
 //   node scripts/build-resume.mjs [uk|en]      both when no language is given
 

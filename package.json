@@ -12,13 +12,17 @@
     "sketch": "node scripts/build-sketch.mjs",
     "measure": "node scripts/measure-screen.mjs",
     "extend": "node scripts/build-extension.mjs",
-    "resume": "node scripts/build-resume.mjs"
+    "resume": "node scripts/build-resume.mjs",
+    "fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
     "gsap": "^3.12.7",
     "vue": "^3.5.13"
   },
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1",
     "@vitejs/plugin-vue": "^4.6.2",
     "vite": "^4.5.14"
   }

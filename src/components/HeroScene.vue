@@ -532,6 +532,7 @@ onBeforeUnmount(() => {
         :src="frameSrc('k1')"
         alt=""
         decoding="async"
+        fetchpriority="high"
         @load="onK1Load"
       />
       <img ref="k2" class="frame" :src="frameSrc('k2')" alt="" decoding="async" />
