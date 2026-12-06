@@ -13,6 +13,7 @@ import VideoScrub from './VideoScrub.vue'
 import RollText from './RollText.vue'
 import { FRAME, EXTEND, LAPTOP, PHONE, SHEET, GLOW, DESIGN } from '../scene/geometry.js'
 import { POSTER } from '../scene/poster.js'
+import { frameSet as pickFrameSet, SHOT_W, ZOOM } from '../scene/frame-set.js'
 import { quadToQuad, rectToQuad, toCss, growQuad } from '../lib/homography.js'
 import { ui } from '../state.js'
 import { t } from '../content/ui.js'
@@ -92,12 +93,11 @@ function zoomScreenHeight(zoomT) {
 const laptopSize = computed(() => (portrait.value ? DESIGN.laptop : { w: vp.w, h: zoomH.value }))
 const phoneSize = computed(() => (portrait.value ? { w: vp.w, h: zoomH.value } : DESIGN.phone))
 
-// Smallest set that stays sharp at the closest camera position.
-const frameSet = computed(() => {
-  const closest = portrait.value ? Math.min(SHOTS.laptop().w, SHOTS.phone().w) : SHOTS.code().w
-  const need = FRAME.w * (vp.w / closest) * (window.devicePixelRatio || 1)
-  return need <= 960 ? 960 : need <= 1920 ? 1920 : 2736
-})
+// Smallest set that stays sharp at the closest camera position; lighter on a phone and with
+// Data Saver on (scene/frame-set.js)
+const frameSet = computed(() =>
+  pickFrameSet(vp.w, vp.h, window.devicePixelRatio || 1, navigator.connection?.saveData, ZOOM),
+)
 const frameSrc = (name) => `${import.meta.env.BASE_URL}frames/${frameSet.value}/${name}.webp`
 
 // the stage is the photo's size; until K1 has loaded it shows the blurred poster
@@ -220,13 +220,14 @@ const SHOTS = {
   close: () => shot(LAPTOP_CENTRE, [0.58, 0.5], LAPTOP_TOP / 0.46),
   // chapter 03 leans in: the screen is 58% of the viewport wide, the typed code readable;
   // it still clears the caption on the left (.cap is 24vw wide)
-  code: () => shot(LAPTOP_CENTRE, [0.63, 0.5], LAPTOP_TOP / 0.58),
+  // (the widths of the closest shots, SHOT_W, also pick the set of frames: scene/frame-set.js)
+  code: () => shot(LAPTOP_CENTRE, [0.63, 0.5], SHOT_W.code),
   // Portrait: the camera frames one thing at a time, in the upper part of the
   // screen, with the captions below it over the desk front and the floor.
   intro: () => shot([1420, 780], [0.5, 0.42], 1700), // the whole desk, as wide as fits
   sheet: () => shot(SHEET_CENTRE, [0.5, 0.4], 1080),
-  laptop: () => shot(LAPTOP_CENTRE, [0.5, 0.42], LAPTOP_TOP / 0.96),
-  phone: () => shot(PHONE_CENTRE, [0.5, 0.42], 920),
+  laptop: () => shot(LAPTOP_CENTRE, [0.5, 0.42], SHOT_W.laptop),
+  phone: () => shot(PHONE_CENTRE, [0.5, 0.42], SHOT_W.phone),
 }
 
 function mix(a, b, t) {
