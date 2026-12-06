@@ -162,9 +162,9 @@ export const CASES = {
         title: 'What was hard',
         text: 'Most of the time went not into the picture but into making it match the design and the animations to the pixel.',
         list: [
-          'The animator exported the files in Spine 4.1, the runtime is 4.2. All 12 animations were compared frame by frame: the difference is under 0.00001 px',
+          'The animator exported the files in Spine 4.1, the runtime is 4.2. All 12 animations were run frame by frame in both runtime versions — the motion matches',
           'Two layouts from the design, 1932 × 940 and 780 × 1416. Turning the phone switches them on the fly, even in the middle of a bonus, and each layout loads only its own images',
-          'The math is separate from the graphics. A seeded generator repeats the same series, and a simulation of 3 million spins gives an RTP of 98.2%, a win every 1.9 spins and free spins every 47',
+          'The math is separate from the graphics. A seeded generator repeats the same series, and a simulation of 3 million spins gives an RTP of ≈ 98.2% (generous on purpose for a demo), a win every 1.9 spins and free spins every 47',
           'The panel, the modals and the bonus buy dialog are taken from the design and checked by overlaying',
           'Sound without a single file: the reels spinning up, the knock of each one stopping, the Big Win fanfare — all Web Audio',
           'For people who turn animations off the spin is shorter, without blur and bounce',
@@ -239,7 +239,7 @@ export const CASES = {
           'The map. The region names in the original SVG were drawn as letter outlines. Now they are text in Ukrainian, and the 63 port and warehouse markers are buttons with tooltips that also work from the keyboard',
           'The animations keep the same durations and delays, but run on GSAP ScrollTrigger with matchMedia. Smooth scrolling is Lenis instead of Locomotive, which worked only on Windows',
           'Nuxt loaded both the WebP images and the fallback PNGs before the page showed: 45 extra requests and 4.8 MB. Image prefetch is off, and phones get their own lighter set',
-          'Accessibility: real buttons instead of placeholder links, visible focus, pinch zoom. For people who turn animations off — no preloader and no motion',
+          'Accessibility: popups open with real buttons, visible focus, pinch zoom. For people who turn animations off — no intro animation, no smooth scrolling and no preloader counter',
         ],
       },
       {
@@ -282,7 +282,7 @@ export const CASES = {
         title: 'What I did',
         list: [
           'One WebGL scene: a shader lights the wall with a flickering torch and a warm glow from the open chest',
-          'A 2.9-second opening: the shaking builds up, the keyhole glows, then the seam, rays break through the cracks, the lid flies off. A loss has its own scene: a cold keyhole, dust and a troll in the chest',
+          'A 2.9-second opening: the shaking builds up, the keyhole glows, then the seam, rays break through the cracks, the lid flies off. A loss has its own scene: a cold glow in the seam, dust and a troll in the chest',
           'The gnome is cut into layers: he breathes, blinks, tilts his staff toward the chosen chest, celebrates a win and sighs at a loss',
           'Rewards come from a table of chances, progress is saved, keys come back every day',
           'The 1920 × 1080 field scales to any window as a whole, as in a game',
@@ -334,7 +334,7 @@ export const CASES = {
           'Sound without a single audio file: shots, explosions, hits on metal and a low hum are made with Web Audio',
           'The field scales to any window, and on a vertical phone it rebuilds into portrait with touch buttons',
           'Pause, also automatic when the tab is hidden, so the time does not run out behind your back',
-          'A bot plays the game from the start to the win and to every loss, on a computer and on a phone: that is how every change was tested',
+          'Every change was tested by playing from the start to the win and to every loss, on a computer and on a phone; ?debug mode shows the game state',
         ],
       },
       {
