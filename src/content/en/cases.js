@@ -19,7 +19,7 @@ export const CASES = {
         title: 'The task',
         text: 'A portfolio that is a case in itself. Instead of saying “I can do complex animation”, it shows the path of a page from a pencil sketch to a phone in a hand, made with the same techniques I use for clients.',
       },
-      { kind: 'media', items: [media('portfolio', 'sketch', 'Scene 01: a sketch of the page on a sheet, the laptop on its lock screen, the phone off')] },
+      { kind: 'media', items: [media('portfolio/en', 'sketch', 'Scene 01: a sketch of the page on a sheet, the laptop on its lock screen, the phone off')] },
       {
         kind: 'text',
         title: 'How it works',
@@ -36,8 +36,8 @@ export const CASES = {
       {
         kind: 'media',
         items: [
-          media('portfolio', 'figma', 'Scene 02: the same first screen in Figma on the laptop'),
-          media('portfolio', 'code', 'Scene 03: a component is typed in the editor, a Figma window in the corner'),
+          media('portfolio/en', 'figma', 'Scene 02: the same first screen in Figma on the laptop'),
+          media('portfolio/en', 'code', 'Scene 03: a component is typed in the editor, a Figma window in the corner'),
         ],
       },
       {
@@ -58,8 +58,8 @@ export const CASES = {
           { ...media('portfolio', 'chosen', 'Chosen frame: an oblique angle, a scratched desk, graphite dust', WIDE), caption: 'Chosen: oblique angle, texture' },
         ],
       },
-      { kind: 'media', items: [media('portfolio', 'zoom', 'Zoom: the laptop screen with the title card almost fills the window')] },
-      phones('portfolio', ['Phone: a sketch on the sheet', 'Phone: Figma on the laptop', 'Phone: the live page in a hand']),
+      { kind: 'media', items: [media('portfolio/en', 'zoom', 'Zoom: the laptop screen with the title card almost fills the window')] },
+      phones('portfolio/en', ['Phone: a sketch on the sheet', 'Phone: Figma on the laptop', 'Phone: the live page in a hand']),
     ],
   },
   'ukrainian-food': {
@@ -188,7 +188,7 @@ export const CASES = {
         title: 'The task',
         text: 'My 2021 jQuery interface was only a picture: the amounts did not calculate, the select had eight identical “BTC” items, and the language and theme switches did nothing. The design stayed the same, and everything that should work now works.',
       },
-      { kind: 'media', items: [media('plus', 'step-2', 'Step 2: a deposit address with a QR code, a “Copy” button, the order number and the list of steps on the right')] },
+      { kind: 'media', items: [media('plus/en', 'step-2', 'Step 2: a deposit address with a QR code, a “Copy” button, the order number and the list of steps on the right')] },
       {
         kind: 'text',
         title: 'What I did',
@@ -204,8 +204,8 @@ export const CASES = {
       {
         kind: 'media',
         items: [
-          media('plus', 'step-1', 'Step 1: amounts, wallet address, ID and checkboxes'),
-          media('plus', 'faq', 'Tabs “No limits”, “Fixed percentage”, “Anonymous” with a ring timer'),
+          media('plus/en', 'step-1', 'Step 1: amounts, wallet address, ID and checkboxes'),
+          media('plus/en', 'faq', 'Tabs “No limits”, “Fixed percentage”, “Anonymous” with a ring timer'),
         ],
       },
       {
@@ -213,7 +213,7 @@ export const CASES = {
         title: 'Numbers',
         text: 'The page is three times lighter: 1026 → 362 KB. The main thing was the fonts: an icon font with 201 coins (759 KB for the sake of two icons) was replaced with eight SVGs, and Montserrat was cut down to the characters in use. Lighthouse on a phone: performance 76 → 85, accessibility 76 → 95, LCP 6.2 → 3.4 s.',
       },
-      phones('plus', ['Phone: the calculator', 'Phone: step 1', 'Phone: step 2 with the QR code']),
+      phones('plus/en', ['Phone: the calculator', 'Phone: step 1', 'Phone: step 2 with the QR code']),
     ],
   },
   'm3-opt': {
@@ -269,9 +269,9 @@ export const CASES = {
         kind: 'media',
         items: [
           {
-            src: 'cases/chest/opening.mp4',
+            src: 'cases/chest/en/opening.mp4',
             kind: 'video',
-            poster: 'cases/chest/opening-poster.webp',
+            poster: 'cases/chest/en/opening-poster.webp',
             alt: 'A chest opens: it shakes, light comes through the seams, the lid flies off, coins and sparks, the gnome is happy',
             ratio: WIDE,
           },
@@ -291,8 +291,8 @@ export const CASES = {
       {
         kind: 'media',
         items: [
-          media('chest', 'win', 'The reward card after an opening', WIDE),
-          media('chest', 'empty', 'An empty chest: cold light and a piece of a key', WIDE),
+          media('chest/en', 'win', 'The reward card after an opening', WIDE),
+          media('chest/en', 'empty', 'An empty chest: cold light and a piece of a key', WIDE),
         ],
       },
     ],

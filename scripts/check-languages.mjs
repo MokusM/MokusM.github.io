@@ -1,8 +1,10 @@
 // Both languages of the site say the same things. Every file in src/content/uk has its pair
-// in src/content/en with the same keys, the same number of items and the same pictures,
-// and nothing in English is left in Cyrillic. Every case, archive entry and genre listed
-// in the shared files has its text in both. Runs before every build (package.json), so a
-// case cannot go live in one language only; on its own: npm run check.
+// in src/content/en with the same keys, the same number of items and the same pictures
+// (or their English copies in an en/ folder next to them, media.js), every picture is in
+// public/, and nothing in English is left in Cyrillic. Every case, archive entry and genre
+// listed in the shared files has its text in both. Runs before every build (package.json),
+// so a case cannot go live in one language only; on its own: npm run check.
+import { existsSync } from 'node:fs'
 import { CASE_FACTS, ARCHIVE_FACTS } from '../src/content/cases.js'
 import { GENRE_KEYS } from '../src/content/genres.js'
 import * as ukCases from '../src/content/uk/cases.js'
@@ -24,6 +26,10 @@ const PAIRS = [
 // the same in both languages: the file, the frame, the figure
 const SAME = new Set(['src', 'poster', 'ratio', 'kind', 'value'])
 const CYRILLIC = /[А-Яа-яІіЇїЄєҐґ]/
+// a file inside public/; an English copy has the same name in an en/ folder next to it
+const FILES = new Set(['src', 'poster', 'thumb'])
+const englishCopy = (path) => path.replace(/[^/]+$/, 'en/$&')
+const files = new Set()
 
 const problems = []
 let strings = 0
@@ -45,8 +51,10 @@ function compare(uk, en, path, key) {
     for (const k of ukKeys) if (enKeys.includes(k)) compare(uk[k], en[k], `${path}.${k}`, k)
   } else if (typeof uk === 'string') {
     strings++
+    if (FILES.has(key)) for (const file of [uk, en]) if (file) files.add(file)
     if (SAME.has(key)) {
-      if (uk !== en) problems.push(`${path}: must be the same in both languages («${uk}» / «${en}»)`)
+      const copy = FILES.has(key) && en === englishCopy(uk)
+      if (uk !== en && !copy) problems.push(`${path}: must be the same in both languages («${uk}» / «${en}»)`)
     } else if (!uk !== !en) {
       problems.push(`${path}: empty in ${uk ? 'English' : 'Ukrainian'} only`)
     } else if (CYRILLIC.test(en)) {
@@ -68,6 +76,15 @@ for (const [file, uk, en] of PAIRS) compare(uk, en, file)
 function listed(what, keys, text) {
   for (const k of keys) if (!(k in text)) problems.push(`${what} «${k}»: no text in uk/ (and en/)`)
   for (const k of Object.keys(text)) if (!keys.includes(k)) problems.push(`${what} «${k}»: has a text but is not listed in the shared file`)
+}
+
+for (const { cover } of CASE_FACTS) {
+  for (const file of [cover.src, cover.thumb].flatMap((f) => (f && typeof f === 'object' ? Object.values(f) : [f]))) {
+    if (file) files.add(file)
+  }
+}
+for (const file of files) {
+  if (!existsSync(new URL(`../public/${file}`, import.meta.url))) problems.push(`${file}: no such file in public/`)
 }
 
 listed('case', CASE_FACTS.map((c) => c.slug), ukCases.CASES)

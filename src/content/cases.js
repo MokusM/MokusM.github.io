@@ -13,7 +13,8 @@
 //   cover      — media for the list and the top of the case page; `thumb` — a small copy
 //                for the strip at the bottom of the first screen; `focus` — which part
 //                of it that wide strip shows (CSS background-position), `zoom` — how
-//                much closer than "the cover fills the strip" (1.5 = a detail)
+//                much closer than "the cover fills the strip" (1.5 = a detail); src and thumb
+//                are { uk, en } when the shot has the site's words in it (media.js)
 //   placeholder — true for a case still to be written: the first screen shows "скоро"
 // And what the case says — title, summary, type, client, year, role, the cover's alt
 // text and the body — in uk/cases.js and en/cases.js, under the same slug. A new case
@@ -37,6 +38,11 @@ import { DESKTOP, WIDE } from './media.js'
 import * as uk from './uk/cases.js'
 import * as en from './en/cases.js'
 
+// a cover with the site's words in it: the English page shows its copy from <slug>/en/
+function inEnglish(slug, name) {
+  return { uk: `cases/${slug}/${name}.webp`, en: `cases/${slug}/en/${name}.webp` }
+}
+
 export const CASE_FACTS = [
   // The site itself, as a case: how it is made and where the AI tools were used. The
   // screens are taken from the running site (scripts/capture-site.mjs with ?p=…), the
@@ -47,7 +53,7 @@ export const CASE_FACTS = [
     stack: ['Vue 3', 'GSAP ScrollTrigger', 'WebGL', 'Higgsfield', 'Claude Code'],
     url: 'https://mokusm.github.io/',
     code: 'https://github.com/MokusM/MokusM.github.io',
-    cover: { src: 'cases/portfolio/cover.webp', ratio: DESKTOP, thumb: 'cases/portfolio/thumb.webp', focus: '55% 42%' },
+    cover: { src: inEnglish('portfolio', 'cover'), ratio: DESKTOP, thumb: inEnglish('portfolio', 'thumb'), focus: '55% 42%' },
   },
   // A promo concept of Ukrainian cuisine, its own repo (D:\claude\ukrainian-food). Shots
   // from the live site: scripts/capture-site.mjs, and the entrance stages timed from the
@@ -80,7 +86,7 @@ export const CASE_FACTS = [
     url: { uk: 'https://mokusm.github.io/plus-exchange/', en: 'https://mokusm.github.io/plus-exchange/?lang=en' },
     code: 'https://github.com/MokusM/plus-exchange',
     before: 'https://mokusm.github.io/originals/plus/',
-    cover: { src: 'cases/plus/cover.webp', ratio: DESKTOP, thumb: 'cases/plus/thumb.webp', focus: '50% 56%', zoom: 1.4 },
+    cover: { src: inEnglish('plus', 'cover'), ratio: DESKTOP, thumb: inEnglish('plus', 'thumb'), focus: '50% 56%', zoom: 1.4 },
   },
   // A remaster of my 2021 jQuery landing page (D:\claude\remasters\cement): the same
   // design, new code. Shots from the remaster's case/ folder, numbers from its README.
@@ -102,7 +108,7 @@ export const CASE_FACTS = [
     url: { uk: 'https://mokusm.github.io/gnome-treasury/', en: 'https://mokusm.github.io/gnome-treasury/?lang=en' },
     code: 'https://github.com/MokusM/gnome-treasury',
     before: 'https://chest-chi.vercel.app/',
-    cover: { src: 'cases/chest/cover.webp', ratio: WIDE, thumb: 'cases/chest/thumb.webp', focus: '35% 45%' },
+    cover: { src: inEnglish('chest', 'cover'), ratio: WIDE, thumb: inEnglish('chest', 'thumb'), focus: '35% 45%' },
   },
   // The browser game from github.com/MokusM/arcade-shooter. Stills and the fight video
   // are taken from the live game with a bot playing it (desktop 1600 × 900, phone
@@ -122,7 +128,8 @@ const inLanguage = (link) => (link && typeof link === 'object' ? link[LANG] : li
 
 export const CASES = CASE_FACTS.map((facts) => {
   const { coverAlt, ...text } = TEXT.CASES[facts.slug]
-  return { ...facts, url: inLanguage(facts.url), ...text, cover: { ...facts.cover, alt: coverAlt } }
+  const cover = { ...facts.cover, src: inLanguage(facts.cover.src), thumb: inLanguage(facts.cover.thumb), alt: coverAlt }
+  return { ...facts, url: inLanguage(facts.url), ...text, cover }
 })
 
 // Earlier work, one line under the list: year, name, a link to the original page.
