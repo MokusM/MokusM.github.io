@@ -164,7 +164,7 @@ export const CASES = {
         list: [
           'The animator exported the files in Spine 4.1, the runtime is 4.2. All 12 animations were run frame by frame in both runtime versions — the motion matches',
           'Two layouts from the design, 1932 × 940 and 780 × 1416. Turning the phone switches them on the fly, even in the middle of a bonus, and each layout loads only its own images',
-          'The math is separate from the graphics. A seeded generator repeats the same series, and a simulation of 3 million spins gives an RTP of ≈ 98.2% (generous on purpose for a demo), a win every 1.9 spins and free spins every 47',
+          'The math is separate from the graphics. A seeded generator repeats the same series, and a full enumeration of every reel position gives an exact RTP of 98.1% (generous on purpose for a demo), checked by tests, with a win every 1.9 spins and free spins every 47',
           'The panel, the modals and the bonus buy dialog are taken from the design and checked by overlaying',
           'Sound without a single file: the reels spinning up, the knock of each one stopping, the Big Win fanfare — all Web Audio',
           'For people who turn animations off the spin is shorter, without blur and bounce',
