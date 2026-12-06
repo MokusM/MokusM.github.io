@@ -417,6 +417,8 @@ function render(rawP) {
     const pe = f > 0.99 ? 'auto' : 'none'
     if (finalEl.value.style.pointerEvents !== pe) {
       finalEl.value.style.pointerEvents = pe
+      // while it is still see-through, the title card stays out of the Tab order too
+      finalEl.value.inert = pe === 'none'
       ui.toneTick++
     }
   }
