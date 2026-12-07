@@ -3,7 +3,7 @@
 export default {
   nav: {
     home: 'MOISEIEV — back to top',
-    cases: 'Cases',
+    cases: 'Work',
     skills: 'Skills',
     contact: 'Contact',
     write: 'Let’s talk',
@@ -23,8 +23,8 @@ export default {
     text: 'Websites and interfaces with animation. Building them since&nbsp;2016.',
     skip: 'Skip the prologue',
     chapters: [
-      { title: 'Sketch', text: 'First, a pencil and a clean sheet.' },
-      { title: 'Design', text: 'The same screen in Figma, to the pixel.' },
+      { title: 'Sketch', text: 'First, a pencil and a blank sheet.' },
+      { title: 'Design', text: 'The same screen in Figma, down to the pixel.' },
       { title: 'Code', text: 'The design becomes a Vue component.' },
       { title: 'Live', text: 'The page you are scrolling now.' },
     ],
@@ -32,17 +32,17 @@ export default {
 
   hero: {
     scene: 'Scene 04 — the live page',
-    title: 'The hard parts<br />are <em>mine</em>',
+    title: 'Leave the hard parts<br />to <em>me</em>',
     lead:
       'Complex pages and animation are what I&nbsp;love most. A&nbsp;front-end developer since&nbsp;2016: ' +
       'landing pages, promo sites, online stores and interfaces with Vue&nbsp;3 and&nbsp;Nuxt.',
-    cases: 'See the cases',
+    cases: 'See my work',
     discuss: 'Discuss a project',
     take: 'Take 1',
-    soon: 'Shooting soon',
+    soon: 'Coming soon',
   },
   code: {
-    title: ['The hard parts<br />', 'are mine'],
+    title: ['Leave the hard parts<br />', 'to me'],
     lead: [
       'Complex pages and animation are what I love most.',
       'A front-end developer since 2016: landing pages, promo',
@@ -68,7 +68,7 @@ export default {
       body: 'Text and buttons',
       lead: 'Text',
       actions: 'Buttons',
-      cases: 'Cases · 3 cards',
+      cases: 'Work · 3 cards',
     },
   },
 
@@ -76,14 +76,14 @@ export default {
     scene: 'Genres',
     title: 'What I do',
     intro: 'I love complex layouts and animation most, but I&nbsp;build every part a&nbsp;website is made of.',
-    count: (n) => `${n} ${n === 1 ? 'case' : 'cases'}`,
+    count: (n) => `${n} ${n === 1 ? 'project' : 'projects'}`,
   },
 
   cases: {
-    scene: 'Cases',
+    scene: 'Work',
     title: 'What I have built',
     intro: 'Over 60 finished projects since&nbsp;2016. Here are the ones I&nbsp;am most proud of.',
-    case: 'Case',
+    case: 'Project',
     archive: 'Early work',
   },
 
@@ -93,7 +93,7 @@ export default {
   },
 
   casePage: {
-    all: '← All cases',
+    all: '← All work',
     next: 'Next →',
     client: 'Client',
     year: 'Year',
@@ -103,7 +103,7 @@ export default {
     code: 'Code',
     original: 'Original',
     open: 'Open ↗',
-    nextCase: 'Next case',
+    nextCase: 'Next project',
     play: 'Play',
     pause: 'Pause',
   },
@@ -115,7 +115,7 @@ export default {
     skills: 'Skills',
     crew: 'Crew',
     cutLabel: 'To be continued',
-    cutLine: 'The next clean sheet is yours.',
+    cutLine: 'The next blank page is yours.',
     contact: 'Contact',
     title: 'Let’s discuss your project',
     noPhone: 'Placeholder: no number yet',

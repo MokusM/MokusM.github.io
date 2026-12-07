@@ -6,7 +6,7 @@ export const ROLE = 'front-end developer'
 
 export const ABOUT =
   'I have been building websites since 2016: landing pages and promo sites, online stores, tablet presentations, admin panels, emails. ' +
-  'I love complex layouts and animation most. In my team I trained layout developers and helped with technical questions.'
+  'I love complex layouts and animation most. On my team I mentored junior HTML/CSS developers and helped with technical questions.'
 
 export const FACTS = [
   { value: '2016', label: 'the year I started', count: { from: 2000, to: 2016 } },
@@ -15,22 +15,22 @@ export const FACTS = [
 
 export const EXPERIENCE = [
   {
-    years: '2023 — now',
-    role: 'Frontend Developer',
+    years: '2023 – present',
+    role: 'Front-End Developer',
     place: 'project under NDA',
-    text: 'Promo sites and landing pages on Vue 3: interactive blocks, animation, loading speed.',
+    text: 'Promo sites and landing pages in Vue 3: interactive blocks, animation, loading speed.',
   },
   {
-    years: '2020 — 2023',
-    role: 'Frontend Developer',
+    years: '2020 – 2023',
+    role: 'Front-End Developer',
     place: 'InchKiev',
-    text: 'SPA presentations for tablets on Vue: a lot of GSAP animation, several interface languages. I led projects from the design to the delivery.',
+    text: 'SPA presentations for tablets in Vue: a lot of GSAP animation, several interface languages. I led projects from design to delivery.',
   },
   {
-    years: '2016 — 2020',
+    years: '2016 – 2020',
     role: 'HTML/CSS Developer',
     place: 'SlicePlanet',
-    text: 'Landing pages with animation, online stores, business card sites, admin panels on Vue, emails. Fixes in WordPress, Bitrix and MODX.',
+    text: 'Landing pages with animation, online stores, brochure sites, admin panels in Vue, emails. Fixes in WordPress, Bitrix and MODX.',
   },
 ]
 
@@ -45,13 +45,13 @@ export const SKILLS = [
 
 export const CREW = [
   { role: 'Direction and code', name: 'Mykola Moiseiev' },
-  { role: 'Frames', name: 'Higgsfield', note: 'from my storyboard' },
+  { role: 'Imagery', name: 'Higgsfield', note: 'from my storyboard' },
   { role: 'Assistant', name: 'Claude Code' },
   { role: 'Typefaces', name: 'Spectral · Jost' },
 ]
 
 export const CREW_NOTE =
-  'AI here is the film crew: the frames and the rough work. The decisions, the taste and the check of every frame are mine.'
+  'AI here is the film crew: the imagery and the rough work. The decisions, the taste and the final check on every frame are mine.'
 
 export const LINK_LABELS = {
   github: 'GitHub',

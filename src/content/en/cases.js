@@ -17,7 +17,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'The task',
-        text: 'A portfolio that is a case in itself. Instead of saying “I can do complex animation”, it shows the path of a page from a pencil sketch to a phone in a hand, made with the same techniques I use for clients.',
+        text: 'A portfolio that is a case study in itself. Instead of saying “I can do complex animation”, it shows the path of a page from a pencil sketch to a phone in a hand, made with the same techniques I use for clients.',
       },
       { kind: 'media', items: [media('portfolio/en', 'sketch', 'Scene 01: a sketch of the page on a sheet, the laptop on its lock screen, the phone off')] },
       {
@@ -28,7 +28,7 @@ export const CASES = {
           'A real page on the screens. The laptop and the phone in the photo run the same component as the site, pinned to the four corners of the glass with matrix3d',
           'The zoom changes the perspective, not the scale. The corners of the screen travel to the corners of the window, and at the end the screen matches the window pixel for pixel, so the switch to the real page is invisible',
           'A shader draws the sketch. A script compares two frames that differ only in the pencil and records, for every pixel of a stroke, when it should appear',
-          'The hand with the phone is 30 frames on canvas, played by scroll. The site moves on the phone screen along corners tracked in every frame',
+          'The hand with the phone is 30 frames on canvas, scrubbed by scroll. The site moves on the phone screen along corners tracked in every frame',
           'The light of the screen on the keyboard is made in CSS and depends on what is on the screen right now',
           'On a phone the camera frames one object at a time and zooms into the phone in the hand. People who turn animations off get a calm version',
         ],
@@ -42,13 +42,13 @@ export const CASES = {
       },
       {
         kind: 'text',
-        title: 'Frames and AI',
-        text: 'The desk was shot without a camera: these are Higgsfield frames made from my storyboard. AI here is the film crew, not the director.',
+        title: 'Imagery and AI',
+        text: 'The desk was shot without a camera: these are Higgsfield images made from my storyboard. AI here is the film crew, not the director.',
         list: [
           'Every next frame is an edit of the previous one. Outside the changed area the frames match pixel for pixel, and this was checked with numbers, not by eye',
-          'The first model gave a polished stock photo: a straight angle, a clean desk. Its frames were rejected for a model that keeps texture and mess',
+          'The first model gave a polished stock photo: a straight angle, a clean desk. Its frames were rejected in favor of a model that keeps texture and mess',
           'Everything that could be done in code was done in code: drawing the sketch, the content of the screens, their light. The final cut has five generated frames and one five-second video',
-          'Claude Code was my assistant in the code. What to keep and what to throw away, I decided',
+          'Claude Code was my assistant in the code. I decided what to keep and what to throw away',
         ],
       },
       {
@@ -65,23 +65,23 @@ export const CASES = {
   'ukrainian-food': {
     title: 'Zastillia',
     summary:
-      'A promo page for Ukrainian food: six dishes on a round table you can spin, and a page that recolours itself for each dish. Below it, the story of six regions with an embroidered map.',
+      'A promo page for Ukrainian food: six dishes on a round table you can spin, and a page that recolors itself for each dish. Below it, the story of six regions with an embroidered map.',
     type: 'Promo page',
     client: '',
     year: '2026',
-    role: 'Idea, frames, code',
+    role: 'Concept, imagery, code',
     coverAlt: 'First screen: “Borscht” in huge Cyrillic letters, a bowl of borscht on an embroidered tablecloth, with pampushky buns, garlic and beetroot around it',
     blocks: [
       {
         kind: 'text',
         title: 'The task',
-        text: 'A concept with no client: a promo page for Ukrainian food where the page itself behaves like a festive feast, a zastillia. The first screen is a round table with six dishes that you can spin; below it comes a short story: which region each dish is from and in what order they are served.',
+        text: 'A concept with no client: a promo page for Ukrainian food where the page itself behaves like a festive table, a zastillia. The first screen is a round table with six dishes that you can spin; below it comes a short story: which region each dish is from and in what order they are served.',
       },
       {
         kind: 'media',
         items: [
           {
-            ...media('ukrainian-food', 'hero-pancakes', 'The first screen on deruny, potato pancakes: the background has turned amber and the title dark, with potatoes, onion and cracklings around'),
+            ...media('ukrainian-food', 'hero-pancakes', 'The first screen showing deruny (potato pancakes): the background has turned amber and the title dark, with potatoes, onion and cracklings around'),
             caption: 'Same scene, another dish',
           },
         ],
@@ -89,14 +89,14 @@ export const CASES = {
       {
         kind: 'text',
         title: 'How it works',
-        text: 'The photos of the dishes, the table and the ingredients are Higgsfield frames; everything that moves is code. The table is a single photo from above: its tilt and rotation come from CSS and GSAP.',
+        text: 'The photos of the dishes, the table and the ingredients are Higgsfield images; everything that moves is code. The table is a single photo from above: its tilt and rotation come from CSS and GSAP.',
         list: [
           'The plates are separate cut-out photos. Their positions are calculated with the same perspective as the table’s CSS tilt, so they sit exactly on the tablecloth, and the far ones are smaller and darker',
-          'The table is dragged with a mouse or a finger, with inertia, turned with the arrow keys, and every 6 s it turns to the next dish on its own',
-          'Changing the dish recolours the whole page: the background, the text, the particles and the embroidery threads',
+          'The table is dragged with a mouse or a finger, with inertia, turned with the on-screen arrows or the keyboard, and every 6 s it turns to the next dish on its own',
+          'Changing the dish recolors the whole page: the background, the text, the particles and the embroidery threads',
           'The ingredients are four layers that shift with the cursor. The old ones fly away and the new ones fly in from beyond the edge of the screen, large and blurred at first, as if passing close to the camera',
           'Poppy seeds, salt and crumbs are particles on a canvas: they gather around the dish but never settle on the front plate',
-          'The ribbon at the bottom is an SVG embroidered in cross-stitch. For each dish it is re-stitched in threads of that dish’s colour',
+          'The ribbon at the bottom is an SVG embroidered in cross-stitch. For each dish it is re-stitched in threads of that dish’s color',
         ],
       },
       {
@@ -109,9 +109,9 @@ export const CASES = {
       {
         kind: 'text',
         title: 'The story',
-        text: 'Below the first screen there are six sections, one for each dish and its region. When a section reaches the middle of the screen, the page smoothly recolours, and the table up top, off screen, turns to the same dish: the dish you have just read about is waiting at the top.',
+        text: 'Below the first screen there are six sections, one for each dish and its region. When a section reaches the middle of the screen, the page smoothly recolors, and the table up top, off screen, turns to the same dish: the dish you have just read about is waiting at the top.',
         list: [
-          'The “Feast map” is embroidered from the region borders of OpenStreetMap: each dish in a thread of its own colour on its own region, kutia all over the map. The map stitches itself row by row, hovering highlights a region, a click leads to its section',
+          'The “Feast map” is embroidered from the region borders of OpenStreetMap: each dish in a thread of its own color on its own region, kutia all over the map. The map stitches itself row by row, hovering highlights a region, a click leads to its section',
           'A section’s title takes the full width: a canvas measures its length as soon as the font loads',
           'The sections alternate as mirror images, and the three ingredients of each dish float past the plate as you scroll',
         ],
@@ -123,13 +123,13 @@ export const CASES = {
       {
         kind: 'text',
         title: 'First load',
-        text: 'The preloader is a star of 113 cross-stitches: it is embroidered from the centre outwards as the table, the dishes, the ingredients and the fonts load. Then the motif zooms in and fades, and the first screen assembles in 2.5 s: the table rises and turns to the dish, the plates land on the tablecloth one by one, the title grows out of a line, the ingredients fly in. The first render of the scene takes the browser about a second, and it used to fall right on the table’s rotation, so the entrance stuttered. Now the scene is rendered while still under the preloader, while the finished motif barely “breathes”.',
+        text: 'The preloader is a star of 113 cross-stitches: it is embroidered from the center outwards as the table, the dishes, the ingredients and the fonts load. Then the motif zooms in and fades, and the first screen assembles in 2.5 s: the table rises and turns to the dish, the plates land on the tablecloth one by one, the title grows out of a line, the ingredients fly in. The first render of the scene takes the browser about a second, and it used to fall right on the table’s rotation, so the entrance stuttered. Now the scene is rendered while still under the preloader, while the finished motif barely “breathes”.',
       },
       {
         kind: 'media',
         items: [
           media('ukrainian-food', 'entrance-1', 'Preloader: the cross-stitch star is complete, the name “Zastillia” below it'),
-          media('ukrainian-food', 'entrance-2', 'Entrance: the table with borscht rises on a coloured spot'),
+          media('ukrainian-food', 'entrance-2', 'Entrance: the table with borscht rises on a colored spot'),
           media('ukrainian-food', 'entrance-3', 'Entrance: the plates land on the tablecloth, “Borscht” grows out of a line'),
         ],
       },
@@ -154,7 +154,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'The task',
-        text: 'A demo of a slot that I built from a Figma design with two layouts and 12 Spine animations by the animator. It plays for FUN, with no real money. The goal: on any screen the game looks and moves the way the designer and the animator meant, with real, tested math under the picture.',
+        text: 'A demo of a slot that I built from a Figma design with two layouts and 12 Spine animations by the animator. It uses FUN play money — no real money. The goal: on any screen the game looks and moves the way the designer and the animator meant, with real, tested math under the picture.',
       },
       { kind: 'media', items: [media('crypto-chain', 'win', 'A win: wild symbols on three reels, the rest of the field dimmed, the counter shows 85,967 FUN')] },
       {
@@ -180,13 +180,13 @@ export const CASES = {
     type: 'Interface',
     client: '',
     year: '2021 · remaster 2026',
-    role: 'Layout, interface logic',
+    role: 'HTML/CSS, interface logic',
     coverAlt: 'PLUS home page: a large “Currency exchange” heading and a BTC → ETH calculator with a yellow “Exchange” button',
     blocks: [
       {
         kind: 'text',
         title: 'The task',
-        text: 'My 2021 jQuery interface was only a picture: the amounts did not calculate, the select had eight identical “BTC” items, and the language and theme switches did nothing. The design stayed the same, and everything that should work now works.',
+        text: 'My 2021 jQuery interface was just a mockup: nothing was calculated, the dropdown had eight identical “BTC” items, and the language and theme switches did nothing. The design stayed the same, and everything that should work now works.',
       },
       { kind: 'media', items: [media('plus/en', 'step-2', 'Step 2: a deposit address with a QR code, a “Copy” button, the order number and the list of steps on the right')] },
       {
@@ -194,10 +194,10 @@ export const CASES = {
         title: 'What I did',
         text: 'Four HTML copies with the same header and footer became components, and the texts became constants for each language.',
         list: [
-          'The calculator counts live in both directions, “swap” switches the currencies, the rate is shown in the order details',
+          'The calculator calculates live in both directions, “swap” switches the currencies, the rate is shown in the order details',
           'A custom select instead of bootstrap-select: it opens upward when there is little room below and works with arrows, Enter and Esc',
           'What you typed is kept between the steps in localStorage: going back or reloading loses nothing',
-          'Ukrainian, English and Polish. The design had no light theme: the colours moved to CSS variables, and the theme turns on before the first frame, so the page does not blink',
+          'Ukrainian, English and Polish. The design had no light theme: the colors moved to CSS variables, and the theme turns on before the first frame, so there is no flash of the wrong theme',
           'The QR code is made from the address, “Copy” works through the Clipboard API',
         ],
       },
@@ -223,7 +223,7 @@ export const CASES = {
     type: 'Landing page',
     client: '',
     year: '2021 · remaster 2026',
-    role: 'Layout, animation',
+    role: 'HTML/CSS, animation',
     coverAlt: 'First screen: a 3D M3 OPT logo and a trowel with cement',
     blocks: [
       {
@@ -263,7 +263,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'The task',
-        text: 'A 2022 test task: open a chest on a 3 × 3 field. In the original the opening was five PNG frames of 200 ms, and every second try was a win. Here every opening has to be a small scene, and the game has to be fair and without a money theme.',
+        text: 'A 2022 test task: open a chest on a 3 × 3 field. In the original the opening was five PNG frames at 200 ms each, and every other try was a win. Here every opening has to be a small scene, and the game has to be fair and without a money theme.',
       },
       {
         kind: 'media',
@@ -327,7 +327,7 @@ export const CASES = {
       {
         kind: 'text',
         title: 'What I did',
-        text: 'The scene is in the style of old sci-fi models: dark space, hard side light, film grain. The heavy parts — particles, light and sound — are made in code.',
+        text: 'The scene is styled after the miniature models of old sci-fi films: dark space, hard side light, film grain. The heavy parts — particles, light and sound — are made in code.',
         list: [
           'Particle explosions: sparks, debris, dust and a shock wave. A hit makes the boss flash and shake, the camera shakes, and a damaged boss smokes',
           'Glowing tracers with trails; the boss’s red “eye” swells while it gets ready to shoot',
@@ -341,7 +341,7 @@ export const CASES = {
         kind: 'media',
         items: [
           media('arcade-shooter', 'screen', 'Level 1: an asteroid breaks into debris, six more in the frame', WIDE),
-          { ...media('arcade-shooter', 'xray', 'X-ray mode: collision circles around the boss and a box around the ship, a panel with FPS and the particle count', WIDE), caption: 'X-ray: collision areas' },
+          { ...media('arcade-shooter', 'xray', 'X-ray mode: collision circles around the boss and a box around the ship, a panel with FPS and the particle count', WIDE), caption: 'X-ray: hitboxes' },
         ],
       },
       {

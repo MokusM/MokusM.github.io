@@ -20,13 +20,13 @@ export const FACTS = [
 export const EXPERIENCE = [
   {
     years: '2023 — тепер',
-    role: 'Frontend Developer',
+    role: 'Front-End Developer',
     place: 'проєкт під NDA',
     text: 'Промо-сайти й лендинги на Vue 3: інтерактивні блоки, анімації, швидкість завантаження.',
   },
   {
     years: '2020 — 2023',
-    role: 'Frontend Developer',
+    role: 'Front-End Developer',
     place: 'InchKiev',
     text: 'SPA-презентації для планшетів на Vue: багато анімацій на GSAP, кілька мов інтерфейсу. Вів проєкти від макета до здачі.',
   },
