@@ -3,12 +3,8 @@
 //
 //   key — the same word as `genre` of a case (content/cases.js): a genre that has cases
 //         shows how many and links to the list
-import { LANG } from './lang.js'
-import * as uk from './uk/genres.js'
-import * as en from './en/genres.js'
+import { genres as TEXT } from './text.js'
 
 export const GENRE_KEYS = ['promo', 'spa', 'canvas']
-
-const TEXT = { uk, en }[LANG]
 
 export const GENRES = GENRE_KEYS.map((key) => ({ key, ...TEXT.GENRES[key] }))

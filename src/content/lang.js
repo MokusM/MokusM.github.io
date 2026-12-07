@@ -1,7 +1,7 @@
 // The language of the page. Each HTML entry sets its own <html lang>: index.html is
 // Ukrainian, en/index.html English (docs/roadmap.md, «Дві мови»). Everything a visitor
-// reads lives in content/uk and content/en, key for key; the files next to this one pick
-// the language and add what both share (links, pictures, stack).
+// reads lives in content/uk and content/en, key for key; text.js loads only the page's
+// language, and the files next to this one add what both share (links, pictures, stack).
 // Outside a browser (scripts/check-languages.mjs) it is Ukrainian.
 export const LANG = typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'uk'
 

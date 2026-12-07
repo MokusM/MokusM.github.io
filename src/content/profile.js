@@ -4,10 +4,7 @@
 // are in uk/profile.js and en/profile.js (docs/roadmap.md, «Дві мови»); the contacts here
 // are the same in both languages.
 import { LANG } from './lang.js'
-import * as uk from './uk/profile.js'
-import * as en from './en/profile.js'
-
-const TEXT = { uk, en }[LANG]
+import { profile as TEXT } from './text.js'
 
 export const { NAME, ROLE, ABOUT, FACTS, EXPERIENCE, SKILLS, CREW, CREW_NOTE } = TEXT
 

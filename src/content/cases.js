@@ -34,8 +34,7 @@
 // seconds goes first.
 import { LANG } from './lang.js'
 import { DESKTOP, WIDE } from './media.js'
-import * as uk from './uk/cases.js'
-import * as en from './en/cases.js'
+import { cases as TEXT } from './text.js'
 
 // a cover with the site's words in it: the English page shows its copy from <slug>/en/
 function inEnglish(slug, name) {
@@ -120,7 +119,6 @@ export const CASE_FACTS = [
   },
 ]
 
-const TEXT = { uk, en }[LANG]
 const inLanguage = (link) => (link && typeof link === 'object' ? link[LANG] : link)
 
 export const CASES = CASE_FACTS.map((facts) => {

@@ -60,6 +60,31 @@ const preloadK1 = () => ({
   },
 })
 
+// Each page loads the texts of its own language only, as a chunk of their own
+// (src/content/text.js). The app asks for them once it starts; a modulepreload link in the
+// page's head fetches them along with the app, so they do not wait for it.
+const preloadTexts = () => ({
+  name: 'preload-texts',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, { bundle }) {
+      if (!bundle) return html
+      const lang = /<html lang="en"/.test(html) ? 'en' : 'uk'
+      const chunk = Object.values(bundle).find(
+        (c) => c.type === 'chunk' && c.facadeModuleId?.endsWith(`/src/content/${lang}/index.js`),
+      )
+      if (!chunk) return html
+      return [
+        {
+          tag: 'link',
+          attrs: { rel: 'modulepreload', crossorigin: true, href: BASE + chunk.fileName },
+          injectTo: 'head',
+        },
+      ]
+    },
+  },
+})
+
 // Vite 4 on purpose: the last major that still runs on Node 16; the same config builds on
 // newer Node too (GitHub Actions uses Node 22). Vite 7 and 8 need Node 20.19 or newer.
 // Two pages of the same app: index.html is Ukrainian, en/index.html English; each sets its
@@ -67,14 +92,23 @@ const preloadK1 = () => ({
 // not './': the English page lives one folder down, and the pictures, frames and the PDF
 // are addressed from the root on both pages.
 export default defineConfig({
-  plugins: [vue(), resumePages(), preloadK1()],
+  plugins: [vue(), resumePages(), preloadK1(), preloadTexts()],
   base: BASE,
   server: { port: 5173, strictPort: true },
   build: {
+    // the texts of the page's language come in with an await at the top level
+    // (src/content/text.js): browsers that have it; the styles keep Vite 4's own targets
+    target: ['es2022', 'chrome89', 'edge89', 'firefox89', 'safari15'],
+    cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'],
     rollupOptions: {
       input: {
         main: page('./index.html'),
         en: page('./en/index.html'),
+      },
+      // The texts import the helpers for pictures (src/content/media.js). Inside the app's
+      // chunk they would import the chunk that is waiting for them, and neither would start.
+      output: {
+        manualChunks: (id) => (id.endsWith('/src/content/media.js') ? 'media' : undefined),
       },
     },
   },
