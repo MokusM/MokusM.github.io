@@ -23,7 +23,7 @@ defineProps({
 // the strip at the bottom: the first three cases
 const HERO_CASES = CASES.slice(0, 3)
 const base = import.meta.env.BASE_URL
-const cap = (c, i) => (c.placeholder ? `${t.cases.case} ${caseNumber(i)} · ${c.type}` : `${caseNumber(i)} · ${c.title}`)
+const cap = (c, i) => `${caseNumber(i)} · ${c.title}`
 
 function open(e, slug) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
@@ -71,16 +71,7 @@ function open(e, slug) {
       <li v-for="(c, i) in HERO_CASES" :key="c.slug" class="hero__case">
         <a class="hero__case-link" :href="caseHref(c.slug)" @click="open($event, c.slug)">
           <span class="hero__case-cap">{{ cap(c, i) }}</span>
-          <!-- a case without a cover is not shot yet: a slate instead of a still -->
-          <span v-if="!c.cover.src" class="hero__case-img hero__slate">
-            <span class="hero__slate-row">
-              <span>{{ t.cases.case }} {{ caseNumber(i) }}</span><span>{{ t.hero.take }}</span>
-            </span>
-            <span class="hero__slate-title">{{ t.hero.soon }}</span>
-            <span class="hero__slate-row"><span>{{ c.stack.join(' · ') }}</span></span>
-          </span>
           <span
-            v-else
             class="hero__case-img"
             :style="{
               backgroundImage: `url(${base}${c.cover.thumb || c.cover.src})`,
@@ -380,30 +371,6 @@ function open(e, slug) {
   filter: none;
 }
 
-/* a slate: what will be shot here */
-.hero__slate {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.9cqi 1.1cqi;
-  background: rgba(7, 6, 5, 0.72);
-  font: 400 max(10px, 0.66cqi) / 1 var(--credits);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-.hero__slate-row {
-  display: flex;
-  justify-content: space-between;
-  opacity: 0.6;
-}
-
-.hero__slate-title {
-  font: italic 200 max(18px, 1.9cqi) / 1 var(--serif-display);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 /* the bottom letterbox bar, timecode and credits: CreditsBar.vue */
 
 /* ── narrow screens (the phone) ── */
@@ -469,15 +436,6 @@ function open(e, slug) {
   .hero__case-cap {
     font-size: 11px;
     letter-spacing: 0.22em;
-  }
-
-  .hero__slate {
-    padding: 10px;
-    font-size: 10px;
-  }
-
-  .hero__slate-title {
-    font-size: 18px;
   }
 }
 

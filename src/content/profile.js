@@ -13,7 +13,6 @@ export const { NAME, ROLE, ABOUT, FACTS, EXPERIENCE, SKILLS, CREW, CREW_NOTE } =
 
 export const EMAIL = 'moiseievmukola@gmail.com'
 
-// An entry without `href` is shown dimmed and is not a link.
 export const PHONE = { text: '+38 063 152 22 67', href: 'tel:+380631522267' }
 
 // The resume in the page's language, printed from resume/index.html and resume/en.html

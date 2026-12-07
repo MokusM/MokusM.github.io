@@ -15,7 +15,6 @@
 //                of it that wide strip shows (CSS background-position), `zoom` — how
 //                much closer than "the cover fills the strip" (1.5 = a detail); src and thumb
 //                are { uk, en } when the shot has the site's words in it (media.js)
-//   placeholder — true for a case still to be written: the first screen shows "скоро"
 // And what the case says — title, summary, type, client, year, role, the cover's alt
 // text and the body — in uk/cases.js and en/cases.js, under the same slug. A new case
 // gets all three; scripts/check-languages.mjs stops the build if one is missing.

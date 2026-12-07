@@ -38,8 +38,6 @@ export default {
       'landing pages, promo sites, online stores and interfaces with Vue&nbsp;3 and&nbsp;Nuxt.',
     cases: 'See my work',
     discuss: 'Discuss a project',
-    take: 'Take 1',
-    soon: 'Coming soon',
   },
   code: {
     title: ['Leave the hard parts<br />', 'to me'],
@@ -118,7 +116,5 @@ export default {
     cutLine: 'The next blank page is yours.',
     contact: 'Contact',
     title: 'Let’s discuss your project',
-    noPhone: 'Placeholder: no number yet',
-    noLink: 'Placeholder: no link yet',
   },
 }

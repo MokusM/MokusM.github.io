@@ -131,15 +131,12 @@ function countUp() {
         <span class="rv-rise" style="--i: 1"><span>{{ t.credits.title }}</span></span>
       </h2>
       <a class="contact__mail line-link rv-up" style="--i: 5" :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>
-      <!-- an entry without `href` is a placeholder (profile.js): dimmed, not a link -->
       <p class="contact__phone rv-up" style="--i: 6">
-        <a v-if="PHONE.href" :href="PHONE.href">{{ PHONE.text }}</a>
-        <span v-else class="contact__stub" :title="t.credits.noPhone">{{ PHONE.text }}</span>
+        <a :href="PHONE.href">{{ PHONE.text }}</a>
       </p>
       <ul class="contact__links rv-up" style="--i: 7">
         <li v-for="l in LINKS" :key="l.label">
-          <a v-if="l.href" :href="l.href" target="_blank" rel="noopener"><RollText :text="l.label" /></a>
-          <span v-else class="contact__stub" :title="t.credits.noLink">{{ l.label }}</span>
+          <a :href="l.href" target="_blank" rel="noopener"><RollText :text="l.label" /></a>
         </li>
       </ul>
     </div>
@@ -514,12 +511,6 @@ function countUp() {
 
 .contact__phone a:hover {
   opacity: 1;
-}
-
-/* a placeholder, until the real number or link is added (profile.js) */
-.contact__stub {
-  opacity: 0.4;
-  cursor: default;
 }
 
 .contact__links {
