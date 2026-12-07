@@ -369,6 +369,9 @@ function render(rawP) {
   glow.value.style.opacity = lit * lerp(LOCK_LIGHT, 1, wake) * lerp(0.5, 1, screen.liveIn) * (1 - zoomT)
 
   scrims.value.style.opacity = 1 - zoomT
+  // gone after the zoom: the grain's flicker stops with it
+  const scrimsShown = zoomT < 1 ? '' : 'none'
+  if (scrims.value.style.display !== scrimsShown) scrims.value.style.display = scrimsShown
   if (props.reduced) {
     caps.intro = 1
     caps.chapters.fill(0)
@@ -573,8 +576,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- scrims and film grain fade out together during the zoom (1 − zoomT): the page on
-         the screen brings its own grain -->
+    <!-- scrims and film grain fade out together during the zoom (1 − zoomT) and are taken
+         out after it: the page on the screen brings its own grain -->
     <div ref="scrims" class="scene__scrims" aria-hidden="true">
       <div class="scrim scrim--top" />
       <div class="scrim scrim--bottom" />
