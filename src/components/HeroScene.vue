@@ -323,7 +323,9 @@ function render(rawP) {
     const mask = sketchMask(sketchT)
     k2.value.style.webkitMaskImage = mask
     k2.value.style.maskImage = mask
-    k2.value.style.opacity = 1
+    // hidden, not just masked, before the wipe starts: Chrome counts a masked image as
+    // painted, and the late K2 would become the page's LCP instead of the preloaded K1
+    k2.value.style.opacity = sketchT > 0 ? 1 : 0
   }
   const liveT = seg(p, T.live)
   if (p > 0.3) hand.load = true
@@ -588,11 +590,14 @@ onBeforeUnmount(() => {
     <div class="scene__captions">
       <div class="cap cap--intro" :style="{ opacity: caps.intro }">
         <p class="cap__n">{{ t.intro.scene }}</p>
-        <p class="cap__title">{{ t.intro.title }}</p>
+        <!-- the page's one h1: the title card's own heading is in copies on the screens
+             and in the scene's last page, all inert until the prologue ends -->
+        <h1 class="cap__title">{{ t.intro.title }}</h1>
         <p class="cap__text" v-html="t.intro.text" />
         <!-- on wide screens the bottom bar says this line (CreditsBar); here it would fall
-             on the white window sill. The calm version has no such cue and keeps it. -->
-        <p class="cap__hint" :class="{ 'is-kept': reduced }">{{ t.scroll }}{{ t.scrollMore }}</p>
+             on the white window sill. The calm version has no such cue and keeps it, without
+             the promise of a sketch turning into the page: there it is a still. -->
+        <p class="cap__hint" :class="{ 'is-kept': reduced }">{{ t.scroll }}{{ reduced ? '' : t.scrollMore }}</p>
       </div>
       <div
         v-for="(c, i) in CHAPTERS"
@@ -835,7 +840,8 @@ onBeforeUnmount(() => {
   }
 }
 
-.cap p {
+.cap p,
+.cap h1 {
   margin: 0;
 }
 

@@ -8,8 +8,9 @@ export const LANG = typeof document !== 'undefined' && document.documentElement.
 const ROOT = '/'
 
 // The switch in the nav leads to the other language. Its label is in that language, so
-// it is kept here and not in the texts of this one.
+// it is kept here and not in the texts of this one. The name starts with the label, so
+// voice control finds the link by what is written on it.
 export const OTHER = {
-  uk: { code: 'en', label: 'EN', name: 'English version', path: `${ROOT}en/` },
-  en: { code: 'uk', label: 'UA', name: 'Українська версія', path: ROOT },
+  uk: { code: 'en', label: 'EN', name: 'EN, English version', path: `${ROOT}en/` },
+  en: { code: 'uk', label: 'UA', name: 'UA, Українська версія', path: ROOT },
 }[LANG]

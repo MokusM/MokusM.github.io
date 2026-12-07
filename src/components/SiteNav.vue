@@ -139,4 +139,13 @@ a {
     display: none;
   }
 }
+
+/* a phone on its side is wide enough for the sections, but so short that the laptop's
+   lock-screen clock sits right under them; there it keeps the phone's two links too.
+   A media query, not the container: the copies on the screens must match the header. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-nav__section {
+    display: none;
+  }
+}
 </style>

@@ -1,6 +1,7 @@
 // Builds what the scene needs to draw the sketch stroke by stroke:
 //   public/frames/sketch/sheet.webp — the sheet area of K2 (colour)
-//   public/frames/sketch/order.png  — when each pixel appears, 0 (first) .. 255 (last)
+//   public/frames/sketch/order.webp — when each pixel appears, 0 (first) .. 255 (last);
+//                                     grey in lossless WebP, the shader reads exact values
 // K1 and K2 differ only by the pencil lines, so the K1 -> K2 difference is the drawing.
 // Order: faint construction lines first, then the outlines row by row from the top,
 // each row left to right like a hand; the lighter hatching inside boxes comes just
@@ -96,14 +97,17 @@ for (let y = 0; y < H; y++) {
   }
 }
 
-function writeGrayPng(buf, file) {
-  const pgm = file.replace(/\.png$/i, '.pgm')
+function writeGray(buf, file, encode = []) {
+  const pgm = file.replace(/\.(png|webp)$/i, '.pgm')
   writeFileSync(pgm, Buffer.concat([Buffer.from(`P5\n${W} ${H}\n255\n`), buf]))
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', pgm, file])
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', pgm, ...encode, file])
   return pgm
 }
 
-unlinkSync(writeGrayPng(order, `${OUT}/order.png`))
+// bgra, not the encoder's default yuv420p: that one would rescale the grey to video range
+unlinkSync(
+  writeGray(order, `${OUT}/order.webp`, ['-pix_fmt', 'bgra', '-c:v', 'libwebp', '-lossless', '1', '-compression_level', '6']),
+)
 
 execFileSync('ffmpeg', [
   '-v', 'error', '-y', '-i', K2,
@@ -115,7 +119,7 @@ if (debugFile) {
   // order as a heat strip: black = first, white = last, only where there is pencil
   const vis = Buffer.alloc(W * H)
   for (let i = 0; i < W * H; i++) vis[i] = diff[i] < FAINT ? 0 : 40 + Math.round((order[i] / 255) * 215)
-  unlinkSync(writeGrayPng(vis, debugFile))
+  unlinkSync(writeGray(vis, debugFile))
 }
 
-console.log(`${OUT}/order.png, ${OUT}/sheet.webp — ${W}x${H}`)
+console.log(`${OUT}/order.webp, ${OUT}/sheet.webp — ${W}x${H}`)

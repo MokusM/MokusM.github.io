@@ -66,6 +66,12 @@
       "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
       "runtimeArgs": ["D:\\claude\\ukrainian-food\\node_modules\\vite\\bin\\vite.js", "D:\\claude\\ukrainian-food", "--port", "5190"],
       "port": 5190
+    },
+    {
+      "name": "portfolio-preview",
+      "runtimeExecutable": "C:\\Users\\admin\\AppData\\Local\\nvm\\v24.13.1\\node.exe",
+      "runtimeArgs": ["D:\\claude\\portfolio\\node_modules\\vite\\bin\\vite.js", "preview", "D:\\claude\\portfolio", "--port", "4173", "--strictPort"],
+      "port": 4173
     }
   ]
 }

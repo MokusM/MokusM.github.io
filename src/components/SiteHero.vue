@@ -52,7 +52,7 @@ function open(e, slug) {
     <SiteNav class="hero__nav" :style="{ visibility: withNav ? 'visible' : 'hidden' }" />
     <div class="hero__main">
       <p class="hero__scene">{{ t.hero.scene }}</p>
-      <h1 class="hero__title" v-html="t.hero.title" />
+      <h2 class="hero__title" v-html="t.hero.title" />
       <div class="hero__body">
         <p class="hero__lead" v-html="t.hero.lead" />
         <div class="hero__actions">

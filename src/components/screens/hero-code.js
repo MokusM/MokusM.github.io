@@ -27,7 +27,7 @@ export const CODE_CHUNKS = [
   { key: 'bg', text: '<template>\n' },
   { key: 'grid', text: '  <section class="hero">\n' },
   { key: 'nav', text: '    <SiteNav />\n' },
-  { key: 'title', text: `    <h1 class="hero__title">\n${lines(t.code.title)}    </h1>\n` },
+  { key: 'title', text: `    <h2 class="hero__title">\n${lines(t.code.title)}    </h2>\n` },
   { key: 'lead', text: `    <p class="hero__lead">\n${lines(t.code.lead)}    </p>\n` },
   {
     key: 'actions',

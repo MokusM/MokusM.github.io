@@ -94,7 +94,7 @@ onMounted(async () => {
     gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
 
     const base = `${import.meta.env.BASE_URL}frames/sketch/`
-    const [sheet, order] = await Promise.all([load(base + 'sheet.webp'), load(base + 'order.png')])
+    const [sheet, order] = await Promise.all([load(base + 'sheet.webp'), load(base + 'order.webp')])
     if (!gl) return // unmounted while loading
     // keep the order values exactly as stored
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
