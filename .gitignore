@@ -11,3 +11,7 @@ docs/
 CLAUDE.md
 AGENTS.md
 .codex/
+frames/ad-service/
+frames/hotel/
+frames/ukrainian-food/
+/*.pdf

@@ -10,11 +10,9 @@
 // Needs Google Chrome and Node 22+ (built-in WebSocket); with nvm on this machine:
 //   C:\Users\admin\AppData\Local\nvm\v24.13.1\node.exe scripts/capture-og.mjs
 
-import { spawn } from 'node:child_process'
-import { writeFileSync, mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { newTab } from './chrome.mjs'
 
 const lang = process.argv[2] === 'en' ? 'en' : 'uk'
 const origin = process.argv[3] || 'http://localhost:5173'
@@ -35,34 +33,10 @@ const CSS = `
   .scene__skip { display: none !important; }
 `
 
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
-const PORT = 9334
-const profile = mkdtempSync(join(tmpdir(), 'capture-og-'))
-const chrome = spawn(CHROME, [
-  '--headless=new',
-  `--remote-debugging-port=${PORT}`,
-  `--user-data-dir=${profile}`,
-  '--hide-scrollbars',
-  '--no-first-run',
-  '--mute-audio',
-  'about:blank',
-])
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-async function target() {
-  for (let i = 0; i < 50; i++) {
-    try {
-      const list = await fetch(`http://127.0.0.1:${PORT}/json/list`).then((r) => r.json())
-      const page = list.find((t) => t.type === 'page')
-      if (page) return page.webSocketDebuggerUrl
-    } catch {}
-    await sleep(200)
-  }
-  throw new Error('Chrome did not start')
-}
-
-const ws = new WebSocket(await target())
+const tab = await newTab()
+const ws = new WebSocket(tab.ws)
 await new Promise((r) => ws.addEventListener('open', r, { once: true }))
 let seq = 0
 const pending = new Map()
@@ -108,9 +82,5 @@ try {
   console.log(OUT)
 } finally {
   ws.close()
-  chrome.kill()
-  await sleep(500)
-  try {
-    rmSync(profile, { recursive: true, force: true })
-  } catch {}
+  await tab.close()
 }

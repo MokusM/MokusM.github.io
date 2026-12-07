@@ -9,13 +9,14 @@
 // (Locomotive Scroll and the like) follow it too. The same position again (0,0,0) is
 // another shot 1.8 s later: a sequence of a game or an animation.
 // --eval runs in the page once it has loaded, before the first shot: a click, a key press.
+// Shot in a tab of the shared headless Chrome (scripts/chrome.mjs), so runs from several
+// sessions at once do not clash.
 // Needs Google Chrome and Node 22+ (built-in WebSocket); with nvm on this machine:
 //   C:\Users\admin\AppData\Local\nvm\v24.13.1\node.exe scripts/capture-site.mjs …
 
-import { spawn } from 'node:child_process'
-import { mkdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { newTab } from './chrome.mjs'
 
 const [url, out, ...rest] = process.argv.slice(2)
 if (!url || !out) {
@@ -34,34 +35,10 @@ const DESKTOP = opt('--desktop', '0,1,2')
 const MOBILE = opt('--mobile', '0,1,2')
 const EVAL = rest.includes('--eval') ? rest[rest.indexOf('--eval') + 1] : ''
 
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
-const PORT = 9333
-const profile = mkdtempSync(join(tmpdir(), 'capture-'))
-const chrome = spawn(CHROME, [
-  '--headless=new',
-  `--remote-debugging-port=${PORT}`,
-  `--user-data-dir=${profile}`,
-  '--hide-scrollbars',
-  '--no-first-run',
-  '--mute-audio',
-  'about:blank',
-])
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-async function target() {
-  for (let i = 0; i < 50; i++) {
-    try {
-      const list = await fetch(`http://127.0.0.1:${PORT}/json/list`).then((r) => r.json())
-      const page = list.find((t) => t.type === 'page')
-      if (page) return page.webSocketDebuggerUrl
-    } catch {}
-    await sleep(200)
-  }
-  throw new Error('Chrome did not start')
-}
-
-const ws = new WebSocket(await target())
+const tab = await newTab()
+const ws = new WebSocket(tab.ws)
 await new Promise((r) => ws.addEventListener('open', r, { once: true }))
 let seq = 0
 const pending = new Map()
@@ -152,9 +129,5 @@ try {
   await pass('mobile', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true }, MOBILE)
 } finally {
   ws.close()
-  chrome.kill()
-  await sleep(500)
-  try {
-    rmSync(profile, { recursive: true, force: true })
-  } catch {}
+  await tab.close()
 }
