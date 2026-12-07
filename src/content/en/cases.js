@@ -205,7 +205,7 @@ export const CASES = {
         kind: 'media',
         items: [
           media('plus/en', 'step-1', 'Step 1: amounts, wallet address, ID and checkboxes'),
-          media('plus/en', 'faq', 'Tabs “No limits”, “Fixed percentage”, “Anonymous” with a ring timer'),
+          media('plus/en', 'faq', 'Tabs “No limits”, “Fixed fee”, “Anonymous” with a ring timer'),
         ],
       },
       {
