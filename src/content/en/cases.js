@@ -251,7 +251,7 @@ export const CASES = {
     ],
   },
   chest: {
-    title: 'Gnome Treasury',
+    title: 'The Gnome’s Treasury',
     summary:
       'A PixiJS mini game: a treasure-keeper gnome gives you keys, a chest shakes, glows through the cracks and bursts with coins. One WebGL scene lit by a torch.',
     type: 'Canvas game',

@@ -30,7 +30,7 @@ export const EXPERIENCE = [
     years: '2016 – 2020',
     role: 'HTML/CSS Developer',
     place: 'SlicePlanet',
-    text: 'Landing pages with animation, online stores, brochure sites, admin panels in Vue, emails. Fixes in WordPress, Bitrix and MODX.',
+    text: 'Landing pages with animation, online stores, brochure sites, admin panels in Vue, emails. Fixes in WordPress and MODX.',
   },
 ]
 

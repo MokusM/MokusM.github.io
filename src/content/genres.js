@@ -7,7 +7,7 @@ import { LANG } from './lang.js'
 import * as uk from './uk/genres.js'
 import * as en from './en/genres.js'
 
-export const GENRE_KEYS = ['promo', 'shop', 'spa', 'canvas', 'email', 'support']
+export const GENRE_KEYS = ['promo', 'spa', 'canvas']
 
 const TEXT = { uk, en }[LANG]
 

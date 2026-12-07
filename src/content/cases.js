@@ -3,8 +3,8 @@
 //
 // A case is two halves. Here, shared by both languages:
 //   slug       — part of the link, latin letters and dashes: #/cases/plus
-//   genre      — the kind of work, a key from content/genres.js: promo, shop, spa, canvas,
-//                email, support; «Жанри» counts the cases of each
+//   genre      — the kind of work, a key from content/genres.js: promo, spa, canvas;
+//                «Жанри» counts the cases of each
 //   stack      — list of technologies, shown as plain text
 //   url        — live site, optional ('' hides the link); { uk, en } for a site that opens
 //                in the page's language by its link (?lang=en)
