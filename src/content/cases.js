@@ -62,7 +62,7 @@ export const CASE_FACTS = [
     slug: 'ukrainian-food',
     genre: 'promo',
     stack: ['Vue 3', 'GSAP ScrollTrigger', 'VueUse', 'Canvas', 'SVG', 'SCSS'],
-    url: 'https://mokusm.github.io/ukrainian-food/',
+    url: { uk: 'https://mokusm.github.io/ukrainian-food/', en: 'https://mokusm.github.io/ukrainian-food/?lang=en' },
     code: 'https://github.com/MokusM/ukrainian-food',
     cover: { src: 'cases/ukrainian-food/cover.webp', ratio: DESKTOP, thumb: 'cases/ukrainian-food/thumb.webp', focus: '50% 36%' },
   },
