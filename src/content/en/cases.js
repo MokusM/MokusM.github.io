@@ -1,7 +1,7 @@
 // What the cases say, in English, by slug: the pair of uk/cases.js, key for key. Simple
 // English on purpose: the same words can go into a reply to a client.
 // Draft translation of 06.12.2026 — the facts are the Ukrainian ones; check them.
-import { media, phones, WIDE } from '../media.js'
+import { media, phones, DESKTOP, WIDE } from '../media.js'
 
 export const CASES = {
   portfolio: {
@@ -81,7 +81,11 @@ export const CASES = {
         kind: 'media',
         items: [
           {
-            ...media('ukrainian-food', 'hero-pancakes', 'The first screen showing deruny (potato pancakes): the background has turned amber and the title dark, with potatoes, onion and cracklings around'),
+            src: 'cases/ukrainian-food/en/table.mp4',
+            kind: 'video',
+            poster: 'cases/ukrainian-food/en/table-poster.webp',
+            alt: 'The first screen: the table turns from varenyky to deruny and holubtsi, and the background, the title and the ingredients change with each dish; then the table is spun with the mouse to kutia',
+            ratio: DESKTOP,
             caption: 'Same scene, another dish',
           },
         ],
@@ -156,7 +160,18 @@ export const CASES = {
         title: 'The task',
         text: 'A demo of a slot that I built from a Figma design with two layouts and 12 Spine animations by the animator. It uses FUN play money — no real money. The goal: on any screen the game looks and moves the way the designer and the animator meant, with real, tested math under the picture.',
       },
-      { kind: 'media', items: [media('crypto-chain', 'win', 'A win: wild symbols on three reels, the rest of the field dimmed, the counter shows 85,967 FUN')] },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/crypto-chain/big-win.mp4',
+            kind: 'video',
+            poster: 'cases/crypto-chain/big-win-poster.webp',
+            alt: 'A spin: the reels speed up and stop one by one, wild symbols on three reels, the rest of the field dims, the counter adds up the win, then a Big Win of 1,055,000 FUN',
+            ratio: DESKTOP,
+          },
+        ],
+      },
       {
         kind: 'text',
         title: 'What was hard',

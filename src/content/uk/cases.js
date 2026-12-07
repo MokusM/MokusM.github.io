@@ -13,7 +13,7 @@
 //
 // A media item: see ../cases.js. The facts are from the README of each project; the texts
 // are drafts — check them.
-import { media, phones, WIDE } from '../media.js'
+import { media, phones, DESKTOP, WIDE } from '../media.js'
 
 export const CASES = {
   portfolio: {
@@ -93,7 +93,11 @@ export const CASES = {
         kind: 'media',
         items: [
           {
-            ...media('ukrainian-food', 'hero-pancakes', 'Перший екран на дерунах: тло стало бурштиновим, напис темним, довкола картопля, цибуля й шкварки'),
+            src: 'cases/ukrainian-food/table.mp4',
+            kind: 'video',
+            poster: 'cases/ukrainian-food/table-poster.webp',
+            alt: 'Перший екран: стіл повертається від вареників до дерунів і голубців, тло, напис та інгредієнти щоразу змінюються під страву; потім стіл прокручують мишею до куті',
+            ratio: DESKTOP,
             caption: 'Та сама сцена, інша страва',
           },
         ],
@@ -168,7 +172,18 @@ export const CASES = {
         title: 'Задача',
         text: 'Демо-версія слота, яку я зробив за макетом Figma на дві компоновки і 12 анімаціями Spine від аніматора. Гра у валюті FUN, без справжніх грошей. Мета — щоб на будь-якому екрані гра виглядала й рухалась так, як задумали дизайнер і аніматор, а під картинкою була справжня, перевірена математика.',
       },
-      { kind: 'media', items: [media('crypto-chain', 'win', 'Виграш: дикі символи на трьох барабанах, решта поля притухла, табло рахує 85 967 FUN')] },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/crypto-chain/big-win.mp4',
+            kind: 'video',
+            poster: 'cases/crypto-chain/big-win-poster.webp',
+            alt: 'Спін: барабани розганяються й по черзі зупиняються, дикі символи на трьох барабанах, решта поля притухає, табло рахує виграш, далі Big Win на 1 055 000 FUN',
+            ratio: DESKTOP,
+          },
+        ],
+      },
       {
         kind: 'text',
         title: 'Що було складним',

@@ -55,7 +55,10 @@ export const CASE_FACTS = [
   },
   // A promo concept of Ukrainian cuisine, its own repo (D:\claude\ukrainian-food). Shots
   // from the live site: scripts/capture-site.mjs, and the entrance stages timed from the
-  // end of the preloader. The facts are from the project's README.
+  // end of the preloader. The video of the table (uk and ?lang=en) is a screencast of the
+  // live site at 1280 × 800: two arrow presses and a drag, recorded with the page clock
+  // slowed four times and sped back up, so it plays at 30 fps. The facts are from the
+  // project's README.
   {
     slug: 'ukrainian-food',
     genre: 'promo',
@@ -65,8 +68,10 @@ export const CASE_FACTS = [
     cover: { src: 'cases/ukrainian-food/cover.webp', ratio: DESKTOP, thumb: 'cases/ukrainian-food/thumb.webp', focus: '50% 36%' },
   },
   // A slot demo built from its Figma file and the animator's Spine
-  // files (D:\claude\remasters\crypto-chain). Stills from the dev build, a win with
-  // ?seed=11 (scripts/capture-site.mjs --eval with a Space key press).
+  // files (D:\claude\remasters\crypto-chain). Stills from the dev build (scripts/capture-site.mjs
+  // --eval with a Space key press). The video is one spin with ?seed=81, a wild win and a
+  // Big Win, a screencast of the production build at 1280 × 800 with the page clock slowed
+  // three times.
   {
     slug: 'crypto-chain',
     genre: 'canvas',
