@@ -60,7 +60,8 @@ const preloadK1 = () => ({
   },
 })
 
-// Vite 4 so the project runs on Node 16 as well as on Node 24.
+// Vite 4 on purpose: the last major that still runs on Node 16; the same config builds on
+// newer Node too (GitHub Actions uses Node 22). Vite 7 and 8 need Node 20.19 or newer.
 // Two pages of the same app: index.html is Ukrainian, en/index.html English; each sets its
 // own <html lang>, which picks the texts (src/content/lang.js). The base is the site root,
 // not './': the English page lives one folder down, and the pictures, frames and the PDF
