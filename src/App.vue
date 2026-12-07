@@ -74,11 +74,13 @@ onBeforeUnmount(() => {
   <!-- an open case page is a dialog over the site: the site behind is inert -->
   <SiteHeader :inert="route.slug ? true : null" />
   <main id="top" :inert="route.slug ? true : null">
+    <!-- the calm version has no prologue: its still is the hand with the phone, scene 4,
+         like the page under it -->
     <HeroScene
       :reduced="reduced"
       :data-tone="reduced ? 'light' : null"
       :data-clear="reduced ? '' : null"
-      :data-scene="reduced ? 0 : null"
+      :data-scene="reduced ? SCENES.live : null"
     />
     <section v-if="reduced" class="static-hero" data-tone="dark" :data-scene="SCENES.live">
       <SiteHero :with-nav="false" live />
