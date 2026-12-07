@@ -99,6 +99,7 @@ export default {
     stack: 'Stack',
     site: 'Site',
     code: 'Code',
+    demos: 'Demos',
     original: 'Original',
     open: 'Open ↗',
     nextCase: 'Next project',

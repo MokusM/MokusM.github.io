@@ -10,6 +10,8 @@
 //                in the page's language by its link (?lang=en)
 //   code       — the repository, optional
 //   before     — the original of a remaster, optional
+//   demos      — instead of url and code, for a case of several projects:
+//                [{ name, url, code }], a link to each and to its repository
 //   cover      — media for the list and the top of the case page; `thumb` — a small copy
 //                for the strip at the bottom of the first screen; `focus` — which part
 //                of it that wide strip shows (CSS background-position), `zoom` — how
@@ -81,6 +83,23 @@ export const CASE_FACTS = [
     url: 'https://mokusm.github.io/crypto-chain/',
     code: 'https://github.com/MokusM/crypto-chain',
     cover: { src: 'cases/crypto-chain/cover.webp', ratio: DESKTOP, thumb: 'cases/crypto-chain/thumb.webp', focus: '50% 40%' },
+  },
+  // Two CLM demos for iPad as one case: Loremex (D:\claude\clm-demo, information slides,
+  // 2048 × 1536) and Laboris (D:\claude\clm-symptoms, a drag-and-drop patient game,
+  // 1920 × 1080). Their screens are in English only, so both languages share every file.
+  // Stills from headless Chrome at the stage size; the cover lays a Loremex slide and a
+  // solved Laboris patient over the site's dark ground. The videos are screencasts with
+  // the page clock (JS timers and CSS animations) slowed four times and sped back up to
+  // 30 fps; the grey dot is where a finger touches. The facts are from both READMEs.
+  {
+    slug: 'clm',
+    genre: 'spa',
+    stack: ['Vue 3', 'Vite', 'GSAP Draggable + Flip', 'VueUse', 'SCSS', 'Veeva CLM'],
+    demos: [
+      { name: 'Loremex', url: 'https://mokusm.github.io/clm-demo/', code: 'https://github.com/MokusM/clm-demo' },
+      { name: 'Laboris', url: 'https://mokusm.github.io/clm-symptoms/', code: 'https://github.com/MokusM/clm-symptoms' },
+    ],
+    cover: { src: 'cases/clm/cover.webp', ratio: DESKTOP, thumb: 'cases/clm/thumb.webp', focus: '45% 35%' },
   },
   // A remaster of my 2021 crypto exchange interface (D:\claude\remasters\exchange). The
   // design is the original one; the calculator, steps, languages and the light theme work.

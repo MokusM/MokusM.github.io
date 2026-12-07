@@ -188,6 +188,100 @@ export const CASES = {
       phones('crypto-chain', ['Phone: the vertical layout with its own panel', 'Phone: a scatter on the second reel', 'Phone: a win with wild symbols']),
     ],
   },
+  clm: {
+    title: 'CLM presentations for iPad',
+    summary:
+      'Two demos for medical reps: data slides that come alive at a touch, and a game where products are dragged by finger into care zones. The first one builds into Veeva CLM packages.',
+    type: 'CLM presentations',
+    client: '',
+    year: '2026',
+    role: 'Layout, animation, Veeva build',
+    coverAlt: 'A Loremex slide with a red koi carp and bars of how common anxiety disorders are, and over it a Laboris slide: the patient Emma and products in the cleansing and care zones, both checked',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A CLM presentation is a site that a medical rep flips through on an iPad while visiting a doctor: by finger, often offline, inside a CRM such as Veeva. I built presentations like these for three years, but the real ones belong to the clients. So here are two demos with made-up brands for the two most common kinds: information slides with charts, and an interactive case the doctor solves. The layouts follow real iPad presentations; the texts and all the images are new, and the images were generated in Higgsfield.',
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/clm/loremex.mp4',
+            kind: 'video',
+            poster: 'cases/clm/loremex-poster.webp',
+            alt: 'Loremex: choosing a patient profile; on the statistics slide a carp swims in, the percentages count up and the bars grow; a window with the types of anxiety disorders opens and closes; then the slide with the organs, where the digestive tract card unfolds into a list of symptoms',
+            ratio: '4 / 3',
+            caption: 'Loremex: data slides',
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Loremex: data slides',
+        text: 'Nine slides about a made-up drug: statistics, symptoms, a scheme, criteria, a study, dosing. Each slide comes in with its own animation, because numbers and charts are what the doctor looks at longest.',
+        list: [
+          'The stage is 2048 × 1536, the size of the layout. It scales to the screen as a whole, so sizes in the code match the layout in pixels',
+          'A slide comes in with a GSAP timeline in gsap.context: on leaving it is reverted, and the slide builds itself again every time',
+          'Percentages count up, bars grow, the study chart switches between two states, and windows with charts and codes open from wave-shaped tabs',
+          'A side menu with the contents, references, the study design and short product information. ?slide=N opens a slide directly; swipes and arrow keys flip through',
+          'The font and every image are in the build, so the presentation works offline. JS is 81 kB gzipped',
+          'For people who turn animations off, slides show their final state at once',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('clm', 'study', 'The study slide: an “anxiety / body symptoms” switch and glass bars “before” and “after” for ten symptoms', '4 / 3'),
+          media('clm', 'dosage', 'The dosing slide: a 3D Loremex 50 mg pack in CSS over water lilies, and six effects of the drug', '4 / 3'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Veeva CLM packages',
+        text: 'One command turns the same build into content for Veeva CRM.',
+        list: [
+          'Each slide is a key message of its own: a zip with index.html and a 200 × 150 thumbnail at its root',
+          'The script, styles, font and images sit in one shared resource; slides load them from ./shared/',
+          'The menu, arrows, contents and choice buttons move between slides with veeva:gotoSlide, and swiping is left to Veeva',
+          'A classic script instead of an ES module: a package opens even straight from the file system',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/clm/laboris.mp4',
+            kind: 'video',
+            poster: 'cases/clm/laboris-poster.webp',
+            alt: 'Laboris: the slide of the patient Emma builds itself, her request moves up into the header and the zones slide up; a care cream is dropped into the cleansing zone, which turns red, says why, and the cream goes back to the shelf; two right products land in their zones, check marks and a “Next patient” button appear, then the next patient',
+            ratio: WIDE,
+            caption: 'Laboris: a case solved by touch',
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Laboris: a case solved by touch',
+        text: 'Ten patients, each with their own complaints and request. The doctor drags products from the shelf into the cleansing and care zones, and the presentation answers at once whether it is the right choice.',
+        list: [
+          'Dragging is GSAP Draggable inside a scaled 1920 × 1080 stage, by finger and by mouse',
+          'The zone under a product lights up. A right product flies into its place and a copy stays on the shelf; with a wrong one the zone turns red, shakes and says why it does not fit, and the product goes back to the shelf',
+          'When every zone is full, the zone headers get check marks and the “Next patient” button lights up',
+          'On the first slide the request starts in the patient card; a touch moves it into the header with GSAP Flip, and the zones slide in',
+          'The menu has the patients with the solved ones marked, “show answer”, “start again” and full screen. JS is 85 kB gzipped',
+          'For people who turn animations off: no flights, shakes or slide intros',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('clm', 'answer', 'The answer for Olivia: two products to choose from in the cleansing zone, joined by “or”, and two products together in the care zone', WIDE),
+          media('clm', 'menu', 'The menu: ten patients with their ages and complaints, and the “Show answer”, “Start again” and “Full screen” buttons', WIDE),
+        ],
+      },
+    ],
+  },
   plus: {
     title: 'PLUS',
     summary:

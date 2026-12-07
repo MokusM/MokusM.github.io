@@ -115,6 +115,7 @@ export default {
     stack: 'Стек',
     site: 'Сайт',
     code: 'Код',
+    demos: 'Демо',
     original: 'Оригінал',
     open: 'Відкрити ↗',
     nextCase: 'Наступний кейс',

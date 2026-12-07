@@ -29,6 +29,14 @@ const isTall = (items) =>
     return w / h < 1
   })
 
+// one frame that is squarer than a screen (an iPad's 4 : 3): full width it would be taller
+// than the window
+const isNarrow = (items) => {
+  if (items.length !== 1) return false
+  const [w, h] = (items[0].ratio || '16 / 10').split('/').map(Number)
+  return w / h >= 1 && w / h < 1.5
+}
+
 function go(e, slug) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
   e.preventDefault()
@@ -198,6 +206,21 @@ onBeforeUnmount(() => {
               <dt>{{ t.casePage.code }}</dt>
               <dd><a class="case__site line-link" :href="c.code" target="_blank" rel="noopener">GitHub ↗</a></dd>
             </div>
+            <!-- a case of several demos: a link to each, and to the code of each -->
+            <template v-if="c.demos">
+              <div>
+                <dt>{{ t.casePage.demos }}</dt>
+                <dd class="case__links">
+                  <a v-for="d in c.demos" :key="d.url" class="case__site line-link" :href="d.url" target="_blank" rel="noopener">{{ d.name }} ↗</a>
+                </dd>
+              </div>
+              <div>
+                <dt>{{ t.casePage.code }}</dt>
+                <dd class="case__links">
+                  <a v-for="d in c.demos" :key="d.code" class="case__site line-link" :href="d.code" target="_blank" rel="noopener">{{ d.name }} ↗</a>
+                </dd>
+              </div>
+            </template>
             <div v-if="c.before">
               <dt>{{ t.casePage.original }}</dt>
               <dd><a class="case__site line-link" :href="c.before" target="_blank" rel="noopener">{{ t.casePage.open }}</a></dd>
@@ -220,7 +243,7 @@ onBeforeUnmount(() => {
           <div
             v-else
             class="block block--media"
-            :class="{ 'block--row': b.items.length > 1, 'block--tall': isTall(b.items) }"
+            :class="{ 'block--row': b.items.length > 1, 'block--tall': isTall(b.items) || isNarrow(b.items) }"
             :style="{ '--cols': b.items.length }"
           >
             <CaseMedia v-for="(m, j) in b.items" :key="j" :media="m" />
@@ -341,6 +364,12 @@ onBeforeUnmount(() => {
   font: 400 17px / 1.4 var(--serif-text);
 }
 
+.case__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
 /* the underline is a background line (.line-link, base.css), redrawn under the pointer */
 .case__site {
   padding-bottom: 3px;
@@ -396,7 +425,8 @@ onBeforeUnmount(() => {
   gap: 1.5vw;
 }
 
-/* phone screenshots: a narrower row, or three of them would be a screen and a half tall */
+/* phone screenshots: a narrower row, or three of them would be a screen and a half tall;
+   the same for a single 4 : 3 frame */
 .case > .block--tall {
   grid-column: 3 / 11;
 }
