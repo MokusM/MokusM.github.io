@@ -70,7 +70,7 @@ export const CASES = {
     client: '',
     year: '2026',
     role: 'Concept, imagery, code',
-    coverAlt: 'First screen: “Borscht” in huge Cyrillic letters, a bowl of borscht on an embroidered tablecloth, with pampushky buns, garlic and beetroot around it',
+    coverAlt: 'First screen: “Borshch” in huge letters, a bowl of borscht on an embroidered tablecloth, with pampushky buns, garlic and beetroot around it',
     blocks: [
       {
         kind: 'text',

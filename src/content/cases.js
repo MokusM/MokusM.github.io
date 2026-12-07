@@ -57,15 +57,16 @@ export const CASE_FACTS = [
   // from the live site: scripts/capture-site.mjs, and the entrance stages timed from the
   // end of the preloader. The video of the table (uk and ?lang=en) is a screencast of the
   // live site at 1280 × 800: two arrow presses and a drag, recorded with the page clock
-  // slowed four times and sped back up, so it plays at 30 fps. The facts are from the
-  // project's README.
+  // slowed four times and sped back up, so it plays at 30 fps. The English cover is the
+  // same first screen from ?lang=en, with "Borshch" in Latin letters. The facts are from
+  // the project's README.
   {
     slug: 'ukrainian-food',
     genre: 'promo',
     stack: ['Vue 3', 'GSAP ScrollTrigger', 'VueUse', 'Canvas', 'SVG', 'SCSS'],
     url: { uk: 'https://mokusm.github.io/ukrainian-food/', en: 'https://mokusm.github.io/ukrainian-food/?lang=en' },
     code: 'https://github.com/MokusM/ukrainian-food',
-    cover: { src: 'cases/ukrainian-food/cover.webp', ratio: DESKTOP, thumb: 'cases/ukrainian-food/thumb.webp', focus: '50% 36%' },
+    cover: { src: inEnglish('ukrainian-food', 'cover'), ratio: DESKTOP, thumb: inEnglish('ukrainian-food', 'thumb'), focus: '50% 36%' },
   },
   // A slot demo built from its Figma file and the animator's Spine
   // files (D:\claude\remasters\crypto-chain). Stills from the live site: the cover and the first
