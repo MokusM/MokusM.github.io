@@ -68,8 +68,9 @@ export const CASE_FACTS = [
     cover: { src: 'cases/ukrainian-food/cover.webp', ratio: DESKTOP, thumb: 'cases/ukrainian-food/thumb.webp', focus: '50% 36%' },
   },
   // A slot demo built from its Figma file and the animator's Spine
-  // files (D:\claude\remasters\crypto-chain). Stills from the dev build (scripts/capture-site.mjs
-  // --eval with a Space key press). The video is one spin with ?seed=81, a wild win and a
+  // files (D:\claude\remasters\crypto-chain). Stills from the live site: the cover and the first
+  // phone shot are the idle screen, the other two are spins with ?seed=11 (the first one wins
+  // with wilds, the second has a scatter on the second reel). The video is one spin with ?seed=81, a wild win and a
   // Big Win, a screencast of the production build at 1280 × 800 with the page clock slowed
   // three times.
   {

@@ -185,7 +185,7 @@ export const CASES = {
           'For people who turn animations off the spin is shorter, without blur and bounce',
         ],
       },
-      phones('crypto-chain', ['Phone: the vertical layout with its own panel', 'Phone: a scatter on the fifth reel', 'Phone: a win with wild symbols']),
+      phones('crypto-chain', ['Phone: the vertical layout with its own panel', 'Phone: a scatter on the second reel', 'Phone: a win with wild symbols']),
     ],
   },
   plus: {
