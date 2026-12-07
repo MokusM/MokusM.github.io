@@ -28,3 +28,6 @@ export const reducedMotion =
   typeof window !== 'undefined' &&
   (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     new URLSearchParams(window.location.search).has('calm'))
+
+// CSS follows the OS setting by itself (base.css); for ?calm it needs a mark on <html>
+if (reducedMotion) document.documentElement.classList.add('calm')

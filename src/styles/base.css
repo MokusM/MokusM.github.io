@@ -183,3 +183,11 @@ img {
     animation: none !important;
   }
 }
+
+/* the same for the calm version turned on by ?calm (state.js) */
+.calm *,
+.calm *::before,
+.calm *::after {
+  transition: none !important;
+  animation: none !important;
+}
