@@ -9,7 +9,6 @@ import RollText from './RollText.vue'
 import { vMagnetic } from '../lib/magnetic.js'
 import { CASES, caseNumber } from '../content/cases.js'
 import { caseHref, openCase } from '../lib/case-route.js'
-import { STILL_TIMECODE } from '../lib/timecode.js'
 import { t } from '../content/ui.js'
 
 defineProps({
@@ -94,7 +93,7 @@ function open(e, slug) {
     </ul>
     <!-- on the real page the bar keeps its place in the layout, and the fixed bar of the
          whole page (SceneBar) is drawn exactly over it -->
-    <CreditsBar :tc="STILL_TIMECODE" :scene="4" :style="live ? { visibility: 'hidden' } : null" />
+    <CreditsBar :scene="4" :style="live ? { visibility: 'hidden' } : null" />
   </section>
 </template>
 

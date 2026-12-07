@@ -4,15 +4,27 @@
 // title card on it has the page colour, so the page scrolls between two bars, as a film
 // between its letterbox. The scene sets what it shows while it plays (HeroScene), the
 // section in the middle of the screen sets it afterwards (App.vue).
-import { onMounted, onBeforeUnmount } from 'vue'
+// The timecode runs only while the bar is seen: not while it steps aside for the zoom,
+// and not under an open case.
+import { ref, onMounted, onBeforeUnmount, watchEffect } from 'vue'
 import CreditsBar from './CreditsBar.vue'
 import { ui, reducedMotion } from '../state.js'
-import { timecode, startTimecode, stopTimecode } from '../lib/timecode.js'
+import { route } from '../lib/case-route.js'
+import { runTimecode } from '../lib/timecode.js'
+
+const bar = ref(null)
+let clock = null
+let stopWatch = null
 
 onMounted(() => {
-  if (!reducedMotion) startTimecode()
+  if (reducedMotion) return
+  clock = runTimecode(bar.value.tc)
+  stopWatch = watchEffect(() => clock(ui.barOpacity > 0 && !route.slug))
 })
-onBeforeUnmount(stopTimecode)
+onBeforeUnmount(() => {
+  stopWatch?.()
+  clock?.(false)
+})
 </script>
 
 <template>
@@ -21,7 +33,7 @@ onBeforeUnmount(stopTimecode)
     :class="{ 'is-solid': ui.barSolid }"
     :style="{ opacity: ui.barOpacity, visibility: ui.barOpacity > 0 ? 'visible' : 'hidden' }"
   >
-    <CreditsBar :tc="timecode" :scene="ui.scene" :cue="ui.sceneCue" />
+    <CreditsBar ref="bar" :scene="ui.scene" :cue="ui.sceneCue" />
   </div>
 </template>
 

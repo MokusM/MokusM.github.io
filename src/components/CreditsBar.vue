@@ -2,23 +2,28 @@
 // The bottom letterbox bar: timecode, a line of credits, the scene counter. The same
 // bar sits in every copy of the first screen (SiteHero) and, fixed to the bottom of the
 // window, runs through the whole page (SceneBar), so at the end of the zoom the copy on
-// the screen and the fixed one land on the same pixels.
+// the screen and the fixed one land on the same pixels. The copies stand at the still
+// timecode; the fixed bar runs the clock in the element it is given (SceneBar).
+import { ref } from 'vue'
 import { SCENE_TOTAL } from '../content/scenes.js'
 import { t } from '../content/ui.js'
+import { STILL_TIMECODE } from '../lib/timecode.js'
 
 defineProps({
-  tc: { type: String, required: true },
   // 0 — the prologue, 1…total — the scene (content/scenes.js)
   scene: { type: Number, default: 4 },
   total: { type: Number, default: SCENE_TOTAL },
   // the middle of the bar asks to scroll (the prologue) instead of naming the film
   cue: { type: Boolean, default: false },
 })
+
+const tc = ref(null)
+defineExpose({ tc })
 </script>
 
 <template>
   <div class="credits" aria-hidden="true">
-    <span class="credits__tc">{{ tc }}</span>
+    <span ref="tc" class="credits__tc">{{ STILL_TIMECODE }}</span>
     <span class="credits__mid">
       <span class="credits__name" :class="{ 'is-off': cue }">{{ t.film }}</span>
       <span class="credits__cue" :class="{ 'is-off': !cue }">

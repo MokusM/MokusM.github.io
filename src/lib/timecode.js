@@ -1,8 +1,5 @@
-// The film's running timecode, 24 frames a second. One clock for every place that
-// shows it; the still copies of the page (on the laptop, the phone, in Figma) stand
-// at STILL_TIMECODE, and the clock starts from there.
-import { ref } from 'vue'
-
+// The film's running timecode, 24 frames a second. The still copies of the page (on the
+// laptop, the phone, in Figma) stand at STILL_TIMECODE, and the clock starts from there.
 const FPS = 24
 const START = 41 * FPS + 12 // 00:00:41:12
 
@@ -14,27 +11,27 @@ function format(frame) {
 }
 
 export const STILL_TIMECODE = format(START)
-export const timecode = ref(STILL_TIMECODE)
 
-let users = 0
-let raf = 0
-
-export function startTimecode() {
-  if (users++) return
+// Runs the clock in `el`, writing its text directly: through Vue it would re-render the bar
+// 24 times a second. Returns a switch: off, the clock stands; on again, it shows the time
+// that has run meanwhile, as if it never stopped. A hidden tab stops it by itself (no frames).
+export function runTimecode(el) {
   const start = performance.now() - START * (1000 / FPS)
   let last = -1
+  let raf = 0
   const tick = (now) => {
     const frame = Math.floor(((now - start) / 1000) * FPS)
     if (frame !== last) {
       last = frame
-      timecode.value = format(frame)
+      el.textContent = format(frame)
     }
     raf = requestAnimationFrame(tick)
   }
-  raf = requestAnimationFrame(tick)
-}
-
-export function stopTimecode() {
-  if (users === 0 || --users) return
-  cancelAnimationFrame(raf)
+  return (on) => {
+    if (on && !raf) raf = requestAnimationFrame(tick)
+    else if (!on && raf) {
+      cancelAnimationFrame(raf)
+      raf = 0
+    }
+  }
 }
