@@ -101,8 +101,21 @@ a {
 
 /* the other language: a quieter credit than the sections */
 .site-nav__lang {
+  position: relative;
   opacity: 0.7;
   transition: opacity 0.3s ease;
+}
+
+/* two letters are a small target for a finger: an invisible box around them makes it at
+   least 32 × 32 px (WCAG 2.5.8 asks for 24), within the gaps to the neighbours */
+.site-nav__lang::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 32px);
+  height: max(100%, 32px);
+  transform: translate(-50%, -50%);
 }
 
 .site-nav__lang:hover,
