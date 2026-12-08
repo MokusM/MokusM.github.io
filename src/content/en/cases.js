@@ -145,6 +145,60 @@ export const CASES = {
       phones('ukrainian-food', ['Phone: the first screen with borscht', 'Phone: the “Varenyky” section', 'Phone: the embroidered map with the dishes on their regions']),
     ],
   },
+  'midnight-wheel': {
+    title: 'Midnight Wheel',
+    summary:
+      'A Halloween promo page with a wheel of fortune: a night fair, a host who breathes and swings his lantern, a PixiJS wheel with real game states and headings styled like the logo.',
+    type: 'Promo page',
+    client: '',
+    year: '2026',
+    role: 'Concept, art direction, markup and animation',
+    coverAlt: 'The first screen of Midnight Wheel: a night fair under a full moon, the "Midnight Wheel" lettering, a wheel with twelve sectors and a skeleton host with a lantern',
+    blocks: [
+      {
+        kind: 'text',
+        title: 'The task',
+        text: 'A concept of a Halloween promo: a purchase gives spins, and the wheel gives out points, spins, cashback and a super prize. The promo and the prizes are made up. The goal: a page that looks like an illustrated poster, not a set of cards, and a wheel that behaves like a real game, with spins, a pause, a limit and a history.',
+      },
+      {
+        kind: 'media',
+        items: [
+          {
+            src: 'cases/midnight-wheel/spin.mp4',
+            kind: 'video',
+            poster: 'cases/midnight-wheel/spin-poster.webp',
+            alt: 'The first screen with the host and the wheel, a scroll to the wheel section, a press on "Spin": the disc turns several times, the pointer ticks on the pegs, the winning sector flashes and a window opens with a prize of 25 points',
+            ratio: DESKTOP,
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'How it works',
+        text: 'The first screen and the wheel are two PixiJS scenes; the rest of the page is plain Vue markup.',
+        list: [
+          'The host is one picture on a vertex mesh: his chest breathes, his hand invites, the lantern swings, the coat tails sway. No frame-by-frame animation',
+          'The disc with twelve sectors is drawn in code and turns under a still frame from the illustration, so the sector labels stay sharp on any screen',
+          'A spin takes 6.5 s and slows down smoothly. The pointer ticks on every peg, the winning sector flashes, and the wheel stays still until the prize window is closed',
+          'The game has states: spins left, a pause between spins with a timer, no spins left, a limit of five a day, and a spin history. The "Demo states" buttons switch between them, so you can see everything in a minute',
+          'A scene that is off screen stops and does not load the processor',
+        ],
+      },
+      {
+        kind: 'media',
+        items: [
+          media('midnight-wheel', 'tiers', 'The "Bigger purchase, more spins" section: three tickets for 1, 3 and 5 spins, the promo rules below them'),
+          media('midnight-wheel', 'prizes', 'The prizes section: the "New smartphone" super sector, sector counters and tabs for points, spins and bonuses'),
+        ],
+      },
+      {
+        kind: 'text',
+        title: 'Headings and layout',
+        text: 'The headings repeat the logo: a bone-coloured face with a gradient, a gold rim, a plum shadow and a flourish under the line. They are live text, not pictures: the Old Standard TT font with full Cyrillic, and the rim and the shadow are pseudo-element layers with a stroke. The layout depends on the window proportions, not only on its width: it turns vertical when the screen is no wider than 3:2, and the steps and tiers also follow the section width with container queries. The page was checked at 14 sizes, from 360 × 740 to 3440 × 1440. For people who turn animations off the scenes stay still and a spin shows the result at once. The illustrations were generated in Higgsfield for this concept.',
+      },
+      phones('midnight-wheel', ['Phone: the first screen, the wheel and the host under the heading', 'Phone: the wheel section with counters and the "Spin" button', 'Phone: the window with the super prize']),
+    ],
+  },
   'crypto-chain': {
     title: 'Crypto Chain',
     summary:
