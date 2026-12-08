@@ -164,10 +164,10 @@ export const CASES = {
         kind: 'media',
         items: [
           {
-            src: 'cases/midnight-wheel/spin.mp4',
+            src: 'cases/midnight-wheel/en/spin.mp4',
             kind: 'video',
-            poster: 'cases/midnight-wheel/spin-poster.webp',
-            alt: 'The first screen with the host and the wheel, a scroll to the wheel section, a press on "Spin": the disc turns several times, the pointer ticks on the pegs, the winning sector flashes and a window opens with a prize of 25 points',
+            poster: 'cases/midnight-wheel/en/spin-poster.webp',
+            alt: 'The first screen with the host and the wheel, a scroll to the wheel section, a press on "Spin": the disc turns several times, the pointer ticks on the pegs, the winning sector flashes and a window opens with double points',
             ratio: DESKTOP,
           },
         ],
@@ -182,13 +182,14 @@ export const CASES = {
           'A spin takes 6.5 s and slows down smoothly. The pointer ticks on every peg, the winning sector flashes, and the wheel stays still until the prize window is closed',
           'The game has states: spins left, a pause between spins with a timer, no spins left, a limit of five a day, and a spin history. The "Demo states" buttons switch between them, so you can see everything in a minute',
           'A scene that is off screen stops and does not load the processor',
+          'The page speaks two languages: Ukrainian and English, with a switch in the corner of the first screen; the wheel labels and the spin history are translated too',
         ],
       },
       {
         kind: 'media',
         items: [
-          media('midnight-wheel', 'tiers', 'The "Bigger purchase, more spins" section: three tickets for 1, 3 and 5 spins, the promo rules below them'),
-          media('midnight-wheel', 'prizes', 'The prizes section: the "New smartphone" super sector, sector counters and tabs for points, spins and bonuses'),
+          media('midnight-wheel/en', 'tiers', 'The "Bigger purchase — more spins" section: three tickets for 1, 3 and 5 spins, the promo rules below them'),
+          media('midnight-wheel/en', 'prizes', 'The prizes section: the "New smartphone" super sector, sector counters and tabs for points, spins and bonuses'),
         ],
       },
       {
@@ -196,7 +197,7 @@ export const CASES = {
         title: 'Headings and layout',
         text: 'The headings repeat the logo: a bone-coloured face with a gradient, a gold rim, a plum shadow and a flourish under the line. They are live text, not pictures: the Old Standard TT font with full Cyrillic, and the rim and the shadow are pseudo-element layers with a stroke. The layout depends on the window proportions, not only on its width: it turns vertical when the screen is no wider than 3:2, and the steps and tiers also follow the section width with container queries. The page was checked at 14 sizes, from 360 × 740 to 3440 × 1440. For people who turn animations off the scenes stay still and a spin shows the result at once. The illustrations were generated in Higgsfield for this concept.',
       },
-      phones('midnight-wheel', ['Phone: the first screen, the wheel and the host under the heading', 'Phone: the wheel section with counters and the "Spin" button', 'Phone: the window with the super prize']),
+      phones('midnight-wheel/en', ['Phone: the first screen, the wheel and the host under the heading', 'Phone: the wheel section with counters and the "Spin" button', 'Phone: the window with the super prize']),
     ],
   },
   'crypto-chain': {

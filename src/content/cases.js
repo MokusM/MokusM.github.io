@@ -72,19 +72,19 @@ export const CASE_FACTS = [
   },
   // A Halloween promo concept with a wheel of fortune, its own repo
   // (D:\claude\remasters\halloween-wheel); the promo and the prizes are made up, the art is
-  // from Higgsfield. Stills from the live site, each section scrolled to the top of the
-  // screen (desktop 1440 × 900, phone 390 × 844); the last phone shot is a real spin that
-  // landed on the super prize. The site is Ukrainian only, so both languages share every
-  // file. The video is a screencast of the live site at 1280 × 800: the first screen, a
-  // scroll to the wheel and one spin, recorded with the page clock slowed four times.
-  // The facts are from the project's README.
+  // from Higgsfield. Stills from the site, each section scrolled to the top of the screen
+  // (desktop 1440 × 900, phone 390 × 844); the last phone shot is a real spin that landed
+  // on the super prize. Every shot and the video have an English copy in en/, taken from
+  // ?lang=en. The video is a screencast at 1280 × 800: the first screen, a scroll to the
+  // wheel and one spin, recorded with the page clock slowed four times. The facts are from
+  // the project's README.
   {
     slug: 'midnight-wheel',
     genre: 'promo',
     stack: ['Nuxt 4', 'Vue 3', 'PixiJS 8', 'GSAP ScrollTrigger', 'VueUse', 'SCSS'],
-    url: 'https://mokusm.github.io/halloween-wheel/',
+    url: { uk: 'https://mokusm.github.io/halloween-wheel/', en: 'https://mokusm.github.io/halloween-wheel/?lang=en' },
     code: 'https://github.com/MokusM/halloween-wheel',
-    cover: { src: 'cases/midnight-wheel/cover.webp', ratio: DESKTOP, thumb: 'cases/midnight-wheel/thumb.webp', focus: '45% 40%' },
+    cover: { src: inEnglish('midnight-wheel', 'cover'), ratio: DESKTOP, thumb: inEnglish('midnight-wheel', 'thumb'), focus: '45% 40%' },
   },
   // A slot demo built from its Figma file and the animator's Spine
   // files (D:\claude\remasters\crypto-chain). Stills from the live site: the cover and the first
